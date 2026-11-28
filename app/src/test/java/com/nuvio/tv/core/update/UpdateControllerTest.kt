@@ -96,9 +96,9 @@ class UpdateControllerTest {
 
     private fun releaseJson(code: Int = 1392, size: Long = 41_000_000, sha256: String = "ab".repeat(32)) = """
         {"name":"Nuvio KE","body":"Notes","published_at":"2026-11-03T10:00:00Z","draft":false,
-         "assets":[{"name":"NuvioKE-0.9.0-ke51-$code-armeabi-v7a.apk","state":"uploaded","size":$size,
+         "assets":[{"name":"Nuvio-0.9.0-ke51-$code-armeabi-v7a.apk","state":"uploaded","size":$size,
            "digest":"sha256:$sha256","content_type":"application/vnd.android.package-archive",
-           "browser_download_url":"https://github.com/Arshad-Kamal/Nuvio-KE/releases/download/v/NuvioKE-0.9.0-ke51-$code-armeabi-v7a.apk"}]}
+           "browser_download_url":"https://github.com/Arshad-Kamal/Nuvio-KE/releases/download/v/Nuvio-0.9.0-ke51-$code-armeabi-v7a.apk"}]}
     """.trimIndent()
 
     private fun answer(code: Int, body: String = "{}") = server.enqueue(MockResponse().setResponseCode(code).setBody(body))
@@ -331,7 +331,7 @@ class UpdateControllerTest {
 
             assertEquals("/repos/Arshad-Kamal/Nuvio-KE/releases/latest", server.takeRequest().path)
             assertEquals(
-                "/Arshad-Kamal/Nuvio-KE/releases/download/v/NuvioKE-0.9.0-ke51-1392-armeabi-v7a.apk",
+                "/Arshad-Kamal/Nuvio-KE/releases/download/v/Nuvio-0.9.0-ke51-1392-armeabi-v7a.apk",
                 server.takeRequest().path
             )
             assertEquals(listOf("update-1392-armeabi-v7a.apk"), installed.map { it.name })
@@ -554,7 +554,7 @@ class UpdateControllerTest {
         answer(
             200,
             """{"name":"Nuvio KE","body":"## What's new\n- A\n## Fixes\n- B","published_at":"2026-11-03T10:00:00Z",
-             "assets":[{"name":"NuvioKE-1.0.0-1392-armeabi-v7a.apk","state":"uploaded","size":41000000,
+             "assets":[{"name":"Nuvio-1.0.0-1392-armeabi-v7a.apk","state":"uploaded","size":41000000,
                "digest":"sha256:${"ab".repeat(32)}","browser_download_url":"https://github.com/x/a.apk"},
               {"name":"whats-new.mp4","state":"uploaded","size":3000,"content_type":"video/mp4","browser_download_url":"https://github.com/x/v.mp4"},
               {"name":"poster.jpg","state":"uploaded","size":300,"content_type":"image/jpeg","browser_download_url":"https://github.com/x/p.jpg"}]}"""

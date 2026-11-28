@@ -50,7 +50,7 @@ data class ReleaseVideo(
 
 /**
  * One changelog entry (Spec 80 D2-D4). [versionName] / [versionCode] come from the release's APK
- * names (`NuvioKE-<name>-<code>-<abi>.apk`), so a release without one has neither; [title] is then
+ * names (`Nuvio-<name>-<code>-<abi>.apk`), so a release without one has neither; [title] is then
  * GitHub's name for it. [whatsNew] is the body's leading What's new section (empty when the body has
  * none, as 0.9.0-ke52's), [notes] the rest; both are the body's Markdown, untrusted and shown only as
  * plain text.

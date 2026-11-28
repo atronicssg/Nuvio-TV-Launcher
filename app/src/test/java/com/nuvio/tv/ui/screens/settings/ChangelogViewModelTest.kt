@@ -85,7 +85,7 @@ class ChangelogViewModelTest {
 
     private fun withApk(code: Int) = GitHubReleaseDto(
         name = "Nuvio KE $code",
-        assets = listOf(GitHubAssetDto(name = "NuvioKE-1.0.0-$code-armeabi-v7a.apk"))
+        assets = listOf(GitHubAssetDto(name = "Nuvio-1.0.0-$code-armeabi-v7a.apk"))
     )
 
     @Test

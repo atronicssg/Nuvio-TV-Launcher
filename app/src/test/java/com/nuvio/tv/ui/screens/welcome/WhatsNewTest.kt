@@ -50,7 +50,7 @@ class WhatsNewTest {
     private fun release(code: Int, body: String) = GitHubReleaseDto(
         name = "Nuvio KE $code",
         body = body,
-        assets = listOf(GitHubAssetDto(name = "NuvioKE-1.0.0-$code-armeabi-v7a.apk"))
+        assets = listOf(GitHubAssetDto(name = "Nuvio-1.0.0-$code-armeabi-v7a.apk"))
     )
 
     private val whatsNewBody = "## What's new\n- **Live TV**: Xtream playlists list channels only\n- Profiles\n\n## Fixes\n- a fix"

@@ -24,8 +24,8 @@ class UpdateReleaseTest {
     private fun release(vararg assets: GitHubAssetDto, body: String? = "Fixes") =
         GitHubReleaseDto(name = "Nuvio KE 0.9.0-ke51", body = body, publishedAt = "2026-11-03T10:00:00Z", assets = assets.toList())
 
-    private val v7a = "NuvioKE-0.9.0-ke51-1392-armeabi-v7a.apk"
-    private val v8a = "NuvioKE-0.9.0-ke51-1392-arm64-v8a.apk"
+    private val v7a = "Nuvio-0.9.0-ke51-1392-armeabi-v7a.apk"
+    private val v8a = "Nuvio-0.9.0-ke51-1392-arm64-v8a.apk"
 
     @Test
     fun `picks the first supported ABI's APK and reads name, code and digest`() {
@@ -46,10 +46,10 @@ class UpdateReleaseTest {
     fun `an asset counts only when name, state, size, digest and URL all hold`() {
         fun offered(asset: GitHubAssetDto) = releaseOffer(release(asset), listOf("armeabi-v7a")) != null
         assertTrue(offered(asset(v7a)))
-        assertFalse(offered(asset("NuvioKE-0.9.0-ke51-armeabi-v7a.apk")))
-        assertFalse(offered(asset("NuvioKE-0.9.0-ke51-1392-universal.apk")))
+        assertFalse(offered(asset("Nuvio-0.9.0-ke51-armeabi-v7a.apk")))
+        assertFalse(offered(asset("Nuvio-0.9.0-ke51-1392-universal.apk")))
         assertFalse(offered(asset("Other-0.9.0-ke51-1392-armeabi-v7a.apk")))
-        assertFalse(offered(asset("NuvioKE-0.9.0-ke51-99999999999-armeabi-v7a.apk")))
+        assertFalse(offered(asset("Nuvio-0.9.0-ke51-99999999999-armeabi-v7a.apk")))
         assertFalse(offered(asset(v7a, state = "open")))
         assertFalse(offered(asset(v7a, size = 0L)))
         assertFalse(offered(asset(v7a, size = MAX_ASSET_BYTES + 1)))
@@ -63,7 +63,7 @@ class UpdateReleaseTest {
 
     @Test
     fun `of two APKs for one ABI the higher code wins, and notes are capped`() {
-        val older = asset("NuvioKE-0.9.0-ke50-1391-armeabi-v7a.apk")
+        val older = asset("Nuvio-0.9.0-ke50-1391-armeabi-v7a.apk")
         val offer = releaseOffer(release(older, asset(v7a), body = "x".repeat(MAX_NOTES_CHARS + 10)), listOf("armeabi-v7a"))!!
         assertEquals(1392, offer.versionCode)
         assertEquals(MAX_NOTES_CHARS, offer.notes.length)
@@ -147,7 +147,7 @@ class UpdateReleaseTest {
 
     private fun named(code: Int, prerelease: Boolean = false, draft: Boolean = false) = GitHubReleaseDto(
         name = "r$code", prerelease = prerelease, draft = draft,
-        assets = listOf(asset("NuvioKE-1.2.0-$code-armeabi-v7a.apk"))
+        assets = listOf(asset("Nuvio-1.2.0-$code-armeabi-v7a.apk"))
     )
 
     @Test

@@ -52,7 +52,7 @@ class ApkDownloaderTest {
             versionName = "0.9.0-ke51",
             versionCode = 1392,
             abi = "armeabi-v7a",
-            downloadUrl = server.url("/releases/download/v/NuvioKE-0.9.0-ke51-1392-armeabi-v7a.apk").toString(),
+            downloadUrl = server.url("/releases/download/v/Nuvio-0.9.0-ke51-1392-armeabi-v7a.apk").toString(),
             sizeBytes = sizeBytes,
             sha256 = sha256,
             notes = ""
@@ -76,7 +76,7 @@ class ApkDownloaderTest {
             assertArrayEquals(bytes, apk.readBytes())
             assertEquals(listOf(apk.name), dir.list()!!.toList())
             assertEquals(bytes.size.toLong(), progress.get())
-            assertEquals("/releases/download/v/NuvioKE-0.9.0-ke51-1392-armeabi-v7a.apk", server.takeRequest().path)
+            assertEquals("/releases/download/v/Nuvio-0.9.0-ke51-1392-armeabi-v7a.apk", server.takeRequest().path)
         }
 
     @Test

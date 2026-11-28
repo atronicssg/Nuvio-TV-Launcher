@@ -23,12 +23,12 @@ import java.util.concurrent.TimeUnit
 class ChangelogTest {
 
     private val apk = GitHubAssetDto(
-        name = "NuvioKE-1.0.0-1411-armeabi-v7a.apk",
+        name = "Nuvio-1.0.0-1411-armeabi-v7a.apk",
         state = "uploaded",
         contentType = "application/vnd.android.package-archive",
         size = 41_000_000L,
         digest = "sha256:" + "ab".repeat(32),
-        browserDownloadUrl = "https://github.com/Arshad-Kamal/Nuvio-KE/releases/download/v1.0.0/NuvioKE-1.0.0-1411-armeabi-v7a.apk"
+        browserDownloadUrl = "https://github.com/Arshad-Kamal/Nuvio-KE/releases/download/v1.0.0/Nuvio-1.0.0-1411-armeabi-v7a.apk"
     )
 
     private fun video(
@@ -189,7 +189,7 @@ class ChangelogTest {
             """[
               {"name":"Nuvio KE 1.0.0","tag_name":"v1.0.0","prerelease":false,"draft":false,"body":"## What's new\n- A",
                "published_at":"2026-11-14T10:00:00Z","unknown":1,
-               "assets":[{"name":"NuvioKE-1.0.0-1411-armeabi-v7a.apk","state":"uploaded","size":1,"content_type":"application/vnd.android.package-archive",
+               "assets":[{"name":"Nuvio-1.0.0-1411-armeabi-v7a.apk","state":"uploaded","size":1,"content_type":"application/vnd.android.package-archive",
                  "browser_download_url":"https://github.com/a.apk"}]},
               {"name":"beta","tag_name":"v1.1.0-beta","prerelease":true,"assets":[]},
               {"name":"Nuvio KE 0.9.0-ke52","tag_name":"v0.9.0-ke52","body":"First public release","assets":[]}

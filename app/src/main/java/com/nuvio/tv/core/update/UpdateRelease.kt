@@ -9,7 +9,7 @@ import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 /**
  * The update the newest release offers this TV (Spec 52 P6; a pre-release only with Get test
  * releases on, Spec 89 D5): one APK for one ABI, named
- * `NuvioKE-<versionName>-<versionCode>-<abi>.apk` by the release step (Spec 49 R6), with the
+ * `Nuvio-<versionName>-<versionCode>-<abi>.apk` by the release step (Spec 49 R6), with the
  * digest GitHub computed on upload. Stored as JSON (UpdateStore), so fields only ever get added.
  */
 @Serializable
@@ -33,8 +33,8 @@ data class KnownRelease(
     val prerelease: Boolean = false
 )
 
-/** `NuvioKE-<versionName>-<versionCode>-<abi>.apk` for the two ABIs a release ships. */
-internal val ASSET_NAME = Regex("""^NuvioKE-([A-Za-z0-9._-]+)-(\d+)-(arm64-v8a|armeabi-v7a)\.apk$""")
+/** `Nuvio-<versionName>-<versionCode>-<abi>.apk` for the two ABIs a release ships. */
+internal val ASSET_NAME = Regex("""^Nuvio-([A-Za-z0-9._-]+)-(\d+)-(arm64-v8a|armeabi-v7a)\.apk$""")
 private val SHA256_DIGEST = Regex("""^sha256:([0-9a-fA-F]{64})$""")
 internal const val MAX_ASSET_BYTES = 200L * 1024 * 1024
 internal const val MAX_NOTES_CHARS = 8_000
