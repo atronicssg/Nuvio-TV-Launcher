@@ -1,0 +1,149 @@
+package com.nuvio.tv.sports
+
+import android.text.format.DateFormat
+import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.items
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
+import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.lifecycle.compose.LifecycleResumeEffect
+import androidx.tv.material3.Card
+import androidx.tv.material3.MaterialTheme
+import androidx.tv.material3.Text
+import com.nuvio.tv.LocalContentFocusRequester
+import com.nuvio.tv.R
+import com.nuvio.tv.ui.components.marquee.MarqueeGlassTextButton
+import com.nuvio.tv.ui.theme.NuvioTheme
+import com.nuvio.tv.ui.util.requestFocusAfterFrames
+import java.util.Date
+
+/** League row, then that league's games; OK on a game lists its channels, OK on a channel plays it. */
+@Composable
+fun SportsScreen(
+    onPlayChannel: (String) -> Unit,
+    viewModel: SportsViewModel = hiltViewModel()
+) {
+    val state by viewModel.state.collectAsState()
+    LifecycleResumeEffect(viewModel) {
+        viewModel.refresh()
+        onPauseOrDispose { }
+    }
+    var openId by remember(state.league) { mutableStateOf<String?>(null) }
+    val open = state.games.firstOrNull { it.game.id == openId }
+    val leagueFocus = LocalContentFocusRequester.current
+    val channelFocus = remember { FocusRequester() }
+    val side = NuvioTheme.layout.tvSafeHorizontal
+
+    BackHandler(enabled = open != null) { openId = null }
+    // The focused card leaves composition when a game opens or closes, so focus is placed by hand.
+    LaunchedEffect(openId) {
+        if (openId != null) channelFocus.requestFocusAfterFrames() else leagueFocus.requestFocusAfterFrames()
+    }
+
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(top = NuvioTheme.marquee.topBar.contentTop)
+    ) {
+        if (open == null) {
+            LazyRow(
+                contentPadding = PaddingValues(horizontal = side, vertical = 8.dp),
+                horizontalArrangement = Arrangement.spacedBy(10.dp)
+            ) {
+                items(LEAGUES, key = { it.path }) { league ->
+                    MarqueeGlassTextButton(
+                        label = league.label,
+                        highlighted = league == state.league,
+                        onClick = { viewModel.select(league) },
+                        modifier = if (league == state.league) Modifier.focusRequester(leagueFocus) else Modifier
+                    )
+                }
+            }
+        }
+        LazyColumn(
+            modifier = Modifier.fillMaxSize(),
+            contentPadding = PaddingValues(start = side, end = side, top = 8.dp, bottom = 32.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp)
+        ) {
+            if (open != null) {
+                item { GameCard(open, Modifier.focusRequester(channelFocus), onClick = { openId = null }) }
+                if (open.channels.isEmpty()) {
+                    item { Note(stringResource(R.string.sports_no_channels)) }
+                }
+                items(open.channels, key = { it.key }) { match ->
+                    val label = if (match.confidence == Confidence.SHOWING) R.string.sports_showing else R.string.sports_maybe
+                    SportsRow(
+                        title = match.name,
+                        detail = stringResource(label) + "  ·  " + match.reason,
+                        onClick = { onPlayChannel(match.key) }
+                    )
+                }
+            } else {
+                when {
+                    state.loading -> item { Note(stringResource(R.string.sports_loading)) }
+                    state.failed -> item {
+                        SportsRow(stringResource(R.string.sports_failed), stringResource(R.string.sports_retry), viewModel::refresh)
+                    }
+                    state.games.isEmpty() -> item { Note(stringResource(R.string.sports_no_games)) }
+                    else -> items(state.games, key = { it.game.id }) { entry ->
+                        GameCard(entry, onClick = { openId = entry.game.id })
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun GameCard(entry: SportsGame, modifier: Modifier = Modifier, onClick: () -> Unit) {
+    val game = entry.game
+    val context = LocalContext.current
+    val time = Date(game.startMs)
+    val start = DateFormat.format("EEE ", time).toString() + DateFormat.getTimeFormat(context).format(time)
+    val title = if (game.state == GameState.UPCOMING) {
+        "${game.home.name}  v  ${game.away.name}"
+    } else {
+        "${game.home.name}  ${game.home.score.orEmpty()} - ${game.away.score.orEmpty()}  ${game.away.name}"
+    }
+    val detail = when (game.state) {
+        GameState.UPCOMING -> start
+        GameState.LIVE -> stringResource(R.string.sports_live) + "  ·  " + game.status
+        GameState.FINISHED -> game.status
+    }
+    val channels = if (entry.channels.isEmpty()) "" else "  ·  " + stringResource(R.string.sports_channel_count, entry.channels.size)
+    SportsRow(title, detail + channels, onClick, modifier)
+}
+
+@Composable
+private fun SportsRow(title: String, detail: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
+    Card(onClick = onClick, modifier = modifier.fillMaxWidth()) {
+        Column(Modifier.padding(horizontal = 16.dp, vertical = 10.dp)) {
+            Text(title, style = MaterialTheme.typography.titleMedium)
+            Text(detail, style = MaterialTheme.typography.bodySmall)
+        }
+    }
+}
+
+@Composable
+private fun Note(text: String) {
+    Text(text, color = NuvioTheme.colors.TextPrimary)
+}

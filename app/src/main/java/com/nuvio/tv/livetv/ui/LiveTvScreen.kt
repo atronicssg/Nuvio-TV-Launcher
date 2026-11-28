@@ -96,7 +96,9 @@ fun LiveTvScreen(
     viewModel: LiveTvViewModel = hiltViewModel(),
     onOpenSources: (addSource: Boolean, scan: Boolean) -> Unit = { _, _ -> },
     openCountry: String? = null,
-    onCountryOpened: () -> Unit = {}
+    onCountryOpened: () -> Unit = {},
+    openChannel: String? = null,
+    onChannelOpened: () -> Unit = {}
 ) {
     val ui by viewModel.uiState.collectAsState()
     val packOffer by viewModel.packOffer.collectAsState()
@@ -131,13 +133,25 @@ fun LiveTvScreen(
                 onAddBroadcasters = viewModel::addBroadcasters,
                 onAddSourceUrl = { onOpenSources(true, false) }
             )
-            else -> LiveTvContent(viewModel = viewModel, ui = ui, onOpenSources = { onOpenSources(false, false) })
+            else -> LiveTvContent(
+                viewModel = viewModel,
+                ui = ui,
+                onOpenSources = { onOpenSources(false, false) },
+                openChannel = openChannel,
+                onChannelOpened = onChannelOpened
+            )
         }
     }
 }
 
 @Composable
-private fun LiveTvContent(viewModel: LiveTvViewModel, ui: LiveTvUiState, onOpenSources: () -> Unit) {
+private fun LiveTvContent(
+    viewModel: LiveTvViewModel,
+    ui: LiveTvUiState,
+    onOpenSources: () -> Unit,
+    openChannel: String?,
+    onChannelOpened: () -> Unit
+) {
     val marquee = NuvioTheme.marquee
     val live = marquee.liveTv
     val tune by viewModel.player.state.collectAsState()
@@ -286,7 +300,16 @@ private fun LiveTvContent(viewModel: LiveTvViewModel, ui: LiveTvUiState, onOpenS
 
     // Initial focus (Q1), once: the last-focused channel's row, else the first row; the selected
     // pill when the filter lists nothing (Down enters the list once it has rows).
+    // Sports tab: the chosen channel opens full screen, tuned at once.
+    LaunchedEffect(openChannel) {
+        val key = openChannel ?: return@LaunchedEffect
+        val channel = viewModel.channel(key)
+        if (channel != null && viewModel.tuneNow(channel)) fullScreen = true
+        onChannelOpened()
+    }
     LaunchedEffect(Unit) {
+        // A row taking focus would start its own preview over the channel Sports asked for.
+        if (openChannel != null) return@LaunchedEffect
         if (rowsEmpty) topRequester.requestFocusAfterFrames()
         else focusRowOrPill(focusedKey?.takeIf { k -> rows.any { it.channel.key == k } } ?: rows.first().channel.key)
     }

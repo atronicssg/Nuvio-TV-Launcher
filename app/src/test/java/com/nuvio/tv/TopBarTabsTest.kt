@@ -17,7 +17,7 @@ class TopBarTabsTest {
     @Test
     fun `live tv follows home, show in top bar adds discover right after search`() {
         assertEquals(
-            listOf("home", "live_tv", "search", "discover", "library", "apps", "settings"),
+            listOf("home", "live_tv", "sports", "search", "discover", "library", "apps", "settings"),
             topBarTabRoutes(DiscoverLocation.IN_SIDEBAR, liveTvEnabled = true)
         )
     }
@@ -25,14 +25,14 @@ class TopBarTabsTest {
     @Test
     fun `show in search keeps discover out of the bar`() {
         assertEquals(
-            listOf("home", "live_tv", "search", "library", "apps", "settings"),
+            listOf("home", "live_tv", "sports", "search", "library", "apps", "settings"),
             topBarTabRoutes(DiscoverLocation.IN_SEARCH, liveTvEnabled = true)
         )
     }
 
     @Test
     fun `discover off and not-yet-loaded location keep discover out of the bar`() {
-        val withoutDiscover = listOf("home", "live_tv", "search", "library", "apps", "settings")
+        val withoutDiscover = listOf("home", "live_tv", "sports", "search", "library", "apps", "settings")
         assertEquals(withoutDiscover, topBarTabRoutes(DiscoverLocation.OFF, liveTvEnabled = true))
         assertEquals(withoutDiscover, topBarTabRoutes(null, liveTvEnabled = true))
     }

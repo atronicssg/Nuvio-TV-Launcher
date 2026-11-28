@@ -119,7 +119,10 @@ val LocalTopBarFocused = compositionLocalOf { false }
  */
 internal fun topBarTabRoutes(discoverLocation: DiscoverLocation?, liveTvEnabled: Boolean?): List<String> = buildList {
     add(Screen.Home.route)
-    if (liveTvEnabled == true) add(Screen.LiveTv.route)
+    if (liveTvEnabled == true) {
+        add(Screen.LiveTv.route)
+        add(Screen.Sports.route)
+    }
     add(Screen.Search.route)
     if (discoverLocation == DiscoverLocation.IN_SIDEBAR) add(Screen.Discover.route)
     add(Screen.Library.route)
@@ -129,7 +132,7 @@ internal fun topBarTabRoutes(discoverLocation: DiscoverLocation?, liveTvEnabled:
 
 /** Whether [route] is a Live TV screen (the tab or its Sources route), which D17 closes for a profile with it off. */
 internal fun isLiveTvRoute(route: String?): Boolean =
-    route == Screen.LiveTv.route || route == Screen.LiveTvSources.route
+    route == Screen.LiveTv.route || route == Screen.LiveTvSources.route || route == Screen.Sports.route
 
 /**
  * Spec 64 D14: while [fellBack] says the active profile was removed and the id fell back to the

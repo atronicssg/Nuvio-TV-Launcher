@@ -171,6 +171,8 @@ sealed class Screen(val route: String) {
             "discover/${encodeUrlArg(type)}/${encodeUrlArg(genre)}"
     }
     data object LiveTv : Screen("live_tv")
+    /** Scores matched to Live TV channels; shown and closed with Live TV. */
+    data object Sports : Screen("sports")
     /** Live TV › Sources (Spec 34 L7e); [ADD_ARG] true opens the Add source dialog on entry. */
     data object LiveTvSources : Screen("live_tv_sources?add={add}&scan={scan}") {
         const val ADD_ARG = "add"

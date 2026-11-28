@@ -726,7 +726,12 @@ fun NuvioNavHost(
             val openCountry by it.savedStateHandle
                 .getStateFlow<String?>(LIVE_TV_OPEN_COUNTRY, null)
                 .collectAsState()
+            val openChannel by it.savedStateHandle
+                .getStateFlow<String?>(LIVE_TV_OPEN_CHANNEL, null)
+                .collectAsState()
             LiveTvScreen(
+                openChannel = openChannel,
+                onChannelOpened = { it.savedStateHandle[LIVE_TV_OPEN_CHANNEL] = null },
                 onOpenSources = { add, scan -> navController.navigate(Screen.LiveTvSources.createRoute(add, scan)) },
                 openCountry = openCountry,
                 onCountryOpened = { it.savedStateHandle[LIVE_TV_OPEN_COUNTRY] = null }
@@ -753,6 +758,15 @@ fun NuvioNavHost(
                 onOpenLiveTv = { country ->
                     navController.previousBackStackEntry?.savedStateHandle?.set(LIVE_TV_OPEN_COUNTRY, country.orEmpty())
                     navController.popBackStack()
+                }
+            )
+        }
+
+        composable(Screen.Sports.route) {
+            com.nuvio.tv.sports.SportsScreen(
+                onPlayChannel = { key ->
+                    navController.navigate(Screen.LiveTv.route)
+                    navController.currentBackStackEntry?.savedStateHandle?.set(LIVE_TV_OPEN_CHANNEL, key)
                 }
             )
         }
@@ -1162,3 +1176,4 @@ internal fun continueWatchingStreamRoute(
 
 /** SavedStateHandle key: the country Live TV opens filtered to after a pack scan (Spec 73 S3b; blank = All). */
 private const val LIVE_TV_OPEN_COUNTRY = "live_tv_open_country"
+private const val LIVE_TV_OPEN_CHANNEL = "live_tv_open_channel"
