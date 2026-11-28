@@ -161,10 +161,10 @@ fun autoCheckDue(nowMs: Long, lastAttemptMs: Long): Boolean =
 
 /**
  * Only a PUBLIC build checks (P6): the one made without a TMDB key, of the release build type
- * (IS_DEBUG_BUILD false), under the KE id. A private household build carries the key, so it is never
+ * (IS_DEBUG_BUILD false), under the launcher id. A private household build carries the key, so it is never
  * offered a keyless public APK; debug and benchmark (`.debug`) builds never check. A release build
  * signed with the debug key (CI_USE_DEBUG_SIGNING) does check; Android refuses its update (another
  * signer).
  */
 fun updateCheckSupported(builtInTmdbKey: String, debugBuild: Boolean, applicationId: String): Boolean =
-    builtInTmdbKey.isBlank() && !debugBuild && applicationId == "com.nuvio.tv.ke"
+    builtInTmdbKey.isBlank() && !debugBuild && applicationId == "com.nuvio.tv.launcher"

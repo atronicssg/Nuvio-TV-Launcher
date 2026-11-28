@@ -137,10 +137,10 @@ class UpdateReleaseTest {
 
     @Test
     fun `only a keyless release build under the KE id checks`() {
-        assertTrue(updateCheckSupported("", debugBuild = false, applicationId = "com.nuvio.tv.ke"))
-        assertFalse(updateCheckSupported("0123abcd", debugBuild = false, applicationId = "com.nuvio.tv.ke"))
-        assertFalse(updateCheckSupported("", debugBuild = true, applicationId = "com.nuvio.tv.ke"))
-        assertFalse(updateCheckSupported("", debugBuild = false, applicationId = "com.nuvio.tv.ke.debug"))
+        assertTrue(updateCheckSupported("", debugBuild = false, applicationId = "com.nuvio.tv.launcher"))
+        assertFalse(updateCheckSupported("0123abcd", debugBuild = false, applicationId = "com.nuvio.tv.launcher"))
+        assertFalse(updateCheckSupported("", debugBuild = true, applicationId = "com.nuvio.tv.launcher"))
+        assertFalse(updateCheckSupported("", debugBuild = false, applicationId = "com.nuvio.tv.launcher.debug"))
     }
 
     // --- Spec 89 D5: Get test releases ---

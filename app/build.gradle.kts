@@ -119,8 +119,8 @@ android {
         buildConfigField("String", "TMDB_API_KEY", "\"$builtInTmdbKey\"")
         // Update check feed (Spec 52 P6): the public repo's GitHub Releases; checked only by a build
         // without a TMDB key (core/update/UpdateRelease.kt updateCheckSupported).
-        buildConfigField("String", "UPDATE_OWNER", buildConfigString(localProperties.getProperty("UPDATE_OWNER").takeUnless { it.isNullOrBlank() } ?: "Arshad-Kamal"))
-        buildConfigField("String", "UPDATE_REPO", buildConfigString(localProperties.getProperty("UPDATE_REPO").takeUnless { it.isNullOrBlank() } ?: "Nuvio-KE"))
+        buildConfigField("String", "UPDATE_OWNER", buildConfigString(localProperties.getProperty("UPDATE_OWNER").takeUnless { it.isNullOrBlank() } ?: "unset"))
+        buildConfigField("String", "UPDATE_REPO", buildConfigString(localProperties.getProperty("UPDATE_REPO").takeUnless { it.isNullOrBlank() } ?: "unset"))
         buildConfigField("String", "TV_LOGIN_WEB_BASE_URL", "\"${localProperties.getProperty("TV_LOGIN_WEB_BASE_URL", "https://nuvio.tv/tv-login")}\"")
         // Spec 116 D2: the report Worker's origin; empty = no Send a report row (a fork built from
         // the public source never posts to Arshad's bucket). The value is public by design (guard.py
