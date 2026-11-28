@@ -17,7 +17,7 @@ class TopBarTabsTest {
     @Test
     fun `live tv follows home, show in top bar adds discover right after search`() {
         assertEquals(
-            listOf("home", "live_tv", "search", "discover", "library", "settings"),
+            listOf("home", "live_tv", "search", "discover", "library", "apps", "settings"),
             topBarTabRoutes(DiscoverLocation.IN_SIDEBAR, liveTvEnabled = true)
         )
     }
@@ -25,21 +25,21 @@ class TopBarTabsTest {
     @Test
     fun `show in search keeps discover out of the bar`() {
         assertEquals(
-            listOf("home", "live_tv", "search", "library", "settings"),
+            listOf("home", "live_tv", "search", "library", "apps", "settings"),
             topBarTabRoutes(DiscoverLocation.IN_SEARCH, liveTvEnabled = true)
         )
     }
 
     @Test
     fun `discover off and not-yet-loaded location keep discover out of the bar`() {
-        val withoutDiscover = listOf("home", "live_tv", "search", "library", "settings")
+        val withoutDiscover = listOf("home", "live_tv", "search", "library", "apps", "settings")
         assertEquals(withoutDiscover, topBarTabRoutes(DiscoverLocation.OFF, liveTvEnabled = true))
         assertEquals(withoutDiscover, topBarTabRoutes(null, liveTvEnabled = true))
     }
 
     @Test
     fun `live tv off or not yet loaded keeps the live tv tab out of the bar (Spec 34 D17)`() {
-        val withoutLiveTv = listOf("home", "search", "library", "settings")
+        val withoutLiveTv = listOf("home", "search", "library", "apps", "settings")
         assertEquals(withoutLiveTv, topBarTabRoutes(DiscoverLocation.OFF, liveTvEnabled = false))
         assertEquals(withoutLiveTv, topBarTabRoutes(DiscoverLocation.OFF, liveTvEnabled = null))
     }
@@ -55,7 +55,7 @@ class TopBarTabsTest {
 
     @Test
     fun `selected tab matches its own route and its sub-routes only`() {
-        val tabs = listOf("home", "search", "library", "settings")
+        val tabs = listOf("home", "search", "library", "apps", "settings")
         assertEquals("search", selectedTopBarRoute(tabs, "search"))
         assertEquals("search", selectedTopBarRoute(tabs, "search/{query}"))
         assertNull(selectedTopBarRoute(tabs, "searchable"))
@@ -65,7 +65,7 @@ class TopBarTabsTest {
 
     @Test
     fun `bar shows over a tab root except Settings pushed over a page`() {
-        val tabs = listOf("home", "search", "library", "settings")
+        val tabs = listOf("home", "search", "library", "apps", "settings")
         assertTrue(topBarShown(tabs, "settings", "home"))
         assertTrue(topBarShown(tabs, "settings", null))
         assertFalse(topBarShown(tabs, "settings", Screen.Player.route))

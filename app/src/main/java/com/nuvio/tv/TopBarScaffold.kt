@@ -123,6 +123,7 @@ internal fun topBarTabRoutes(discoverLocation: DiscoverLocation?, liveTvEnabled:
     add(Screen.Search.route)
     if (discoverLocation == DiscoverLocation.IN_SIDEBAR) add(Screen.Discover.route)
     add(Screen.Library.route)
+    add(Screen.Apps.route)
     add(Screen.Settings.route)
 }
 

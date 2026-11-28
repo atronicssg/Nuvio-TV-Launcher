@@ -757,6 +757,10 @@ fun NuvioNavHost(
             )
         }
 
+        composable(Screen.Apps.route) {
+            com.nuvio.tv.ui.screens.apps.AppsScreen()
+        }
+
         composable(Screen.Library.route) {
             LibraryScreen(
                 onNavigateToDetail = { itemId, itemType, addonBaseUrl ->

@@ -4,6 +4,7 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.IntentFilter
 import android.content.Intent
+import com.nuvio.tv.ui.screens.apps.isDefaultHome
 import android.content.res.Configuration
 import android.os.Bundle
 import android.os.PowerManager
@@ -214,6 +215,8 @@ class MainActivity : ComponentActivity() {
     lateinit var packScanner: com.nuvio.tv.livetv.source.PackScanner
 
     private val pendingDeepLinkUrl = MutableStateFlow<String?>(null)
+    /** Launcher: counts Home presses delivered while the activity is already running. */
+    private val homePresses = MutableStateFlow(0)
 
     /** Continue Watching launcher extras awaiting navigation; set from onCreate AND onNewIntent (G4-1). */
     private val pendingLauncherLaunch = MutableStateFlow<ContinueWatchingLaunch?>(null)
@@ -872,6 +875,12 @@ class MainActivity : ComponentActivity() {
                             launchSingleTop = true
                         }
                     }
+                    val homePress by homePresses.collectAsState()
+                    // Starts at the current count so a recomposed tree does not replay an old press.
+                    val seenHomePress = remember { homePresses.value }
+                    LaunchedEffect(homePress) {
+                        if (homePress != seenHomePress) ejectToHome()
+                    }
                     LaunchedEffect(discoverLocation, currentRoute) {
                         if (discoverLocation == null) return@LaunchedEffect
                         val onDiscoverRoute = currentRoute == Screen.Discover.route ||
@@ -924,6 +933,7 @@ class MainActivity : ComponentActivity() {
                     val strNavSearch = stringResource(R.string.nav_search)
                     val strNavLibrary = stringResource(R.string.nav_library)
                     val strNavSettings = stringResource(R.string.nav_settings)
+                    val strNavApps = stringResource(R.string.nav_apps)
                     val topBarTabs = remember(
                         strNavHome,
                         strNavLiveTv,
@@ -931,6 +941,7 @@ class MainActivity : ComponentActivity() {
                         strNavSearch,
                         strNavLibrary,
                         strNavSettings,
+                        strNavApps,
                         discoverLocation,
                         liveTvEnabled
                     ) {
@@ -940,6 +951,7 @@ class MainActivity : ComponentActivity() {
                             Screen.Search.route to strNavSearch,
                             Screen.Discover.route to strNavDiscover,
                             Screen.Library.route to strNavLibrary,
+                            Screen.Apps.route to strNavApps,
                             Screen.Settings.route to strNavSettings
                         )
                         topBarTabRoutes(discoverLocation, liveTvEnabled).map { route ->
@@ -981,8 +993,11 @@ class MainActivity : ComponentActivity() {
                                 onSwitchProfile = { hasSelectedProfileThisSession = false },
                                 onNavigate = { optimisticRoute = it },
                                 onExitApp = {
-                                    finishAffinity()
-                                    finishAndRemoveTask()
+                                    // Back never leaves the device's home screen.
+                                    if (!isDefaultHome(this@MainActivity)) {
+                                        finishAffinity()
+                                        finishAndRemoveTask()
+                                    }
                                 },
                                 showUpdate = showUpdatePill,
                                 pulseUpdate = pulseUpdatePill,
@@ -1078,6 +1093,7 @@ class MainActivity : ComponentActivity() {
         super.onNewIntent(intent)
         setIntent(intent)
         captureDeepLinkIntent(intent)
+        if (intent.hasCategory(Intent.CATEGORY_HOME)) homePresses.value++
         // G4-1: launcher "Continue Watching" extras were only read in onCreate,
         // so the shortcut was inert whenever the app was already running.
         // Conditional write mirrors captureDeepLinkIntent: a plain MAIN re-launch

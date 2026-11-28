@@ -102,12 +102,12 @@ android {
     defaultConfig {
         // KE = Kamal Edition: distinct applicationId so fork builds install side-by-side with the
         // legacy com.nuvio.tv.test copy (old signing chain, family fallback) and the Play Store app.
-        applicationId = "com.nuvio.tv.ke"
+        applicationId = "com.nuvio.tv.launcher"
         minSdk = 24
         targetSdk = 36
         versionCode = 1475
         versionName = "1.3.0"
-        resValue("string", "app_name", "Nuvio KE")
+        resValue("string", "app_name", "Nuvio Launcher")
         // JUnit4 instrumented tests (Spec 55 C5: StripListRowFocusTest); AGP sets no runner by default.
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 

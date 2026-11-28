@@ -23,7 +23,7 @@ class BaselineProfileGenerator {
     fun generate() {
         // Fork package (KE); was com.nuvio.tv.test upstream — retired id, the
         // legacy signing chain can't even install over KE builds (T1, 2026-09-05).
-        val targetPackage = "com.nuvio.tv.ke"
+        val targetPackage = "com.nuvio.tv.launcher"
         rule.collect(
             packageName = targetPackage,
             includeInStartupProfile = true

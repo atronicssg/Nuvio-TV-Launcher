@@ -1963,6 +1963,10 @@
     <string name="nav_search">Search</string>
     <string name="nav_library">Library</string>
     <string name="nav_live_tv">Live TV</string>
+    <string name="nav_apps" translatable="false">Apps</string>
+    <string name="apps_device_settings" translatable="false">Device settings</string>
+    <string name="apps_set_home" translatable="false">Set as home screen</string>
+    <string name="apps_open_failed" translatable="false">Couldn\'t open that on this device</string>
     <!-- Live TV (Spec 34 D16, sandbox u34-live-tv-marquee v3) -->
     <string name="live_tv_filter_favorites">Favorites</string>
     <string name="live_tv_empty_filter">No channels in %1$s</string>
