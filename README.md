@@ -2,7 +2,7 @@
 
 
 ## Downloads ##
-[Installers]https://github.com/atronicssg/Nuvio-TV-Launcher/releases/tag/Release
+[Installers](https://github.com/atronicssg/Nuvio-TV-Launcher/releases/tag/Release)
 
 ## Credits and licence
 
