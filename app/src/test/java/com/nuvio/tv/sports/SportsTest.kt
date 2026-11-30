@@ -59,6 +59,15 @@ class SportsTest {
     }
 
     @Test
+    fun `only live and upcoming matches are listed, live ones first`() {
+        val soon = game.copy(id = "soon", startMs = start + 1_000)
+        val live = game.copy(id = "live", state = GameState.LIVE, startMs = start + 2_000)
+        val done = game.copy(id = "done", state = GameState.FINISHED)
+        val far = game.copy(id = "far", startMs = start + 10_000)
+        assertEquals(listOf("live", "soon"), liveAndUpcoming(listOf(done, soon, far, live), start, start + 5_000).map { it.id })
+    }
+
+    @Test
     fun `finished games have no channels`() {
         assertEquals(emptyList<ChannelMatch>(), matchChannels(game.copy(state = GameState.FINISHED), listOf(channel("ESPN"))))
     }

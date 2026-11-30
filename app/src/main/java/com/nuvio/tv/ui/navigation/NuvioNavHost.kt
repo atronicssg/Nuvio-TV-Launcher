@@ -141,36 +141,38 @@ fun NuvioNavHost(
         }
     ) {
         composable(Screen.Home.route) {
-            HomeScreen(
-                onNavigateToDetail = { itemId, itemType, addonBaseUrl ->
-                    val heroBackdrop = HeroBackdropState.consumeForTitle(itemId, itemType)
-                    navController.navigate(
-                        Screen.Detail.createRoute(
-                            itemId = itemId,
-                            itemType = itemType,
-                            addonBaseUrl = addonBaseUrl,
-                            heroBackdropUrl = heroBackdrop
+            com.nuvio.tv.ui.screens.apps.HomeWithApps {
+                HomeScreen(
+                    onNavigateToDetail = { itemId, itemType, addonBaseUrl ->
+                        val heroBackdrop = HeroBackdropState.consumeForTitle(itemId, itemType)
+                        navController.navigate(
+                            Screen.Detail.createRoute(
+                                itemId = itemId,
+                                itemType = itemType,
+                                addonBaseUrl = addonBaseUrl,
+                                heroBackdropUrl = heroBackdrop
+                            )
                         )
-                    )
-                },
-                onContinueWatchingClick = { item ->
-                    navController.navigate(continueWatchingStreamRoute(item))
-                },
-                onContinueWatchingStartFromBeginning = { item ->
-                    navController.navigate(
-                        continueWatchingStreamRoute(item, startFromBeginning = true)
-                    )
-                },
-                onContinueWatchingPlayManually = { item ->
-                    navController.navigate(
-                        continueWatchingStreamRoute(item, manualSelection = true)
-                    )
-                },
-                onNavigateToFolderDetail = { collectionId, folderId ->
-                    navController.navigate(Screen.FolderDetail.createRoute(collectionId, folderId))
-                },
-                onNavigateToAddons = onOpenAddons
-            )
+                    },
+                    onContinueWatchingClick = { item ->
+                        navController.navigate(continueWatchingStreamRoute(item))
+                    },
+                    onContinueWatchingStartFromBeginning = { item ->
+                        navController.navigate(
+                            continueWatchingStreamRoute(item, startFromBeginning = true)
+                        )
+                    },
+                    onContinueWatchingPlayManually = { item ->
+                        navController.navigate(
+                            continueWatchingStreamRoute(item, manualSelection = true)
+                        )
+                    },
+                    onNavigateToFolderDetail = { collectionId, folderId ->
+                        navController.navigate(Screen.FolderDetail.createRoute(collectionId, folderId))
+                    },
+                    onNavigateToAddons = onOpenAddons
+                )
+            }
         }
 
         composable(

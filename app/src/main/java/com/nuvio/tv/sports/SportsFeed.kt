@@ -21,11 +21,7 @@ val LEAGUES = listOf(
     League("LaLiga", "soccer/esp.1"),
     League("Serie A", "soccer/ita.1"),
     League("Bundesliga", "soccer/ger.1"),
-    League("Ligue 1", "soccer/fra.1"),
-    League("NBA", "basketball/nba"),
-    League("NFL", "football/nfl"),
-    League("NHL", "hockey/nhl"),
-    League("MLB", "baseball/mlb")
+    League("Ligue 1", "soccer/fra.1")
 )
 
 enum class GameState { UPCOMING, LIVE, FINISHED }
@@ -45,6 +41,11 @@ data class Game(
     /** TV networks ESPN lists for the game (mostly US ones). */
     val broadcasters: List<String>
 )
+
+/** Matches being played, then those starting in [from] until [until], each by start time; finished ones are left out. */
+fun liveAndUpcoming(games: List<Game>, from: Long, until: Long): List<Game> =
+    games.filter { it.state == GameState.LIVE || (it.state == GameState.UPCOMING && it.startMs in from until until) }
+        .sortedWith(compareBy<Game> { it.state != GameState.LIVE }.thenBy { it.startMs })
 
 /** Games of an ESPN scoreboard reply, by start time; events without two named teams are skipped. */
 fun parseScoreboard(body: String): List<Game> =

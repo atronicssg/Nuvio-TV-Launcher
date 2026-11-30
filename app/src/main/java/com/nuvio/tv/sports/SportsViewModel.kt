@@ -29,6 +29,9 @@ import java.util.Calendar
 import java.util.Locale
 import javax.inject.Inject
 
+/** Today and the six days after it. */
+private const val DAYS_SHOWN = 7
+
 data class SportsGame(val game: Game, val channels: List<ChannelMatch>)
 
 data class SportsUiState(
@@ -38,7 +41,7 @@ data class SportsUiState(
     val games: List<SportsGame> = emptyList()
 )
 
-/** Scores for one league over today and tomorrow (the guide's window), matched to the user's channels. */
+/** One league's live matches and the coming week's, matched to the user's channels. */
 @HiltViewModel
 class SportsViewModel @Inject constructor(
     @Download private val client: OkHttpClient,
@@ -90,14 +93,12 @@ class SportsViewModel @Inject constructor(
         fun day(offset: Int) = (today.clone() as Calendar).apply { add(Calendar.DAY_OF_MONTH, offset) }
         val format = SimpleDateFormat("yyyyMMdd", Locale.US)
         val url = "https://site.api.espn.com/apis/site/v2/sports/${league.path}/scoreboard" +
-            "?dates=${format.format(day(-1).time)}-${format.format(day(2).time)}&limit=200"
+            "?dates=${format.format(day(-1).time)}-${format.format(day(DAYS_SHOWN + 1).time)}&limit=200"
         val body = client.newCall(Request.Builder().url(url).build()).execute().use { response ->
             if (!response.isSuccessful) throw IOException("Scoreboard HTTP ${response.code}")
             response.body?.string() ?: throw IOException("Empty scoreboard")
         }
-        val from = day(0).timeInMillis
-        val until = day(2).timeInMillis
-        return parseScoreboard(body).filter { it.state == GameState.LIVE || it.startMs in from until until }
+        return liveAndUpcoming(parseScoreboard(body), day(0).timeInMillis, day(DAYS_SHOWN).timeInMillis)
     }
 
     /** The channels Live TV would list (hidden, lost and adult ones left out), with their guides. */

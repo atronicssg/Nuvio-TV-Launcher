@@ -43,7 +43,7 @@ import kotlinx.coroutines.withContext
 
 private const val COLUMNS = 5
 
-/** Launcher: every installed app, then the device settings tiles. */
+/** Launcher: every installed app, then the device settings tile. */
 @Composable
 fun AppsScreen() {
     val context = LocalContext.current
@@ -88,12 +88,6 @@ fun AppsScreen() {
                 Text(label, textAlign = TextAlign.Center)
             }
         }
-        item(key = "set_home") {
-            val label = stringResource(R.string.apps_set_home)
-            AppTile(label, onClick = { open(context, Intent(Settings.ACTION_HOME_SETTINGS)) }) {
-                Text(label, textAlign = TextAlign.Center)
-            }
-        }
     }
 }
 
@@ -119,7 +113,7 @@ private fun AppTile(
     }
 }
 
-private fun open(context: Context, intent: Intent) {
+internal fun open(context: Context, intent: Intent) {
     runCatching { context.startActivity(intent) }.onFailure {
         Toast.makeText(context, R.string.apps_open_failed, Toast.LENGTH_SHORT).show()
     }

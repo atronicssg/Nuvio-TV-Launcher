@@ -18,6 +18,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.focusGroup
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -75,6 +76,7 @@ import androidx.tv.material3.Text
 import com.nuvio.tv.core.profile.ProfileManager
 import com.nuvio.tv.domain.model.DiscoverLocation
 import com.nuvio.tv.ui.components.AvatarArt
+import com.nuvio.tv.ui.components.BrandWordmark
 import com.nuvio.tv.ui.components.ProfileAvatarCircle
 import com.nuvio.tv.ui.components.marquee.MarqueeTab
 import com.nuvio.tv.ui.components.trailerpreview.TrailerPreviewHost
@@ -411,11 +413,9 @@ private fun TopBar(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(bar.itemGap)
         ) {
-            Text(
-                text = stringResource(R.string.top_bar_wordmark),
-                style = NuvioTheme.textStyles.wordmark,
-                color = NuvioTheme.colors.TextPrimary,
-                maxLines = 1
+            BrandWordmark(
+                modifier = Modifier.height(TOP_BAR_LOGO_HEIGHT).aspectRatio(BRAND_WORDMARK_ASPECT),
+                contentDescription = stringResource(R.string.top_bar_wordmark)
             )
             tabs.forEach { tab ->
                 key(tab.route) {
@@ -443,6 +443,11 @@ private fun TopBar(
         }
     }
 }
+
+private val TOP_BAR_LOGO_HEIGHT = 28.dp
+
+/** The wordmark images are 1085 x 344. */
+private const val BRAND_WORDMARK_ASPECT = 1085f / 344f
 
 @Composable
 private fun TopBarAvatar(

@@ -1,0 +1,130 @@
+package com.nuvio.tv.ui.screens.apps
+
+import android.content.Context
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.focusGroup
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.produceState
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusDirection
+import androidx.compose.ui.focus.focusProperties
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.input.key.KeyEventType
+import androidx.compose.ui.input.key.key
+import androidx.compose.ui.input.key.onPreviewKeyEvent
+import androidx.compose.ui.input.key.type
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.LifecycleResumeEffect
+import androidx.tv.material3.Card
+import androidx.tv.material3.MaterialTheme
+import androidx.tv.material3.Text
+import com.nuvio.tv.LocalContentFocusRequester
+import com.nuvio.tv.ui.theme.NuvioTheme
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+
+private val RAIL_WIDTH = 112.dp
+private val TILE_WIDTH = 80.dp
+private val TILE_HEIGHT = 45.dp
+
+/** The last list read, so returning to Home shows the strip at once while it is read again. */
+private var lastApps: List<InstalledApp> = emptyList()
+
+private suspend fun readApps(context: Context): List<InstalledApp> =
+    withContext(Dispatchers.IO) { loadInstalledApps(context) }.also { lastApps = it }
+
+/**
+ * Home with the installed apps in a vertical strip on its leading side. Left from the first card of
+ * a row enters the strip, Right returns to the row. The strip keeps its width while the list loads,
+ * so Home is not laid out twice.
+ */
+@Composable
+fun HomeWithApps(content: @Composable () -> Unit) {
+    Row(Modifier.fillMaxSize()) {
+        AppRail()
+        Box(Modifier.weight(1f).fillMaxHeight()) { content() }
+    }
+}
+
+@Composable
+private fun AppRail() {
+    val context = LocalContext.current
+    var generation by remember { mutableIntStateOf(0) }
+    // Apps get installed and removed while we are in the background.
+    LifecycleResumeEffect(Unit) {
+        generation++
+        onPauseOrDispose { }
+    }
+    val apps by produceState(lastApps, generation) { value = readApps(context) }
+    val rows = LocalContentFocusRequester.current
+    val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
+    val enterDirection = if (rtl) FocusDirection.Right else FocusDirection.Left
+    val backKey = if (rtl) Key.DirectionLeft else Key.DirectionRight
+
+    LazyColumn(
+        modifier = Modifier
+            .width(RAIL_WIDTH)
+            .fillMaxHeight()
+            .padding(top = NuvioTheme.marquee.topBar.contentTop)
+            // A key handler, as the top bar's Down: spatial search could pick a tab instead of a row.
+            .onPreviewKeyEvent { event ->
+                event.type == KeyEventType.KeyDown &&
+                    event.key == backKey &&
+                    runCatching { rows.requestFocus() }.getOrDefault(false)
+            }
+            // Only a move toward the strip enters it: Up, Down and Home's own focus requests do not.
+            .focusProperties {
+                onEnter = {
+                    if (requestedFocusDirection != enterDirection) cancelFocusChange()
+                }
+            }
+            .focusGroup(),
+        contentPadding = PaddingValues(start = 20.dp, end = 12.dp, top = 8.dp, bottom = 24.dp),
+        verticalArrangement = Arrangement.spacedBy(10.dp)
+    ) {
+        items(apps, key = { it.packageName }) { app ->
+            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                Card(onClick = { open(context, app.launch) }, modifier = Modifier.size(TILE_WIDTH, TILE_HEIGHT)) {
+                    Image(
+                        bitmap = app.art,
+                        contentDescription = null,
+                        contentScale = ContentScale.Fit,
+                        modifier = Modifier.fillMaxSize()
+                    )
+                }
+                Text(
+                    text = app.label,
+                    style = MaterialTheme.typography.labelSmall,
+                    color = NuvioTheme.colors.TextPrimary,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    textAlign = TextAlign.Center,
+                    modifier = Modifier.width(TILE_WIDTH).padding(top = 4.dp)
+                )
+            }
+        }
+    }
+}

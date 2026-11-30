@@ -2,6 +2,8 @@
 
 package com.nuvio.tv.ui.screens.settings
 
+import android.content.Intent
+import android.provider.Settings
 import android.text.format.DateUtils
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.animateScrollBy
@@ -27,6 +29,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.tv.material3.ExperimentalTvMaterial3Api
 import androidx.tv.material3.Text
@@ -43,6 +46,8 @@ import com.nuvio.tv.ui.components.FocusMarqueeText
 import com.nuvio.tv.ui.components.marquee.MarqueeFormRow
 import com.nuvio.tv.ui.components.marquee.MarqueeFormRowValue
 import com.nuvio.tv.ui.components.marquee.MarqueeValueRow
+import com.nuvio.tv.ui.screens.apps.isDefaultHome
+import com.nuvio.tv.ui.screens.apps.open
 import com.nuvio.tv.ui.theme.NuvioPrimitives
 import com.nuvio.tv.ui.theme.NuvioTheme
 import kotlinx.coroutines.CoroutineScope
@@ -392,6 +397,13 @@ private fun LazyListScope.generalItems(
     network: NetworkSettingsViewModel,
     initialFocusRequester: FocusRequester?
 ) {
+    item(key = "launcher_section") {
+        SettingsSectionLabel(text = stringResource(R.string.settings_launcher_section))
+    }
+    // The pane's first row, so it takes the entry requester.
+    item(key = "set_home") {
+        SetHomeScreenRow(Modifier.optionalFocusRequester(initialFocusRequester))
+    }
     item(key = "general_section") {
         SettingsSectionLabel(text = stringResource(R.string.advanced_section_navigation))
     }
@@ -400,8 +412,7 @@ private fun LazyListScope.generalItems(
             title = stringResource(R.string.advanced_fast_nav_title),
             subtitle = stringResource(R.string.advanced_fast_nav_subtitle),
             checked = state.fastHorizontalNavigationEnabled,
-            onCheckedChange = { onEvent(AdvancedSettingsEvent.SetFastHorizontalNavigationEnabled(it)) },
-            modifier = Modifier.optionalFocusRequester(initialFocusRequester)
+            onCheckedChange = { onEvent(AdvancedSettingsEvent.SetFastHorizontalNavigationEnabled(it)) }
         )
     }
     item(key = "focus_scrolling") {
@@ -428,6 +439,25 @@ private fun LazyListScope.generalItems(
         }
         item(key = "last_unexpected_close") { LastUnexpectedCloseRow() }
     }
+}
+
+/** Opens Android's home app picker; the value says whether Home already opens this app. */
+@Composable
+private fun SetHomeScreenRow(modifier: Modifier) {
+    val context = LocalContext.current
+    var isHome by remember { mutableStateOf(isDefaultHome(context)) }
+    // Re-read on return from Android's settings.
+    LifecycleResumeEffect(Unit) {
+        isHome = isDefaultHome(context)
+        onPauseOrDispose { }
+    }
+    SettingsValueRow(
+        title = stringResource(R.string.apps_set_home),
+        subtitle = stringResource(R.string.apps_set_home_sub),
+        value = stringResource(if (isHome) R.string.apps_home_on else R.string.apps_home_off),
+        onClick = { open(context, Intent(Settings.ACTION_HOME_SETTINGS)) },
+        modifier = modifier
+    )
 }
 
 /** The history read's result; the row shows no value until it lands. */

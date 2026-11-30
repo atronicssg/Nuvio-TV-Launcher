@@ -1964,11 +1964,11 @@
     <string name="nav_library">Library</string>
     <string name="nav_live_tv">Live TV</string>
     <string name="nav_sports" translatable="false">Sports</string>
-    <string name="sports_loading" translatable="false">Loading games…</string>
+    <string name="sports_loading" translatable="false">Loading matches…</string>
     <string name="sports_failed" translatable="false">Couldn\'t load scores</string>
     <string name="sports_retry" translatable="false">Press OK to retry</string>
-    <string name="sports_no_games" translatable="false">No games today or tomorrow</string>
-    <string name="sports_no_channels" translatable="false">None of your channels matched this game</string>
+    <string name="sports_no_games" translatable="false">No live or upcoming matches this week</string>
+    <string name="sports_no_channels" translatable="false">None of your channels matched this match</string>
     <string name="sports_showing" translatable="false">SHOWING IT</string>
     <string name="sports_maybe" translatable="false">MAYBE</string>
     <string name="sports_live" translatable="false">LIVE</string>
@@ -1976,6 +1976,10 @@
     <string name="nav_apps" translatable="false">Apps</string>
     <string name="apps_device_settings" translatable="false">Device settings</string>
     <string name="apps_set_home" translatable="false">Set as home screen</string>
+    <string name="apps_set_home_sub" translatable="false">Choose what the Home button opens</string>
+    <string name="apps_home_on" translatable="false">Nuvio</string>
+    <string name="apps_home_off" translatable="false">Not set</string>
+    <string name="settings_launcher_section" translatable="false">Launcher</string>
     <string name="apps_open_failed" translatable="false">Couldn\'t open that on this device</string>
     <!-- Live TV (Spec 34 D16, sandbox u34-live-tv-marquee v3) -->
     <string name="live_tv_filter_favorites">Favorites</string>
