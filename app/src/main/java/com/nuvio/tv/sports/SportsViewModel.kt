@@ -67,7 +67,7 @@ class SportsViewModel @Inject constructor(
                 val games = withContext(Dispatchers.IO) { fetch(league) }
                 val channels = withContext(Dispatchers.Default) { channels() }
                 val matched = withContext(Dispatchers.Default) {
-                    games.map { SportsGame(it, matchChannels(it, channels)) }
+                    games.zip(matchGames(games, channels), ::SportsGame)
                 }
                 _state.update { it.copy(loading = false, failed = false, games = matched) }
             } catch (e: CancellationException) {

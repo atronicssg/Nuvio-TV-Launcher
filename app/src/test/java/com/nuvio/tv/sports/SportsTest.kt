@@ -48,6 +48,17 @@ class SportsTest {
     }
 
     @Test
+    fun `matching a list of games gives each game its own channels`() {
+        val later = game.copy(id = "2", startMs = start + 86_400_000)
+        val channels = listOf(
+            channel("Today", "Atletico v Arsenal"),
+            channel("Tomorrow", "Atletico v Arsenal", at = start + 86_400_000)
+        )
+        val all = matchGames(listOf(game, later, game.copy(state = GameState.FINISHED)), channels)
+        assertEquals(listOf(listOf("Today"), listOf("Tomorrow"), emptyList<String>()), all.map { m -> m.map { it.key } })
+    }
+
+    @Test
     fun `finished games have no channels`() {
         assertEquals(emptyList<ChannelMatch>(), matchChannels(game.copy(state = GameState.FINISHED), listOf(channel("ESPN"))))
     }
