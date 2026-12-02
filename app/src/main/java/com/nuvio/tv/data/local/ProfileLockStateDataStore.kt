@@ -72,9 +72,9 @@ class ProfileLockStateDataStore internal constructor(
         )
     }
 
-    /** T5: true only when the primary explicitly granted non-primary Settings access. */
+    /** T5: whether non-primary profiles may open Settings. On unless the primary turned it off (fork default). */
     val settingsAccessGranted: Flow<Boolean> = dataStore.data.map { prefs ->
-        prefs[settingsAccessGrantedKey] ?: false
+        prefs[settingsAccessGrantedKey] ?: true
     }
 
     /** Spec 64 D15: minutes off screen before a PIN profile is asked again; [PinRelock.OFF] = only at start. */
@@ -144,7 +144,7 @@ class ProfileLockStateDataStore internal constructor(
         }
     }
 
-    /** T5: the primary-owned grant; default (absent/false) is the T1 lock. */
+    /** T5: the primary-owned grant; absent means granted; false restores the T1 lock. */
     suspend fun setSettingsAccessGranted(granted: Boolean) {
         dataStore.edit { prefs ->
             prefs[settingsAccessGrantedKey] = granted
