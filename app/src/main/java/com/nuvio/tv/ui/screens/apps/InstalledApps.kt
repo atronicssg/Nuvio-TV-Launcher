@@ -41,7 +41,7 @@ internal fun loadInstalledApps(context: Context): List<InstalledApp> {
 
 /** Banners are 16:9; square icons stay square so they are not stretched. */
 private fun Drawable.toTileBitmap(): ImageBitmap =
-    toBitmap(320, if (intrinsicWidth > intrinsicHeight) 180 else 320).asImageBitmap()
+    toBitmap(256, if (intrinsicWidth > intrinsicHeight) 144 else 256).asImageBitmap()
 
 /** Whether this app is what the Home button opens. */
 internal fun isDefaultHome(context: Context): Boolean {

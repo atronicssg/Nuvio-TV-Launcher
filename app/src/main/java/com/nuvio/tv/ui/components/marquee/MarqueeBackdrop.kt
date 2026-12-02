@@ -48,12 +48,7 @@ internal fun MarqueeBackdropImage(
                 .build()
         }
     }
-    Crossfade(
-        targetState = imageModel,
-        animationSpec = tween(NuvioTheme.motion.durations.overlay),
-        modifier = modifier,
-        label = "marqueeBackdrop"
-    ) { model ->
+    val image: @Composable (ImageRequest?) -> Unit = { model ->
         AsyncImage(
             model = model,
             contentDescription = null,
@@ -69,6 +64,33 @@ internal fun MarqueeBackdropImage(
             alignment = focal
         )
     }
+    if (rememberIsLowRamDevice()) {
+        // One full-screen layer, no second one while fading: the backdrop just swaps.
+        Box(modifier) { image(imageModel) }
+    } else {
+        Crossfade(
+            targetState = imageModel,
+            animationSpec = tween(NuvioTheme.motion.durations.overlay),
+            modifier = modifier,
+            label = "marqueeBackdrop",
+            content = image
+        )
+    }
+}
+
+/** A TV with 2 GB of RAM or less, or one Android itself flags as low-RAM. Read once per process. */
+@Composable
+internal fun rememberIsLowRamDevice(): Boolean {
+    val context = LocalContext.current.applicationContext
+    return remember { isLowRamDevice(context) }
+}
+
+private var lowRamCache: Boolean? = null
+
+internal fun isLowRamDevice(context: android.content.Context): Boolean = lowRamCache ?: run {
+    val am = context.getSystemService(android.content.Context.ACTIVITY_SERVICE) as android.app.ActivityManager
+    val info = android.app.ActivityManager.MemoryInfo().also { am.getMemoryInfo(it) }
+    (am.isLowRamDevice || info.totalMem <= 2L * 1024 * 1024 * 1024).also { lowRamCache = it }
 }
 
 /**

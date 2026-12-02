@@ -105,17 +105,16 @@ object ImageLoaderModule {
                 val memoryInfo = ActivityManager.MemoryInfo()
                 activityManager.getMemoryInfo(memoryInfo)
                 val totalRamMb = memoryInfo.totalMem / (1024 * 1024)
-                // Low-RAM devices (≤2GB): use 0.15 — larger cache reduces GC pressure
-                // from rapid bitmap eviction during scrolling.
-                // Mid-range devices (≤3GB): use 0.20 for decent image caching.
-                // Normal devices (>3GB): use 0.25 for snappy image loading.
-                val cachePercent = when {
-                    totalRamMb <= 2048 -> 0.15
-                    totalRamMb <= 3072 -> 0.20
-                    else -> 0.25
+                // A fixed byte cap by RAM tier. A percentage would be taken of the app's heap,
+                // which largeHeap makes big, and Coil's percent and byte settings exclude each
+                // other. Low-RAM TVs keep more for the player and for other apps.
+                val capMb = when {
+                    totalRamMb <= 2048 -> 48
+                    totalRamMb <= 3072 -> 80
+                    else -> 128
                 }
                 MemoryCache.Builder()
-                    .maxSizePercent(context, cachePercent)
+                    .maxSizeBytes(capMb * 1024L * 1024L)
                     .build()
             }
             .diskCache {
