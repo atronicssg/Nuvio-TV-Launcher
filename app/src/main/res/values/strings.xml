@@ -2128,7 +2128,7 @@
     <string name="live_tv_pack_offer">%1$s free channels from %2$s countries, checked twice a day</string>
     <!-- Spec 73 D11 (Q2): the SUGGESTED row's line minus its figures, when monitor/pack.json cannot be read. -->
     <string name="live_tv_pack_offer_unknown">Free channels from many countries, checked twice a day</string>
-    <string name="live_tv_pack_home">Nuvio-KE-channels on GitHub</string>
+    <string name="live_tv_pack_home">Nuvio-AT-channels on GitHub</string>
     <string name="live_tv_pack_add">Add pack</string>
     <!-- Spec 73 D11 (Q3): a failed pack add on Sources (the guide suggestions' toast pattern). -->
     <string name="live_tv_pack_add_failed">Could not add the channel pack: %1$s</string>

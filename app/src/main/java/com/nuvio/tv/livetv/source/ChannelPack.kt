@@ -55,7 +55,7 @@ data class PackSummary(val channels: Int, val countries: Int, val bytes: Long)
 object ChannelPack {
     const val SOURCE_ID = "pack"
     const val NAME = "Channel pack"
-    const val BASE_URL = "https://raw.githubusercontent.com/Arshad-Kamal/Nuvio-KE-channels/main/"
+    const val BASE_URL = "https://raw.githubusercontent.com/atronicssg/Nuvio-AT-channels/main/"
     const val STATE_URL = BASE_URL + "monitor/state.tsv"
     const val STREAMS_URL = BASE_URL + "pool/streams.tsv"
     const val SUMMARY_URL = BASE_URL + "monitor/pack.json"

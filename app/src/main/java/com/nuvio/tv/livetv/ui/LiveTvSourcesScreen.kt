@@ -825,7 +825,7 @@ private fun GuideSuggestionRow(
 
 /**
  * The SUGGESTED pack row's line (Spec 73 D6, stage 2): "21,037 free channels from 177 countries,
- * checked twice a day · 1.6 MB · Nuvio-KE-channels on GitHub"; without figures, no count or size.
+ * checked twice a day · 1.6 MB · Nuvio-AT-channels on GitHub"; without figures, no count or size.
  */
 @Composable
 private fun packOfferFacts(offer: PackOffer, numbers: NumberFormat): List<String> {
