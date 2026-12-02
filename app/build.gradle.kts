@@ -107,7 +107,7 @@ android {
         targetSdk = 36
         versionCode = 1479
         versionName = "0.04-at1"
-        resValue("string", "app_name", "Nuvio Launcher")
+        resValue("string", "app_name", "Nuvio AT")
         // JUnit4 instrumented tests (Spec 55 C5: StripListRowFocusTest); AGP sets no runner by default.
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
