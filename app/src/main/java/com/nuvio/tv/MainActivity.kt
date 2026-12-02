@@ -1090,6 +1090,8 @@ class MainActivity : ComponentActivity() {
         }
         // Spec 104 S2d: connected trackers refresh on resume (cold start included), gated; none in a keyless build.
         trackingSyncScheduler.onAppForeground()
+        // A launcher is resumed on every Home press, rarely started: check here too (still at most every 6 hours).
+        updateController.autoCheckIfDue()
     }
 
     override fun onNewIntent(intent: Intent) {

@@ -117,7 +117,7 @@ class UpdateReleaseTest {
     }
 
     @Test
-    fun `auto check at most once a day, and when the clock went back`() {
+    fun `auto check at most once per interval, and when the clock went back`() {
         val day = AUTO_CHECK_INTERVAL_MS
         assertTrue(autoCheckDue(nowMs = 10 * day, lastAttemptMs = 0L))
         assertFalse(autoCheckDue(nowMs = 10 * day, lastAttemptMs = 10 * day - day + 1))

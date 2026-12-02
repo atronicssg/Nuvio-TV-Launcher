@@ -153,9 +153,9 @@ fun rateLimitOutcome(code: Int, headers: Headers, nowMs: Long): CheckOutcome.Rat
 // Bounds header numbers so seconds x 1000 cannot overflow (year ~2286).
 private const val MAX_EPOCH_S = 9_999_999_999L
 
-internal const val AUTO_CHECK_INTERVAL_MS = 24L * 60 * 60 * 1000
+internal const val AUTO_CHECK_INTERVAL_MS = 6L * 60 * 60 * 1000
 
-/** At most once a day; a last attempt in the future (the clock was set back after boot) is due. */
+/** At most once every 6 hours; a last attempt in the future (the clock was set back after boot) is due. */
 fun autoCheckDue(nowMs: Long, lastAttemptMs: Long): Boolean =
     lastAttemptMs <= 0L || lastAttemptMs > nowMs || nowMs - lastAttemptMs >= AUTO_CHECK_INTERVAL_MS
 
