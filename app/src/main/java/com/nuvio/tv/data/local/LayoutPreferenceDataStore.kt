@@ -196,11 +196,10 @@ class LayoutPreferenceDataStore @Inject constructor(
         prefs[focusedPosterBackdropTrailerMutedKey] ?: true
     }
 
-    val trailerAutoplayMode: Flow<TrailerAutoplayMode> = profileFlow { prefs ->
-        TrailerAutoplayMode.of(
-            enabled = prefs[focusedPosterBackdropTrailerEnabledKey] ?: false,
-            card = prefs[trailerCardPreviewKey] ?: false
-        )
+    // Nuvio AT: trailer previews stay off whatever is stored (a profile sync may still write the keys): a
+    // playing preview costs a decoder and memory on 2 GB boxes and makes Home scrolling stutter.
+    val trailerAutoplayMode: Flow<TrailerAutoplayMode> = profileFlow { _ ->
+        TrailerAutoplayMode.OFF
     }
 
     val trailerCardPreviewDelaySeconds: Flow<Int> = profileFlow { prefs ->
