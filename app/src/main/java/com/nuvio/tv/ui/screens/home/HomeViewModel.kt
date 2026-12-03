@@ -339,7 +339,9 @@ class HomeViewModel @Inject constructor(
     internal var homeDrawFilter: HomeDrawFilter? = null
     private var catalogRowsDirty = false
     internal var hasRenderedFirstCatalog = false
-    internal val catalogLoadSemaphore = Semaphore(MAX_CATALOG_LOAD_CONCURRENCY)
+    internal val lowRamBox: Boolean = com.nuvio.tv.ui.components.marquee.isLowRamDevice(appContext)
+    // Nuvio AT: two loads at a time on a 2 GB box (five parse and hold five rows' images at once).
+    internal val catalogLoadSemaphore = Semaphore(if (lowRamBox) 2 else MAX_CATALOG_LOAD_CONCURRENCY)
     internal val pendingCatalogLoads = PendingCatalogLoads()
     internal val activeCatalogLoadJobs = mutableSetOf<Job>()
     internal var activeCatalogLoadSignature: String? = null
@@ -410,7 +412,8 @@ class HomeViewModel @Inject constructor(
     internal var startupAuthNoticeJob: Job? = null
 
     // Lazy catalog loading
-    internal val eagerCatalogLoadCount: Int = 8
+    // Nuvio AT: the first four rows on a 2 GB box; the rest load as they are scrolled to (no background sweep).
+    internal val eagerCatalogLoadCount: Int = if (lowRamBox) 4 else 8
     internal val lazyLoadRequestedKeys: MutableSet<String> = ConcurrentHashMap.newKeySet()
     internal val pendingLazyCatalogs = linkedMapOf<String, Pair<Addon, CatalogDescriptor>>()
     // nt2: reserved-headroom background sweep state

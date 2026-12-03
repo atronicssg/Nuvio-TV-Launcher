@@ -305,7 +305,7 @@ internal suspend fun HomeViewModel.loadAllCatalogsPipeline(
 
         // nt2: kick the reserved-headroom background sweep so the remaining
         // lazy catalogues fill in on their own, without waiting for scroll.
-        startReservedHeadroomSweep(generation)
+        if (!lowRamBox) startReservedHeadroomSweep(generation)
 
         // Immediately schedule an update so placeholder rows appear in the UI
         // while catalogs are still loading.
