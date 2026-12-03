@@ -56,12 +56,14 @@ object NuvioMotion {
     val tokens = NuvioMotionTokens(
         durations = NuvioMotionDurations(
             instant = 0,
-            quick = 125,
+            // Nuvio AT: no transitions on low-power boxes. `fast` stays: NuvioScrollDefaults reads it as a
+            // spring stiffness (it must stay above zero); [focusTween] is instant like the rest.
+            quick = 0,
             fast = 180,
-            medium = 350,
-            slow = 450,
-            overlay = 400,
-            hero = 450,
+            medium = 0,
+            slow = 0,
+            overlay = 0,
+            hero = 0,
             shimmer = 1200
         ),
         easings = NuvioMotionEasings(
@@ -70,15 +72,15 @@ object NuvioMotion {
             decelerate = LinearOutSlowInEasing,
             accelerate = CubicBezierEasing(0.4f, 0f, 1f, 1f)
         ),
-        focusScale = 1.02f,
-        selectedScale = 1.01f,
-        pressedScale = 0.98f,
+        focusScale = 1f,
+        selectedScale = 1f,
+        pressedScale = 1f,
         reducedMotionScale = 1f
     )
 
     fun <T> quickTween(): TweenSpec<T> = tween(tokens.durations.quick, easing = tokens.easings.standard)
 
-    fun <T> focusTween(): TweenSpec<T> = tween(tokens.durations.fast, easing = tokens.easings.standard)
+    fun <T> focusTween(): TweenSpec<T> = tween(0)
 
     fun <T> mediumTween(): TweenSpec<T> = tween(tokens.durations.medium, easing = tokens.easings.standard)
 

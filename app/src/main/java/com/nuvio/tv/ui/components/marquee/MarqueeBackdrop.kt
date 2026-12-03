@@ -24,6 +24,9 @@ import coil3.request.ImageRequest
 import com.nuvio.tv.ui.theme.NuvioPrimitives
 import com.nuvio.tv.ui.theme.NuvioTheme
 
+private const val BACKDROP_MAX_W = 960
+private const val BACKDROP_MAX_H = 540
+
 /** Backdrop focal point ~70% 30% (Marquee spec §Screens "Home"; Home, Search, Stream, loading). */
 internal val BACKDROP_FOCAL = BiasAlignment(horizontalBias = 0.4f, verticalBias = -0.4f)
 
@@ -44,7 +47,12 @@ internal fun MarqueeBackdropImage(
         url?.let {
             ImageRequest.Builder(context)
                 .data(it)
-                .size(width = metrics.widthPixels, height = metrics.heightPixels)
+                .size(
+                    // Nuvio AT: decoded at most 960 x 540 (the scrims hide the softness); a 1080p
+                    // backdrop is 8 MB of bitmap, three of them in the cache is the stutter on 2 GB.
+                    width = minOf(metrics.widthPixels, BACKDROP_MAX_W),
+                    height = minOf(metrics.heightPixels, BACKDROP_MAX_H)
+                )
                 .build()
         }
     }

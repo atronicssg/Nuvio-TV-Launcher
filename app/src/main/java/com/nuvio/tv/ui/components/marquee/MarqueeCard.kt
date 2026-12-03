@@ -43,7 +43,6 @@ import androidx.compose.ui.zIndex
 import androidx.tv.material3.Border
 import androidx.tv.material3.Card
 import androidx.tv.material3.CardDefaults
-import androidx.tv.material3.Glow
 import androidx.tv.material3.Icon
 import androidx.tv.material3.Text
 import com.nuvio.tv.ui.theme.NuvioPrimitives
@@ -105,8 +104,9 @@ internal fun MarqueeCard(
             focusedContainerColor = containerColor
         ),
         border = CardDefaults.border(border = edge, focusedBorder = if (showFocusChrome) ring else Border.None),
-        scale = CardDefaults.scale(focusedScale = if (showFocusChrome) focusedScale else 1f),
-        glow = CardDefaults.glow(focusedGlow = Glow(elevationColor = glowColor, elevation = marquee.glowCardElevation))
+        // Nuvio AT: no focus zoom or glow (each focused card was an extra layer and shadow).
+        scale = CardDefaults.scale(focusedScale = 1f),
+        glow = CardDefaults.glow()
     ) {
         Box(modifier = Modifier.fillMaxSize().clip(cardShape), content = content)
     }

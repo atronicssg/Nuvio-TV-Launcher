@@ -1,6 +1,5 @@
 package com.nuvio.tv.core.tmdb
 
-import android.content.res.Resources
 
 /**
  * Resolution-aware TMDB source-size selection.
@@ -13,15 +12,8 @@ import android.content.res.Resources
  */
 object TmdbImageSizes {
 
-    val backdrop: String by lazy {
-        // Resources.getSystem() is null on the JVM (local unit tests) and can be null
-        // very early in process start — fall back to the historical w1280 there.
-        val longestSide = runCatching { Resources.getSystem().displayMetrics }
-            .getOrNull()
-            ?.let { maxOf(it.widthPixels, it.heightPixels) }
-            ?: 0
-        if (longestSide > 1600) "original" else "w1280"
-    }
+    // Nuvio AT: w780 always: the backdrop decodes at 960 x 540, and a smaller file downloads and decodes faster.
+    val backdrop: String = "w780"
 }
 
 /** TMDB image URL for [path] at [size] (e.g. "w500", [TmdbImageSizes.backdrop]); null for a missing/blank path. */
