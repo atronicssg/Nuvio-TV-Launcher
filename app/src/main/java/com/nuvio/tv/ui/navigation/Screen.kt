@@ -5,6 +5,8 @@ import com.nuvio.tv.core.util.encodeUrlArg
 
 sealed class Screen(val route: String) {
     data object Home : Screen("home")
+    /** The catalog Home (movies and shows rows); the start screen ([Home]) loads none of them. */
+    data object Browse : Screen("browse")
     data object Detail : Screen("detail/{itemId}/{itemType}?addonBaseUrl={addonBaseUrl}&returnFocusSeason={returnFocusSeason}&returnFocusEpisode={returnFocusEpisode}&returnToHomeOnBack={returnToHomeOnBack}&heroBackdropUrl={heroBackdropUrl}") {
 
         fun createRoute(

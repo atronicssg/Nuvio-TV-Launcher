@@ -934,6 +934,7 @@ class MainActivity : ComponentActivity() {
                     val strNavLibrary = stringResource(R.string.nav_library)
                     val strNavSettings = stringResource(R.string.nav_settings)
                     val strNavApps = stringResource(R.string.nav_apps)
+                    val strNavBrowse = stringResource(R.string.nav_browse)
                     val strNavSports = stringResource(R.string.nav_sports)
                     val topBarTabs = remember(
                         strNavHome,
@@ -943,12 +944,14 @@ class MainActivity : ComponentActivity() {
                         strNavLibrary,
                         strNavSettings,
                         strNavApps,
+                        strNavBrowse,
                         strNavSports,
                         discoverLocation,
                         liveTvEnabled
                     ) {
                         val labels = mapOf(
                             Screen.Home.route to strNavHome,
+                            Screen.Browse.route to strNavBrowse,
                             Screen.LiveTv.route to strNavLiveTv,
                             Screen.Search.route to strNavSearch,
                             Screen.Discover.route to strNavDiscover,

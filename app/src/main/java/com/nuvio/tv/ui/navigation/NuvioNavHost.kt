@@ -57,6 +57,7 @@ import com.nuvio.tv.ui.screens.profile.ProfileSelectionScreen
 import com.nuvio.tv.ui.screens.tmdb.TmdbEntityBrowseScreen
 import com.nuvio.tv.ui.screens.home.HeroBackdropState
 import com.nuvio.tv.core.profile.ActiveRatingCap
+import com.nuvio.tv.navigateToTopBarRoute
 import dagger.hilt.android.EntryPointAccessors
 import kotlinx.coroutines.launch
 
@@ -140,39 +141,58 @@ fun NuvioNavHost(
             }
         }
     ) {
-        composable(Screen.Home.route) {
-            com.nuvio.tv.ui.screens.apps.HomeWithApps {
-                HomeScreen(
-                    onNavigateToDetail = { itemId, itemType, addonBaseUrl ->
-                        val heroBackdrop = HeroBackdropState.consumeForTitle(itemId, itemType)
-                        navController.navigate(
-                            Screen.Detail.createRoute(
-                                itemId = itemId,
-                                itemType = itemType,
-                                addonBaseUrl = addonBaseUrl,
-                                heroBackdropUrl = heroBackdrop
-                            )
+        // The start screen: apps, Continue Watching, shortcuts and football scores, no catalogs
+        // (`light` makes its HomeViewModel skip them).
+        composable(
+            route = Screen.Home.route,
+            arguments = listOf(navArgument("light") { type = NavType.BoolType; defaultValue = true })
+        ) {
+            com.nuvio.tv.ui.screens.apps.LauncherHomeScreen(
+                liveTvEnabled = Screen.LiveTv.route in topBarRoutes,
+                onContinueWatchingClick = { item ->
+                    navController.navigate(continueWatchingStreamRoute(item))
+                },
+                onOpenLiveTv = { navigateToTopBarRoute(navController, Screen.LiveTv.route) },
+                onOpenBrowse = { navigateToTopBarRoute(navController, Screen.Browse.route) },
+                onOpenSports = { navigateToTopBarRoute(navController, Screen.Sports.route) }
+            )
+        }
+
+        // The catalog Home, now its own tab: its view model loads every row.
+        composable(
+            route = Screen.Browse.route,
+            arguments = listOf(navArgument("light") { type = NavType.BoolType; defaultValue = false })
+        ) {
+            HomeScreen(
+                onNavigateToDetail = { itemId, itemType, addonBaseUrl ->
+                    val heroBackdrop = HeroBackdropState.consumeForTitle(itemId, itemType)
+                    navController.navigate(
+                        Screen.Detail.createRoute(
+                            itemId = itemId,
+                            itemType = itemType,
+                            addonBaseUrl = addonBaseUrl,
+                            heroBackdropUrl = heroBackdrop
                         )
-                    },
-                    onContinueWatchingClick = { item ->
-                        navController.navigate(continueWatchingStreamRoute(item))
-                    },
-                    onContinueWatchingStartFromBeginning = { item ->
-                        navController.navigate(
-                            continueWatchingStreamRoute(item, startFromBeginning = true)
-                        )
-                    },
-                    onContinueWatchingPlayManually = { item ->
-                        navController.navigate(
-                            continueWatchingStreamRoute(item, manualSelection = true)
-                        )
-                    },
-                    onNavigateToFolderDetail = { collectionId, folderId ->
-                        navController.navigate(Screen.FolderDetail.createRoute(collectionId, folderId))
-                    },
-                    onNavigateToAddons = onOpenAddons
-                )
-            }
+                    )
+                },
+                onContinueWatchingClick = { item ->
+                    navController.navigate(continueWatchingStreamRoute(item))
+                },
+                onContinueWatchingStartFromBeginning = { item ->
+                    navController.navigate(
+                        continueWatchingStreamRoute(item, startFromBeginning = true)
+                    )
+                },
+                onContinueWatchingPlayManually = { item ->
+                    navController.navigate(
+                        continueWatchingStreamRoute(item, manualSelection = true)
+                    )
+                },
+                onNavigateToFolderDetail = { collectionId, folderId ->
+                    navController.navigate(Screen.FolderDetail.createRoute(collectionId, folderId))
+                },
+                onNavigateToAddons = onOpenAddons
+            )
         }
 
         composable(

@@ -84,8 +84,15 @@ class HomeViewModel @Inject constructor(
     internal val activeContentFilter: com.nuvio.tv.core.contentfilter.ActiveContentFilter,
     internal val titleTagLookup: com.nuvio.tv.core.contentfilter.TitleTagLookup,
     private val scoutHomeRow: com.nuvio.tv.core.scout.ScoutHomeRow,
-    internal val mdbListHomeRows: com.nuvio.tv.data.mdblist.MdbListHomeRows
+    internal val mdbListHomeRows: com.nuvio.tv.data.mdblist.MdbListHomeRows,
+    savedStateHandle: androidx.lifecycle.SavedStateHandle
 ) : ViewModel() {
+    /**
+     * Nuvio AT: the start screen (route "home", argument `light` = true) shows Continue Watching only, so
+     * this instance loads no catalogs, collections or picks; the Browse tab's instance loads them all.
+     */
+    internal val lightMode: Boolean = savedStateHandle.get<Boolean>("light") == true
+
     companion object {
         internal const val TAG = "HomeViewModel"
         internal const val STARTUP_GRACE_PERIOD_MS = 1_500L
@@ -458,8 +465,9 @@ class HomeViewModel @Inject constructor(
             loadDisabledHomeCatalogPreference()
             loadCustomCatalogTitles()
             observeBlurUnwatchedEpisodes()
-            observeCollections()
             observeContentFilterRedrawsPipeline()
+            if (!lightMode) {
+            observeCollections()
             observeInstalledAddons()
             viewModelScope.launch {
                 scoutHomeRow.items().collect { picks -> _uiState.update { it.copy(scoutPicks = picks) } }
@@ -477,6 +485,7 @@ class HomeViewModel @Inject constructor(
                 homeRefreshSignal.events.collect {
                     loadAllCatalogs(addonsCache, forceReload = true)
                 }
+            }
             }
 
             // Clear CW state when the active profile id changes while this VM lives

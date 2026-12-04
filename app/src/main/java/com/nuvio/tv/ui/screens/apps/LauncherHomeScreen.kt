@@ -1,0 +1,293 @@
+package com.nuvio.tv.ui.screens.apps
+
+import android.text.format.DateFormat
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.items
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.foundation.background
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.lifecycle.compose.LifecycleResumeEffect
+import androidx.tv.material3.MaterialTheme
+import androidx.tv.material3.Text
+import coil3.compose.AsyncImage
+import com.nuvio.tv.LocalContentFocusRequester
+import com.nuvio.tv.R
+import com.nuvio.tv.domain.model.ContinueWatchingItem
+import com.nuvio.tv.sports.GameState
+import com.nuvio.tv.sports.SportsGame
+import com.nuvio.tv.sports.SportsViewModel
+import com.nuvio.tv.ui.components.marquee.MarqueeCard
+import com.nuvio.tv.ui.screens.home.HomeViewModel
+import com.nuvio.tv.ui.theme.NuvioTheme
+import java.util.Date
+
+private val CW_WIDTH = 220.dp
+private val CW_HEIGHT = 124.dp
+private val SCORE_WIDTH = 250.dp
+private val SCORE_HEIGHT = 84.dp
+private val SHORTCUT_WIDTH = 230.dp
+private val SHORTCUT_HEIGHT = 84.dp
+private const val MAX_CW = 12
+private const val MAX_SCORES = 8
+
+/**
+ * The start screen: the apps strip on the left, then shortcuts to Live TV and Browse, Continue Watching and
+ * football scores. It loads no catalogs; those live behind the Browse tab. [homeViewModel] is the light
+ * instance of the route (`light` = true), which runs the Continue Watching pipeline only.
+ */
+@Composable
+fun LauncherHomeScreen(
+    liveTvEnabled: Boolean,
+    onContinueWatchingClick: (ContinueWatchingItem) -> Unit,
+    onOpenLiveTv: () -> Unit,
+    onOpenBrowse: () -> Unit,
+    onOpenSports: () -> Unit,
+    homeViewModel: HomeViewModel = hiltViewModel(),
+    sportsViewModel: SportsViewModel = hiltViewModel()
+) {
+    HomeWithApps {
+        val homeState by homeViewModel.uiState.collectAsState()
+        val sportsState by sportsViewModel.state.collectAsState()
+        if (liveTvEnabled) {
+            LifecycleResumeEffect(sportsViewModel) {
+                sportsViewModel.refresh()
+                onPauseOrDispose { }
+            }
+        }
+        val firstFocus = LocalContentFocusRequester.current
+        val side = NuvioTheme.layout.tvSafeHorizontal
+        val watching = remember(homeState.continueWatchingItems) { homeState.continueWatchingItems.take(MAX_CW) }
+        val scores = remember(sportsState.games) { sportsState.games.take(MAX_SCORES) }
+
+        LazyColumn(
+            modifier = Modifier.fillMaxSize(),
+            contentPadding = PaddingValues(top = NuvioTheme.marquee.topBar.contentTop + 8.dp, bottom = 32.dp),
+            verticalArrangement = Arrangement.spacedBy(20.dp)
+        ) {
+            item(key = "shortcuts") {
+                LazyRow(
+                    contentPadding = PaddingValues(horizontal = side),
+                    horizontalArrangement = Arrangement.spacedBy(12.dp)
+                ) {
+                    item {
+                        Tile(
+                            title = stringResource(R.string.home_shortcut_browse),
+                            onClick = onOpenBrowse,
+                            modifier = Modifier.focusRequester(firstFocus)
+                        )
+                    }
+                    if (liveTvEnabled) {
+                        item { Tile(title = stringResource(R.string.nav_live_tv), onClick = onOpenLiveTv) }
+                    }
+                }
+            }
+            if (watching.isNotEmpty()) {
+                item(key = "continue_watching") {
+                    Section(stringResource(R.string.continue_watching)) {
+                        LazyRow(
+                            contentPadding = PaddingValues(horizontal = side),
+                            horizontalArrangement = Arrangement.spacedBy(12.dp)
+                        ) {
+                            items(watching, key = { it.stableKey() }) { item ->
+                                WatchingCard(item, onClick = { onContinueWatchingClick(item) })
+                            }
+                        }
+                    }
+                }
+            }
+            if (liveTvEnabled && scores.isNotEmpty()) {
+                item(key = "football") {
+                    Section(stringResource(R.string.home_football)) {
+                        LazyRow(
+                            contentPadding = PaddingValues(horizontal = side),
+                            horizontalArrangement = Arrangement.spacedBy(12.dp)
+                        ) {
+                            items(scores, key = { it.game.id }) { entry ->
+                                ScoreCard(entry, onClick = onOpenSports)
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun Section(title: String, content: @Composable () -> Unit) {
+    Column {
+        Text(
+            text = title,
+            style = MaterialTheme.typography.titleMedium,
+            color = NuvioTheme.colors.TextPrimary,
+            modifier = Modifier.padding(start = NuvioTheme.layout.tvSafeHorizontal, bottom = 8.dp)
+        )
+        content()
+    }
+}
+
+@Composable
+private fun Tile(title: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
+    MarqueeCard(
+        onClick = onClick,
+        width = SHORTCUT_WIDTH,
+        height = SHORTCUT_HEIGHT,
+        modifier = modifier,
+        containerColor = NuvioTheme.colors.BackgroundCard
+    ) {
+        Text(
+            text = title,
+            style = MaterialTheme.typography.titleMedium,
+            color = NuvioTheme.colors.TextPrimary,
+            modifier = Modifier.align(Alignment.Center)
+        )
+    }
+}
+
+@Composable
+private fun WatchingCard(item: ContinueWatchingItem, onClick: () -> Unit) {
+    val title: String
+    val detail: String
+    val image: String?
+    val progress: Float
+    when (item) {
+        is ContinueWatchingItem.InProgress -> {
+            val p = item.progress
+            title = p.name
+            detail = episodeLabel(p.season, p.episode)
+            image = item.episodeThumbnail ?: p.backdrop ?: p.poster
+            progress = p.progressPercentage.coerceIn(0f, 1f)
+        }
+        is ContinueWatchingItem.NextUp -> {
+            val info = item.info
+            title = info.name
+            detail = episodeLabel(info.season, info.episode)
+            image = info.thumbnail ?: info.backdrop ?: info.poster
+            progress = 0f
+        }
+    }
+    Column(Modifier.width(CW_WIDTH)) {
+        MarqueeCard(
+            onClick = onClick,
+            width = CW_WIDTH,
+            height = CW_HEIGHT,
+            containerColor = NuvioTheme.colors.BackgroundCard
+        ) {
+            if (image != null) {
+                AsyncImage(
+                    model = image,
+                    contentDescription = null,
+                    contentScale = ContentScale.Crop,
+                    modifier = Modifier.fillMaxSize()
+                )
+            }
+            if (progress > 0f) {
+                Box(
+                    Modifier
+                        .align(Alignment.BottomStart)
+                        .fillMaxWidth(progress)
+                        .height(4.dp)
+                        .clip(MaterialTheme.shapes.extraSmall)
+                        .background(NuvioTheme.colors.Primary)
+                )
+            }
+        }
+        Text(
+            text = title,
+            style = MaterialTheme.typography.labelMedium,
+            color = NuvioTheme.colors.TextPrimary,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.padding(top = 6.dp)
+        )
+        if (detail.isNotEmpty()) {
+            Text(
+                text = detail,
+                style = MaterialTheme.typography.labelSmall,
+                color = NuvioTheme.colors.TextSecondary,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
+            )
+        }
+    }
+}
+
+@Composable
+private fun ScoreCard(entry: SportsGame, onClick: () -> Unit) {
+    val context = LocalContext.current
+    val game = entry.game
+    val detail = when (game.state) {
+        GameState.UPCOMING -> {
+            val time = Date(game.startMs)
+            DateFormat.format("EEE ", time).toString() + DateFormat.getTimeFormat(context).format(time)
+        }
+        GameState.LIVE -> stringResource(R.string.sports_live) + "  ·  " + game.status
+        GameState.FINISHED -> game.status
+    }
+    val showScore = game.state != GameState.UPCOMING
+    MarqueeCard(
+        onClick = onClick,
+        width = SCORE_WIDTH,
+        height = SCORE_HEIGHT,
+        containerColor = NuvioTheme.colors.BackgroundCard
+    ) {
+        Column(
+            Modifier
+                .fillMaxSize()
+                .padding(horizontal = 14.dp, vertical = 8.dp),
+            verticalArrangement = Arrangement.Center
+        ) {
+            Text(
+                text = game.home.name + if (showScore) "  " + game.home.score.orEmpty() else "",
+                style = MaterialTheme.typography.bodyMedium,
+                color = NuvioTheme.colors.TextPrimary,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
+            )
+            Text(
+                text = game.away.name + if (showScore) "  " + game.away.score.orEmpty() else "",
+                style = MaterialTheme.typography.bodyMedium,
+                color = NuvioTheme.colors.TextPrimary,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
+            )
+            Text(
+                text = detail,
+                style = MaterialTheme.typography.labelSmall,
+                color = NuvioTheme.colors.TextSecondary,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
+            )
+        }
+    }
+}
+
+private fun episodeLabel(season: Int?, episode: Int?): String =
+    if (season != null && episode != null) "S$season · E$episode" else ""
+
+private fun ContinueWatchingItem.stableKey(): String = when (this) {
+    is ContinueWatchingItem.InProgress -> "p:${progress.contentId}:${progress.videoId}"
+    is ContinueWatchingItem.NextUp -> "n:${info.contentId}:${info.season}:${info.episode}"
+}

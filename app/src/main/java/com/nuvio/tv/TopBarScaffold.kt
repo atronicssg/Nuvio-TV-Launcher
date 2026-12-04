@@ -121,6 +121,7 @@ val LocalTopBarFocused = compositionLocalOf { false }
  */
 internal fun topBarTabRoutes(discoverLocation: DiscoverLocation?, liveTvEnabled: Boolean?): List<String> = buildList {
     add(Screen.Home.route)
+    add(Screen.Browse.route)
     if (liveTvEnabled == true) {
         add(Screen.LiveTv.route)
         add(Screen.Sports.route)

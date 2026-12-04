@@ -1974,6 +1974,9 @@
     <string name="sports_live" translatable="false">LIVE</string>
     <string name="sports_channel_count" translatable="false">Channels: %1$d</string>
     <string name="nav_apps" translatable="false">Apps</string>
+    <string name="nav_browse" translatable="false">Browse</string>
+    <string name="home_shortcut_browse" translatable="false">Movies &amp; shows</string>
+    <string name="home_football" translatable="false">Football</string>
     <string name="apps_device_settings" translatable="false">Device settings</string>
     <string name="apps_set_home" translatable="false">Set as home screen</string>
     <string name="apps_set_home_sub" translatable="false">Choose what the Home button opens</string>
