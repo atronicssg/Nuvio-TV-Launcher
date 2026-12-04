@@ -6,7 +6,7 @@ import org.junit.Test
 class ThemeAccessTest {
     @Test
     fun everyThemeIsSelectableWhiteFirst() {
-        assertEquals(AppTheme.WHITE, selectableAppThemes.first())
+        assertEquals(AppTheme.ATRONICS, selectableAppThemes.first())
         assertEquals(AppTheme.entries.toSet(), selectableAppThemes.toSet())
         assertEquals(AppTheme.entries.size, selectableAppThemes.size)
     }
@@ -15,6 +15,6 @@ class ThemeAccessTest {
     fun storedThemeIsKeptAndNoneReadsWhite() {
         assertEquals(AppTheme.GOLD, resolveAppTheme(AppTheme.GOLD))
         assertEquals(AppTheme.OCEAN, resolveAppTheme(AppTheme.OCEAN))
-        assertEquals(AppTheme.WHITE, resolveAppTheme(null))
+        assertEquals(AppTheme.ATRONICS, resolveAppTheme(null))
     }
 }

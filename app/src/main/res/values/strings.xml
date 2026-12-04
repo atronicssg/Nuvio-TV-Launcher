@@ -418,6 +418,7 @@
     <string name="theme_color_amber">Amber</string>
     <string name="theme_color_rose">Rose</string>
     <string name="theme_color_white">White</string>
+    <string name="theme_color_atronics" translatable="false">A-Tronics</string>
     <string name="appearance_amoled_mode_title">AMOLED mode</string>
     <string name="appearance_amoled_mode_subtitle">Use pure black for app backgrounds</string>
     <string name="appearance_pure_black_surfaces_title">Pure black surfaces</string>

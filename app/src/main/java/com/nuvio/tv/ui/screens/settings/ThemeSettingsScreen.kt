@@ -460,6 +460,7 @@ private fun SettingsThemeSwatches(
 @Composable
 private fun AppTheme.localizedName(): String = when (this) {
     AppTheme.GOLD -> stringResource(R.string.theme_color_gold)
+    AppTheme.ATRONICS -> stringResource(R.string.theme_color_atronics)
     AppTheme.JADE -> stringResource(R.string.theme_color_jade)
     AppTheme.ROSE_GOLD -> stringResource(R.string.theme_color_rose_gold)
     AppTheme.ARCTIC_BLUE -> stringResource(R.string.theme_color_arctic_blue)

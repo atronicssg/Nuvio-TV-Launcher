@@ -93,6 +93,7 @@ object ThemeColors {
 
     fun getColorPalette(theme: AppTheme): ThemeColorPalette {
         return when (theme) {
+            AppTheme.ATRONICS -> SupporterThemeColors.ATronics
             AppTheme.GOLD -> SupporterThemeColors.Gold
             AppTheme.JADE -> SupporterThemeColors.Jade
             AppTheme.ROSE_GOLD -> SupporterThemeColors.RoseGold

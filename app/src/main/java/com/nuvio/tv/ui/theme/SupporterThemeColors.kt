@@ -28,6 +28,13 @@ private val arcticBlueGradient = listOf(
     Color(0xFF4D55E8)
 )
 
+// A-Tronics: the AT mark's sky-blue to royal-blue (#38BDF8 to #1D4ED8) on blue-tinted black.
+private val aTronicsGradient = listOf(
+    Color(0xFF38BDF8),
+    Color(0xFF2B8CEB),
+    Color(0xFF1D4ED8)
+)
+
 private val graphiteGradient = listOf(
     Color(0xFFF3F5F7),
     Color(0xFFAAB2BE),
@@ -92,6 +99,24 @@ object SupporterThemeColors {
         field = Color(0xFF2C1E28),
         menu = Color(0xFF241921),
         modal = Color(0xFF1F161D)
+    )
+
+    val ATronics = ThemeColorPalette(
+        secondary = Color(0xFF2B8CEB),
+        secondaryVariant = Color(0xFF1D4ED8),
+        accentGradient = aTronicsGradient,
+        focusRing = Color(0xFF38BDF8),
+        focusRingGradient = aTronicsGradient,
+        focusBackground = Color(0xFF10264A),
+        background = Color(0xFF05080F),
+        backgroundElevated = Color(0xFF0E141F),
+        backgroundCard = Color(0xFF111A28),
+        surface = Color(0xFF0F1724),
+        surfaceVariant = Color(0xFF182438),
+        panel = Color(0xFF0E141F),
+        field = Color(0xFF142033),
+        menu = Color(0xFF0F1724),
+        modal = Color(0xFF0E141F)
     )
 
     val ArcticBlue = ThemeColorPalette(
