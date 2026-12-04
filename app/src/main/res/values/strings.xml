@@ -439,7 +439,7 @@
     <string name="about_version_credits">Version and credits</string>
     <string name="about_edition" translatable="false">KAMAL EDITION</string>
     <string name="about_fork_credit">Overhauled and reimagined by Arshad Kamal.</string>
-    <string name="about_upstream_credit">Built on Nuvio TV by Tapframe and the Nuvio contributors, by way of ysosrs123\'s NuvioTV-Fork. Free and open source under the GPL-3.0; the original lives at github.com/NuvioMedia/NuvioTV. This edition\'s source: github.com/Arshad-Kamal/Nuvio-KE.</string>
+    <string name="about_upstream_credit">Built on Nuvio KE by Arshad Kamal. Free and open Source under the GPL-3.0; the original lives at github.com/NuvioMedia/NuvioTV. This edition\'s source: github.com/atronicssg/Nuvio-TV-Launcher</string>
     <string name="about_version_build">Version %1$s (%2$d)</string>
     <!-- TMDB API terms s3 notice (Spec 52 D3): the exact wording, so never translated. -->
     <string name="about_tmdb_notice" translatable="false">This product uses TMDB and the TMDB APIs but is not endorsed, certified, or otherwise approved by TMDB.</string>
@@ -1975,6 +1975,7 @@
     <string name="sports_channel_count" translatable="false">Channels: %1$d</string>
     <string name="nav_apps" translatable="false">Apps</string>
     <string name="nav_browse" translatable="false">Browse</string>
+    <string name="top_bar_device_settings" translatable="false">Device settings</string>
     <string name="home_shortcut_browse" translatable="false">Movies &amp; shows</string>
     <string name="home_football" translatable="false">Football</string>
     <string name="apps_device_settings" translatable="false">Device settings</string>

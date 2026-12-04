@@ -112,8 +112,6 @@ fun AboutSettingsContent(
     tipViewModel: TipViewModel = hiltViewModel()
 ) {
     val tipLink = tipViewModel.link.collectAsStateWithLifecycle().value
-    val tip = remember { TipEntryState() }
-    val community = remember { TipEntryState() }
     // Spec 116 D2: no report address, no Help row and no report view model.
     val report: ReportViewModel? = if (reportRowVisible()) hiltViewModel() else null
     val update = viewModel.state.collectAsStateWithLifecycle().value
@@ -192,20 +190,8 @@ fun AboutSettingsContent(
             }
         }
         // Nuvio AT: no Support / Tip the developer section.
-        Spacer(modifier = Modifier.height(4.dp))
-        Column(verticalArrangement = Arrangement.spacedBy(NuvioTheme.marquee.settings.rowGap)) {
-            SettingsSectionLabel(text = stringResource(R.string.community_section))
-            AboutCommunityRow(
-                onOpen = { community.open(COMMUNITY_URL) },
-                modifier = Modifier.focusRequester(community.focus)
-            )
-        }
+        // Nuvio AT: no Community section.
     }
-    // The Community row, just below Support, is in every build's pane.
-    TipEntryDialog(tip, fallback = community.focus)
-    // Same open / close / refocus as the tip card; the row is in every build, so no fallback is needed.
-    TipEntryDialog(community, fallback = null, card = { link, onDismiss -> CommunityDialog(link, onDismiss) })
-
     if (report != null) {
         val reportState = report.state.collectAsStateWithLifecycle().value
         if (reportState != ReportState.Closed) {

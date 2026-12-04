@@ -9,6 +9,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.LocalDensity
+import android.content.Intent
 import android.text.format.DateFormat
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.BorderStroke
@@ -31,6 +32,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.FilterAlt
 import androidx.compose.material.icons.filled.FileDownload
+import androidx.compose.material.icons.filled.Settings
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
@@ -437,6 +439,7 @@ private fun TopBar(
                 if (previewingName != null) TopBarPreviewChip(previewingName)
                 if (showUpdate) TopBarUpdatePill(pulse = pulseUpdate, onPulsed = onUpdatePulsed, onClick = onUpdateClick)
                 TopBarClock()
+                TopBarDeviceSettings()
                 if (profile != null) {
                     TopBarAvatar(profile = profile, onClick = onProfileClick)
                 }
@@ -446,6 +449,55 @@ private fun TopBar(
 }
 
 private val TOP_BAR_LOGO_HEIGHT = 28.dp
+
+/** Opens the TV's own settings (Wi-Fi, display, sound, apps), beside the profile picture. */
+@Composable
+private fun TopBarDeviceSettings() {
+    val context = LocalContext.current
+    val marquee = NuvioTheme.marquee
+    val size = marquee.topBar.avatarSize
+    Surface(
+        onClick = {
+            val opened = runCatching {
+                context.startActivity(
+                    Intent(android.provider.Settings.ACTION_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                )
+            }.isSuccess
+            if (!opened) {
+                // Some TVs only answer to their own settings screen.
+                runCatching {
+                    context.startActivity(
+                        Intent().setClassName("com.android.tv.settings", "com.android.tv.settings.MainSettings")
+                            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                    )
+                }
+            }
+        },
+        modifier = Modifier.size(size),
+        shape = ClickableSurfaceDefaults.shape(CircleShape),
+        colors = ClickableSurfaceDefaults.colors(
+            containerColor = Color.Transparent,
+            focusedContainerColor = Color.Transparent,
+            pressedContainerColor = Color.Transparent
+        ),
+        border = ClickableSurfaceDefaults.border(
+            focusedBorder = Border(
+                border = BorderStroke(marquee.ringWidth, marquee.ring),
+                shape = CircleShape
+            )
+        ),
+        scale = ClickableSurfaceDefaults.scale(scale = 1f, focusedScale = 1f, pressedScale = 1f)
+    ) {
+        Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+            Icon(
+                imageVector = Icons.Filled.Settings,
+                contentDescription = stringResource(R.string.top_bar_device_settings),
+                tint = NuvioTheme.colors.TextPrimary,
+                modifier = Modifier.size(size * 0.6f)
+            )
+        }
+    }
+}
 
 /** The wordmark images are 1085 x 344. */
 private const val BRAND_WORDMARK_ASPECT = 1085f / 344f
