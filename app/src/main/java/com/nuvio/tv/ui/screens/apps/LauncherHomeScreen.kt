@@ -72,7 +72,7 @@ fun LauncherHomeScreen(
         val sportsState by sportsViewModel.state.collectAsState()
         if (liveTvEnabled) {
             LifecycleResumeEffect(sportsViewModel) {
-                sportsViewModel.refresh()
+                sportsViewModel.refreshIfStale()
                 onPauseOrDispose { }
             }
         }

@@ -15,6 +15,9 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.async
+import kotlinx.coroutines.awaitAll
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -31,6 +34,7 @@ import javax.inject.Inject
 
 /** Today and the six days after it. */
 private const val DAYS_SHOWN = 7
+private const val REFRESH_MIN_AGE_MS = 3 * 60_000L
 
 data class SportsGame(val game: Game, val channels: List<ChannelMatch>)
 
@@ -64,17 +68,28 @@ class SportsViewModel @Inject constructor(
         refresh()
     }
 
+    private var loadedAt = 0L
+
+    /** Reloads unless this league loaded within the last few minutes (the screens call this on every resume). */
+    fun refreshIfStale() {
+        val s = _state.value
+        if (job?.isActive == true) return
+        if (!s.failed && !s.loading && System.currentTimeMillis() - loadedAt < REFRESH_MIN_AGE_MS) return
+        refresh()
+    }
+
     fun refresh() {
         job?.cancel()
         val league = _state.value.league
         job = viewModelScope.launch {
             try {
-                val games = withContext(Dispatchers.IO) { fetch(league) }
+                val games = fetch(league)
                 // Matching games to channels is a bonus: if it fails, the scores still show.
                 val channels = withContext(Dispatchers.Default) { runCatching { channels() }.getOrDefault(emptyList()) }
                 val matched = withContext(Dispatchers.Default) {
                     games.zip(matchGames(games, channels), ::SportsGame)
                 }
+                loadedAt = System.currentTimeMillis()
                 _state.update { it.copy(loading = false, failed = false, error = null, games = matched) }
             } catch (e: CancellationException) {
                 throw e
@@ -87,8 +102,11 @@ class SportsViewModel @Inject constructor(
         }
     }
 
-    private fun fetch(league: League): List<Game> {
-        // ESPN files games under US dates, so ask a day either side and cut to local days here.
+    /**
+     * ESPN refuses a range of days (`dates=A-B` answers HTTP 400 in every league), so this asks for one day
+     * at a time, all at once. A day that fails is skipped; only when every day fails does the load fail.
+     */
+    private suspend fun fetch(league: League): List<Game> {
         val today = Calendar.getInstance().apply {
             set(Calendar.HOUR_OF_DAY, 0)
             set(Calendar.MINUTE, 0)
@@ -96,14 +114,30 @@ class SportsViewModel @Inject constructor(
             set(Calendar.MILLISECOND, 0)
         }
         fun day(offset: Int) = (today.clone() as Calendar).apply { add(Calendar.DAY_OF_MONTH, offset) }
+        // ESPN files games under US dates, so ask a day either side and cut to local days below.
         val format = SimpleDateFormat("yyyyMMdd", Locale.US)
-        val url = "https://site.api.espn.com/apis/site/v2/sports/${league.path}/scoreboard" +
-            "?dates=${format.format(day(-1).time)}-${format.format(day(DAYS_SHOWN + 1).time)}&limit=200"
-        val body = client.newCall(Request.Builder().url(url).header("User-Agent", "Mozilla/5.0 (Linux; Android TV) NuvioAT").header("Accept", "application/json").build()).execute().use { response ->
+        val days = (-1..DAYS_SHOWN + 1).map { format.format(day(it).time) }
+        val results = coroutineScope {
+            days.map { d ->
+                async(Dispatchers.IO) { runCatching { fetchDay(league, d) } }
+            }.awaitAll()
+        }
+        val bodies = results.mapNotNull { it.getOrNull() }
+        if (bodies.isEmpty()) throw results.firstNotNullOf { it.exceptionOrNull() }
+        val games = bodies.flatMap { parseScoreboard(it) }.distinctBy { it.id }
+        return liveAndUpcoming(games, day(0).timeInMillis, day(DAYS_SHOWN).timeInMillis)
+    }
+
+    private fun fetchDay(league: League, day: String): String {
+        val url = "https://site.api.espn.com/apis/site/v2/sports/${league.path}/scoreboard?dates=$day&limit=200"
+        val request = Request.Builder().url(url)
+            .header("User-Agent", "Mozilla/5.0 (Linux; Android 12; TV) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120 Safari/537.36")
+            .header("Accept", "application/json")
+            .build()
+        return client.newCall(request).execute().use { response ->
             if (!response.isSuccessful) throw IOException("Scoreboard HTTP ${response.code}")
             response.body?.string() ?: throw IOException("Empty scoreboard")
         }
-        return liveAndUpcoming(parseScoreboard(body), day(0).timeInMillis, day(DAYS_SHOWN).timeInMillis)
     }
 
     /** The channels Live TV would list (hidden, lost and adult ones left out), with their guides. */

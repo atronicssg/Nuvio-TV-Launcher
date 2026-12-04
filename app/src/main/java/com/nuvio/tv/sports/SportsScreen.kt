@@ -44,7 +44,7 @@ fun SportsScreen(
 ) {
     val state by viewModel.state.collectAsState()
     LifecycleResumeEffect(viewModel) {
-        viewModel.refresh()
+        viewModel.refreshIfStale()
         onPauseOrDispose { }
     }
     var openId by remember(state.league) { mutableStateOf<String?>(null) }
