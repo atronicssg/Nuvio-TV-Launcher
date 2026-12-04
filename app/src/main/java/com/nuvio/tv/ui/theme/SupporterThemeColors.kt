@@ -101,22 +101,23 @@ object SupporterThemeColors {
         modal = Color(0xFF1F161D)
     )
 
+    // Background is the site's theme colour (#0A1020); the layers above it step up in the same navy.
     val ATronics = ThemeColorPalette(
         secondary = Color(0xFF2B8CEB),
         secondaryVariant = Color(0xFF1D4ED8),
         accentGradient = aTronicsGradient,
         focusRing = Color(0xFF38BDF8),
         focusRingGradient = aTronicsGradient,
-        focusBackground = Color(0xFF10264A),
-        background = Color(0xFF05080F),
-        backgroundElevated = Color(0xFF0E141F),
-        backgroundCard = Color(0xFF111A28),
-        surface = Color(0xFF0F1724),
-        surfaceVariant = Color(0xFF182438),
-        panel = Color(0xFF0E141F),
-        field = Color(0xFF142033),
-        menu = Color(0xFF0F1724),
-        modal = Color(0xFF0E141F)
+        focusBackground = Color(0xFF14284F),
+        background = Color(0xFF0A1020),
+        backgroundElevated = Color(0xFF111A2E),
+        backgroundCard = Color(0xFF15203A),
+        surface = Color(0xFF131C32),
+        surfaceVariant = Color(0xFF1C2842),
+        panel = Color(0xFF111A2E),
+        field = Color(0xFF18253F),
+        menu = Color(0xFF131C32),
+        modal = Color(0xFF111A2E)
     )
 
     val ArcticBlue = ThemeColorPalette(
