@@ -191,13 +191,7 @@ fun AboutSettingsContent(
                 AboutReportRow(onOpen = report::open)
             }
         }
-        if (tipLink != null) {
-            Spacer(modifier = Modifier.height(4.dp))
-            Column(verticalArrangement = Arrangement.spacedBy(NuvioTheme.marquee.settings.rowGap)) {
-                SettingsSectionLabel(text = stringResource(R.string.tip_section))
-                AboutTipRow(onOpen = { tip.open(tipLink) }, modifier = Modifier.focusRequester(tip.focus))
-            }
-        }
+        // Nuvio AT: no Support / Tip the developer section.
         Spacer(modifier = Modifier.height(4.dp))
         Column(verticalArrangement = Arrangement.spacedBy(NuvioTheme.marquee.settings.rowGap)) {
             SettingsSectionLabel(text = stringResource(R.string.community_section))
@@ -320,20 +314,6 @@ private fun AboutCredits(showVersion: Boolean) {
         BrandWordmark(
             modifier = Modifier.height(30.dp),
             contentDescription = stringResource(R.string.cd_nuvio_logo)
-        )
-        Text(
-            text = stringResource(R.string.about_edition),
-            style = MaterialTheme.typography.labelSmall.copy(
-                fontWeight = FontWeight.SemiBold,
-                letterSpacing = 1.8.sp
-            ),
-            color = NuvioTheme.colors.TextTertiary
-        )
-        Spacer(modifier = Modifier.height(7.dp))
-        Text(
-            text = stringResource(R.string.about_fork_credit),
-            style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.SemiBold),
-            color = NuvioTheme.colors.TextPrimary
         )
         Text(
             text = stringResource(R.string.about_upstream_credit),

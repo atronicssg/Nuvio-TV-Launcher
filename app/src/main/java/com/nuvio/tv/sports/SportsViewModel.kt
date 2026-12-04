@@ -38,6 +38,8 @@ data class SportsUiState(
     val league: League = LEAGUES.first(),
     val loading: Boolean = true,
     val failed: Boolean = false,
+    /** What went wrong, shown under the retry line while the cause is being found. */
+    val error: String? = null,
     val games: List<SportsGame> = emptyList()
 )
 
@@ -68,16 +70,19 @@ class SportsViewModel @Inject constructor(
         job = viewModelScope.launch {
             try {
                 val games = withContext(Dispatchers.IO) { fetch(league) }
-                val channels = withContext(Dispatchers.Default) { channels() }
+                // Matching games to channels is a bonus: if it fails, the scores still show.
+                val channels = withContext(Dispatchers.Default) { runCatching { channels() }.getOrDefault(emptyList()) }
                 val matched = withContext(Dispatchers.Default) {
                     games.zip(matchGames(games, channels), ::SportsGame)
                 }
-                _state.update { it.copy(loading = false, failed = false, games = matched) }
+                _state.update { it.copy(loading = false, failed = false, error = null, games = matched) }
             } catch (e: CancellationException) {
                 throw e
-            } catch (_: Exception) {
+            } catch (e: Exception) {
                 // Network, storage or an unexpected reply: the screen offers Retry.
-                _state.update { it.copy(loading = false, failed = true) }
+                _state.update {
+                    it.copy(loading = false, failed = true, error = e.javaClass.simpleName + ": " + e.message.orEmpty().take(90))
+                }
             }
         }
     }
@@ -94,7 +99,7 @@ class SportsViewModel @Inject constructor(
         val format = SimpleDateFormat("yyyyMMdd", Locale.US)
         val url = "https://site.api.espn.com/apis/site/v2/sports/${league.path}/scoreboard" +
             "?dates=${format.format(day(-1).time)}-${format.format(day(DAYS_SHOWN + 1).time)}&limit=200"
-        val body = client.newCall(Request.Builder().url(url).build()).execute().use { response ->
+        val body = client.newCall(Request.Builder().url(url).header("User-Agent", "Mozilla/5.0 (Linux; Android TV) NuvioAT").header("Accept", "application/json").build()).execute().use { response ->
             if (!response.isSuccessful) throw IOException("Scoreboard HTTP ${response.code}")
             response.body?.string() ?: throw IOException("Empty scoreboard")
         }

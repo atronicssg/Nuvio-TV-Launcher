@@ -101,7 +101,11 @@ fun SportsScreen(
                 when {
                     state.loading -> item { Note(stringResource(R.string.sports_loading)) }
                     state.failed -> item {
-                        SportsRow(stringResource(R.string.sports_failed), stringResource(R.string.sports_retry), viewModel::refresh)
+                        SportsRow(
+                            stringResource(R.string.sports_failed),
+                            stringResource(R.string.sports_retry) + (state.error?.let { "  ·  " + it } ?: ""),
+                            viewModel::refresh
+                        )
                     }
                     state.games.isEmpty() -> item { Note(stringResource(R.string.sports_no_games)) }
                     else -> items(state.games, key = { it.game.id }) { entry ->
