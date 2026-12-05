@@ -28,11 +28,11 @@ private val arcticBlueGradient = listOf(
     Color(0xFF4D55E8)
 )
 
-// A-Tronics: the AT mark's sky-blue to royal-blue (#38BDF8 to #1D4ED8) on blue-tinted black.
+// A-Tronics: the website's flat bright blue (#4C8DFF) with a lighter and a deeper step.
 private val aTronicsGradient = listOf(
-    Color(0xFF38BDF8),
-    Color(0xFF2B8CEB),
-    Color(0xFF1D4ED8)
+    Color(0xFF6AA9FF),
+    Color(0xFF4C8DFF),
+    Color(0xFF2F6FE0)
 )
 
 private val graphiteGradient = listOf(
@@ -103,21 +103,22 @@ object SupporterThemeColors {
 
     // Background is the site's theme colour (#0A1020); the layers above it step up in the same navy.
     val ATronics = ThemeColorPalette(
-        secondary = Color(0xFF2B8CEB),
-        secondaryVariant = Color(0xFF1D4ED8),
+        secondary = Color(0xFF4C8DFF),
+        secondaryVariant = Color(0xFF2F6FE0),
+        onSecondary = Color(0xFF0A1020),
         accentGradient = aTronicsGradient,
-        focusRing = Color(0xFF38BDF8),
+        focusRing = Color(0xFF5B9BFF),
         focusRingGradient = aTronicsGradient,
         focusBackground = Color(0xFF14284F),
         background = Color(0xFF0A1020),
-        backgroundElevated = Color(0xFF111A2E),
-        backgroundCard = Color(0xFF15203A),
-        surface = Color(0xFF131C32),
-        surfaceVariant = Color(0xFF1C2842),
-        panel = Color(0xFF111A2E),
-        field = Color(0xFF18253F),
-        menu = Color(0xFF131C32),
-        modal = Color(0xFF111A2E)
+        backgroundElevated = Color(0xFF0E1627),
+        backgroundCard = Color(0xFF111B2F),
+        surface = Color(0xFF101A2D),
+        surfaceVariant = Color(0xFF182339),
+        panel = Color(0xFF0E1627),
+        field = Color(0xFF142038),
+        menu = Color(0xFF101A2D),
+        modal = Color(0xFF0E1627)
     )
 
     val ArcticBlue = ThemeColorPalette(

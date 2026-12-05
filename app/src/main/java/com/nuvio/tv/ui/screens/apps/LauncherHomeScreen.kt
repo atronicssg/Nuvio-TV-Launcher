@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -27,6 +28,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.tv.material3.MaterialTheme
@@ -138,12 +140,19 @@ fun LauncherHomeScreen(
 @Composable
 private fun Section(title: String, content: @Composable () -> Unit) {
     Column {
-        Text(
-            text = title,
-            style = MaterialTheme.typography.titleMedium,
-            color = NuvioTheme.colors.TextPrimary,
-            modifier = Modifier.padding(start = NuvioTheme.layout.tvSafeHorizontal, bottom = 8.dp)
-        )
+        Row(
+            modifier = Modifier.padding(start = NuvioTheme.layout.tvSafeHorizontal, bottom = 8.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(10.dp)
+        ) {
+            // The site's eyebrow: a short blue dash, then small spaced capitals.
+            Box(Modifier.width(24.dp).height(3.dp).background(NuvioTheme.colors.Secondary))
+            Text(
+                text = title.uppercase(),
+                style = MaterialTheme.typography.labelMedium.copy(letterSpacing = 2.sp),
+                color = NuvioTheme.colors.Secondary
+            )
+        }
         content()
     }
 }

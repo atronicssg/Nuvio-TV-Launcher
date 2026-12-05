@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.CutCornerShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.material.icons.Icons
@@ -87,7 +88,8 @@ internal fun MarqueeCard(
     val marquee = NuvioTheme.marquee
     var isFocused by remember { mutableStateOf(false) }
     val longPress = rememberMarqueeLongPress()
-    val cardShape = shape ?: remember(marquee.cardRadius) { RoundedCornerShape(marquee.cardRadius) }
+    // A-Tronics: the site's cut bottom-right corner on every card and tile.
+    val cardShape = shape ?: remember { CutCornerShape(bottomEnd = 14.dp) }
     val ring = remember(cardShape, marquee.ring, marquee.ringWidth, ringGap) {
         Border(border = BorderStroke(marquee.ringWidth, marquee.ring), inset = ringGap, shape = cardShape)
     }

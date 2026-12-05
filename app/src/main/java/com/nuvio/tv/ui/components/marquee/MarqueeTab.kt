@@ -18,7 +18,9 @@ import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.RectangleShape
+import androidx.compose.ui.unit.sp
 import androidx.compose.ui.res.stringResource
 import androidx.tv.material3.ClickableSurfaceDefaults
 import androidx.tv.material3.Icon
@@ -49,7 +51,10 @@ internal fun MarqueeTab(
 ) {
     val marquee = NuvioTheme.marquee
     val bar = marquee.topBar
-    val pillColor = NuvioPrimitives.white
+    val pillColor = NuvioTheme.colors.Secondary
+    // The site's small letter-spaced capitals.
+    val tabStyle = remember(NuvioTheme.textStyles.tab) { NuvioTheme.textStyles.tab.copy(letterSpacing = 1.2.sp) }
+    val shownLabel = remember(label) { label.uppercase() }
     var isFocused by remember { mutableStateOf(false) }
     Surface(
         onClick = onClick,
@@ -60,11 +65,22 @@ internal fun MarqueeTab(
                     val padH = bar.pillPaddingHorizontal.toPx()
                     val padV = bar.pillPaddingVertical.toPx()
                     val pillHeight = size.height + 2 * padV
-                    drawRoundRect(
-                        color = pillColor,
-                        topLeft = Offset(-padH, -padV),
-                        size = Size(size.width + 2 * padH, pillHeight),
-                        cornerRadius = CornerRadius(pillHeight / 2)
+                    // A pill with the site's cut bottom-right corner.
+                    val left = -padH
+                    val top = -padV
+                    val right = size.width + padH
+                    val bottom = top + pillHeight
+                    val cut = pillHeight * 0.35f
+                    drawPath(
+                        path = Path().apply {
+                            moveTo(left, top)
+                            lineTo(right, top)
+                            lineTo(right, bottom - cut)
+                            lineTo(right - cut, bottom)
+                            lineTo(left, bottom)
+                            close()
+                        },
+                        color = pillColor
                     )
                 } else if (selected) {
                     val lineHeight = bar.underlineHeight.toPx()
@@ -92,7 +108,7 @@ internal fun MarqueeTab(
                 horizontalArrangement = Arrangement.spacedBy(bar.tabLockGap),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Text(text = label, style = NuvioTheme.textStyles.tab, maxLines = 1)
+                Text(text = shownLabel, style = tabStyle, maxLines = 1)
                 Icon(
                     imageVector = Icons.Filled.Lock,
                     contentDescription = stringResource(R.string.top_bar_tab_locked),
@@ -100,10 +116,10 @@ internal fun MarqueeTab(
                 )
             }
         } else if (count == null) {
-            Text(text = label, style = NuvioTheme.textStyles.tab, maxLines = 1)
+            Text(text = shownLabel, style = tabStyle, maxLines = 1)
         } else {
             Row(horizontalArrangement = Arrangement.spacedBy(bar.tabCountGap)) {
-                Text(text = label, style = NuvioTheme.textStyles.tab, maxLines = 1, modifier = Modifier.alignByBaseline())
+                Text(text = shownLabel, style = tabStyle, maxLines = 1, modifier = Modifier.alignByBaseline())
                 Text(
                     text = count,
                     style = NuvioTheme.textStyles.caption,
