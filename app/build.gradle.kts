@@ -105,8 +105,11 @@ android {
         applicationId = "com.nuvio.tv.launcher"
         minSdk = 24
         targetSdk = 36
-        versionCode = 1485
-        versionName = "0.10-at1"
+        versionCode = 1486
+        versionName = "0.11cd \$env:USERPROFILE\\Downloads\\Nuvio-TV-Launcher\n" +
+                "git add .\n" +
+                "git commit -m \"Version 0.04-at1 (1479)\"\n" +
+                "git push origin launcher-at1"
         resValue("string", "app_name", "Nuvio AT")
         // JUnit4 instrumented tests (Spec 55 C5: StripListRowFocusTest); AGP sets no runner by default.
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
