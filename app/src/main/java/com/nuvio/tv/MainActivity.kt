@@ -127,7 +127,7 @@ import kotlinx.coroutines.launch
 
 private data class MainUiPrefs(
     val theme: AppTheme = AppTheme.ATRONICS,
-    val font: AppFont = AppFont.INTER,
+    val font: AppFont = AppFont.ATRONICS,
     val amoledMode: Boolean = false,
     val amoledSurfacesMode: Boolean = false,
     // True once every batch has emitted; the app shell waits for it so the first frame

@@ -149,7 +149,7 @@ private fun Section(title: String, content: @Composable () -> Unit) {
             Box(Modifier.width(24.dp).height(3.dp).background(NuvioTheme.colors.Secondary))
             Text(
                 text = title.uppercase(),
-                style = MaterialTheme.typography.labelMedium.copy(letterSpacing = 2.sp),
+                style = MaterialTheme.typography.labelMedium.copy(fontFamily = com.nuvio.tv.ui.theme.PlexMonoFamily, letterSpacing = 1.5.sp),
                 color = NuvioTheme.colors.Secondary
             )
         }

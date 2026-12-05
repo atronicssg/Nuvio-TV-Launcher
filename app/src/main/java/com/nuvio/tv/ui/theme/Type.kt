@@ -35,7 +35,23 @@ val OpenSansFamily = FontFamily(
     Font(R.font.opensans_variable, FontWeight.ExtraBold)
 )
 
+// A-Tronics: the website's Chakra Petch (display) and IBM Plex Mono (labels). Both SIL OFL.
+val ChakraPetchFamily = FontFamily(
+    Font(R.font.chakra_petch_regular, FontWeight.Normal),
+    Font(R.font.chakra_petch_medium, FontWeight.Medium),
+    Font(R.font.chakra_petch_semibold, FontWeight.SemiBold),
+    Font(R.font.chakra_petch_bold, FontWeight.Bold),
+    Font(R.font.chakra_petch_bold, FontWeight.ExtraBold)
+)
+
+val PlexMonoFamily = FontFamily(
+    Font(R.font.plex_mono_regular, FontWeight.Normal),
+    Font(R.font.plex_mono_medium, FontWeight.Medium),
+    Font(R.font.plex_mono_medium, FontWeight.SemiBold)
+)
+
 fun getFontFamily(appFont: AppFont): FontFamily = when (appFont) {
+    AppFont.ATRONICS -> ChakraPetchFamily
     AppFont.INTER -> InterFamily
     AppFont.DM_SANS -> DMSansFamily
     AppFont.OPEN_SANS -> OpenSansFamily
