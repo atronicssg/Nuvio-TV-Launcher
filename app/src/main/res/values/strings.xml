@@ -1972,6 +1972,8 @@
     <string name="sports_no_channels" translatable="false">None of your channels matched this match</string>
     <string name="sports_showing" translatable="false">SHOWING IT</string>
     <string name="sports_maybe" translatable="false">MAYBE</string>
+    <string name="sports_addons_loading" translatable="false">Looking in your addons…</string>
+    <string name="sports_from_addon" translatable="false">From %1$s</string>
     <string name="sports_live" translatable="false">LIVE</string>
     <string name="sports_channel_count" translatable="false">Channels: %1$d</string>
     <string name="nav_apps" translatable="false">Apps</string>

@@ -40,6 +40,7 @@ import java.util.Date
 @Composable
 fun SportsScreen(
     onPlayChannel: (String) -> Unit,
+    onPlayStream: (url: String, title: String, headers: Map<String, String>) -> Unit,
     viewModel: SportsViewModel = hiltViewModel()
 ) {
     val state by viewModel.state.collectAsState()
@@ -54,6 +55,10 @@ fun SportsScreen(
     val side = NuvioTheme.layout.tvSafeHorizontal
 
     BackHandler(enabled = open != null) { openId = null }
+    LaunchedEffect(open?.game?.id) {
+        val g = open?.game
+        if (g != null) viewModel.openGame(g) else viewModel.closeGame()
+    }
     // The focused card leaves composition when a game opens or closes, so focus is placed by hand.
     LaunchedEffect(openId) {
         if (openId != null) channelFocus.requestFocusAfterFrames() else leagueFocus.requestFocusAfterFrames()
@@ -86,8 +91,21 @@ fun SportsScreen(
         ) {
             if (open != null) {
                 item { GameCard(open, Modifier.focusRequester(channelFocus), onClick = { openId = null }) }
-                if (open.channels.isEmpty()) {
+                val addon = state.addon.takeIf { it.gameId == open.game.id }
+                if (open.channels.isEmpty() && addon?.loading == false && addon.streams.isEmpty()) {
                     item { Note(stringResource(R.string.sports_no_channels)) }
+                }
+                if (addon?.loading == true) {
+                    item { Note(stringResource(R.string.sports_addons_loading)) }
+                }
+                items(addon?.streams.orEmpty(), key = { "addon:" + it.addonName + it.url }) { stream ->
+                    SportsRow(
+                        title = stream.title,
+                        detail = stringResource(R.string.sports_from_addon, stream.addonName),
+                        onClick = {
+                            onPlayStream(stream.url, open.game.home.name + " v " + open.game.away.name, stream.headers)
+                        }
+                    )
                 }
                 items(open.channels, key = { it.key }) { match ->
                     val label = if (match.confidence == Confidence.SHOWING) R.string.sports_showing else R.string.sports_maybe

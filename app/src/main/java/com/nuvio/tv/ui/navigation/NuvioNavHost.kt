@@ -789,6 +789,11 @@ fun NuvioNavHost(
                 onPlayChannel = { key ->
                     navController.navigate(Screen.LiveTv.route)
                     navController.currentBackStackEntry?.savedStateHandle?.set(LIVE_TV_OPEN_CHANNEL, key)
+                },
+                onPlayStream = { url, title, headers ->
+                    navController.navigate(
+                        Screen.Player.createRoute(streamUrl = url, title = title, headers = headers.ifEmpty { null }, releaseVideo = true)
+                    )
                 }
             )
         }

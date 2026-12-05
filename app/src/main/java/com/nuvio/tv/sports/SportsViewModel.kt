@@ -38,13 +38,17 @@ private const val REFRESH_MIN_AGE_MS = 3 * 60_000L
 
 data class SportsGame(val game: Game, val channels: List<ChannelMatch>)
 
+/** Streams from installed addons for the match that is open. */
+data class AddonUi(val gameId: String? = null, val loading: Boolean = false, val streams: List<AddonStream> = emptyList())
+
 data class SportsUiState(
     val league: League = LEAGUES.first(),
     val loading: Boolean = true,
     val failed: Boolean = false,
     /** What went wrong, shown under the retry line while the cause is being found. */
     val error: String? = null,
-    val games: List<SportsGame> = emptyList()
+    val games: List<SportsGame> = emptyList(),
+    val addon: AddonUi = AddonUi()
 )
 
 /** One league's live matches and the coming week's, matched to the user's channels. */
@@ -55,7 +59,8 @@ class SportsViewModel @Inject constructor(
     private val channelRepository: ChannelRepository,
     private val guideRepository: GuideRepository,
     private val metadataRepository: IptvMetadataRepository,
-    private val hiddenStore: HiddenChannelStore
+    private val hiddenStore: HiddenChannelStore,
+    private val addonSource: AddonGameSource
 ) : ViewModel() {
 
     private val _state = MutableStateFlow(SportsUiState())
@@ -69,6 +74,23 @@ class SportsViewModel @Inject constructor(
     }
 
     private var loadedAt = 0L
+    private var addonJob: Job? = null
+
+    /** Looks in the installed sports addons for [game]; only when a match is opened. */
+    fun openGame(game: Game) {
+        if (_state.value.addon.gameId == game.id) return
+        addonJob?.cancel()
+        _state.update { it.copy(addon = AddonUi(gameId = game.id, loading = true)) }
+        addonJob = viewModelScope.launch {
+            val streams = runCatching { addonSource.find(game) }.getOrDefault(emptyList())
+            _state.update { it.copy(addon = AddonUi(gameId = game.id, loading = false, streams = streams)) }
+        }
+    }
+
+    fun closeGame() {
+        addonJob?.cancel()
+        _state.update { it.copy(addon = AddonUi()) }
+    }
 
     /** Reloads unless this league loaded within the last few minutes (the screens call this on every resume). */
     fun refreshIfStale() {
