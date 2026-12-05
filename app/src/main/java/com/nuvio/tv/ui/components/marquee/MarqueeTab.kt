@@ -53,7 +53,8 @@ internal fun MarqueeTab(
     val bar = marquee.topBar
     val pillColor = NuvioTheme.colors.Secondary
     // The site's nav: Chakra Petch with a touch of tracking.
-    val tabStyle = remember(NuvioTheme.textStyles.tab) { NuvioTheme.textStyles.tab.copy(letterSpacing = 0.4.sp) }
+    val baseTabStyle = NuvioTheme.textStyles.tab
+    val tabStyle = remember(baseTabStyle) { baseTabStyle.copy(letterSpacing = 0.4.sp) }
     val shownLabel = remember(label) { label }
     var isFocused by remember { mutableStateOf(false) }
     Surface(
