@@ -4,6 +4,9 @@ import android.text.format.DateFormat
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.ui.Alignment
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -152,17 +155,43 @@ private fun GameCard(entry: SportsGame, modifier: Modifier = Modifier, onClick: 
         GameState.FINISHED -> game.status
     }
     val channels = if (entry.channels.isEmpty()) "" else "  ·  " + stringResource(R.string.sports_channel_count, entry.channels.size)
-    SportsRow(title, detail + channels, onClick, modifier)
+    SportsRow(title, detail + channels, onClick, modifier, game.home.smallLogo, game.away.smallLogo)
 }
 
 @Composable
-private fun SportsRow(title: String, detail: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
+private fun SportsRow(
+    title: String,
+    detail: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    startLogo: String? = null,
+    endLogo: String? = null
+) {
     Card(onClick = onClick, modifier = modifier.fillMaxWidth()) {
-        Column(Modifier.padding(horizontal = 16.dp, vertical = 10.dp)) {
-            Text(title, style = MaterialTheme.typography.titleMedium)
-            Text(detail, style = MaterialTheme.typography.bodySmall)
+        Row(
+            Modifier.padding(horizontal = 16.dp, vertical = 10.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(14.dp)
+        ) {
+            if (startLogo != null) TeamLogo(startLogo, 40.dp)
+            Column(Modifier.weight(1f)) {
+                Text(title, style = MaterialTheme.typography.titleMedium)
+                Text(detail, style = MaterialTheme.typography.bodySmall)
+            }
+            if (endLogo != null) TeamLogo(endLogo, 40.dp)
         }
     }
+}
+
+/** A team's crest, fitted inside a square [size]; nothing is drawn if it can't load. */
+@Composable
+fun TeamLogo(url: String, size: androidx.compose.ui.unit.Dp, modifier: Modifier = Modifier) {
+    coil3.compose.AsyncImage(
+        model = url,
+        contentDescription = null,
+        contentScale = androidx.compose.ui.layout.ContentScale.Fit,
+        modifier = modifier.size(size)
+    )
 }
 
 @Composable

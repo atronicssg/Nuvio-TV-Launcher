@@ -26,8 +26,14 @@ val LEAGUES = listOf(
 
 enum class GameState { UPCOMING, LIVE, FINISHED }
 
-data class Team(val names: List<String>, val score: String?) {
+data class Team(val names: List<String>, val score: String?, val logo: String? = null) {
     val name: String get() = names.first()
+
+    /** ESPN's 500 px crest is far more than a card needs: its resizer serves 64 px (less RAM on small TVs). */
+    val smallLogo: String? get() = logo?.let { url ->
+        val path = url.substringAfter("espncdn.com", "")
+        if (path.startsWith("/")) "https://a.espncdn.com/combiner/i?img=$path&w=64&h=64" else url
+    }
 }
 
 data class Game(
@@ -59,7 +65,8 @@ private fun parseGame(event: JsonElement): Game? {
         val names = listOf("displayName", "shortDisplayName", "name")
             .mapNotNull { competitor.field("team").field(it).text() }
             .distinct()
-        return if (names.isEmpty()) null else Team(names, competitor.field("score").text())
+        val logo = competitor.field("team").field("logo").text()?.replace("http://", "https://")
+        return if (names.isEmpty()) null else Team(names, competitor.field("score").text(), logo)
     }
     val type = event.field("status").field("type")
     val broadcasters = competition.field("broadcasts").list().flatMap { b -> b.field("names").list().mapNotNull { it.text() } } +

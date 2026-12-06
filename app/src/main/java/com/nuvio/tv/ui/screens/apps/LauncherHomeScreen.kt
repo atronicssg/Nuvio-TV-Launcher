@@ -48,7 +48,7 @@ import java.util.Date
 private val CW_WIDTH = 220.dp
 private val CW_HEIGHT = 124.dp
 private val SCORE_WIDTH = 250.dp
-private val SCORE_HEIGHT = 84.dp
+private val SCORE_HEIGHT = 92.dp
 private val SHORTCUT_WIDTH = 230.dp
 private val SHORTCUT_HEIGHT = 84.dp
 private const val MAX_CW = 12
@@ -268,20 +268,8 @@ private fun ScoreCard(entry: SportsGame, onClick: () -> Unit) {
                 .padding(horizontal = 14.dp, vertical = 8.dp),
             verticalArrangement = Arrangement.Center
         ) {
-            Text(
-                text = game.home.name + if (showScore) "  " + game.home.score.orEmpty() else "",
-                style = MaterialTheme.typography.bodyMedium,
-                color = NuvioTheme.colors.TextPrimary,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis
-            )
-            Text(
-                text = game.away.name + if (showScore) "  " + game.away.score.orEmpty() else "",
-                style = MaterialTheme.typography.bodyMedium,
-                color = NuvioTheme.colors.TextPrimary,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis
-            )
+            TeamLine(game.home, if (showScore) game.home.score.orEmpty() else "")
+            TeamLine(game.away, if (showScore) game.away.score.orEmpty() else "")
             Text(
                 text = detail,
                 style = MaterialTheme.typography.labelSmall,
@@ -299,4 +287,22 @@ private fun episodeLabel(season: Int?, episode: Int?): String =
 private fun ContinueWatchingItem.stableKey(): String = when (this) {
     is ContinueWatchingItem.InProgress -> "p:${progress.contentId}:${progress.videoId}"
     is ContinueWatchingItem.NextUp -> "n:${info.contentId}:${info.season}:${info.episode}"
+}
+
+@Composable
+private fun TeamLine(team: com.nuvio.tv.sports.Team, score: String) {
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        team.smallLogo?.let { com.nuvio.tv.sports.TeamLogo(it, 20.dp) }
+        Text(
+            text = team.name,
+            style = MaterialTheme.typography.bodyMedium,
+            color = NuvioTheme.colors.TextPrimary,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.weight(1f)
+        )
+        if (score.isNotEmpty()) {
+            Text(text = score, style = MaterialTheme.typography.bodyMedium, color = NuvioTheme.colors.TextPrimary)
+        }
+    }
 }
