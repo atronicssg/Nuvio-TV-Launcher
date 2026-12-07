@@ -80,6 +80,8 @@ fun SportsScreen(
                 items(LEAGUES, key = { it.path }) { league ->
                     MarqueeGlassTextButton(
                         label = league.label,
+                        logoUrl = league.logo(onLight = false),
+                        lightLogoUrl = league.logo(onLight = true),
                         highlighted = league == state.league,
                         onClick = { viewModel.select(league) },
                         modifier = if (league == state.league) Modifier.focusRequester(leagueFocus) else Modifier

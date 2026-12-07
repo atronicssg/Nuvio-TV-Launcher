@@ -13,15 +13,19 @@ import java.util.Locale
 // Sports tab idea and ESPN feed use follow homelessbrian/NuvioPlusIPTV (GPL-3.0); written afresh for KE.
 
 /** A league on ESPN's public scoreboard; [path] is `sport/league`. */
-data class League(val label: String, val path: String)
+data class League(val label: String, val path: String, val logoId: Int) {
+    /** ESPN's league badge at 48 px; [onLight] picks the version drawn for a light background. */
+    fun logo(onLight: Boolean): String =
+        "https://a.espncdn.com/combiner/i?img=/i/leaguelogos/soccer/" + (if (onLight) "500" else "500-dark") + "/$logoId.png&w=48&h=48"
+}
 
 val LEAGUES = listOf(
-    League("Premier League", "soccer/eng.1"),
-    League("Champions League", "soccer/uefa.champions"),
-    League("LaLiga", "soccer/esp.1"),
-    League("Serie A", "soccer/ita.1"),
-    League("Bundesliga", "soccer/ger.1"),
-    League("Ligue 1", "soccer/fra.1")
+    League("Premier League", "soccer/eng.1", 23),
+    League("Champions League", "soccer/uefa.champions", 2),
+    League("LaLiga", "soccer/esp.1", 15),
+    League("Serie A", "soccer/ita.1", 12),
+    League("Bundesliga", "soccer/ger.1", 10),
+    League("Ligue 1", "soccer/fra.1", 9)
 )
 
 enum class GameState { UPCOMING, LIVE, FINISHED }

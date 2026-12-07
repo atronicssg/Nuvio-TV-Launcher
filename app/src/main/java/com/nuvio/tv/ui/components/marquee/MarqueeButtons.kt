@@ -181,7 +181,10 @@ internal fun MarqueeGlassTextButton(
     restingLabelColor: Color = NuvioPrimitives.white,
     icon: ImageVector? = null,
     iconTint: Color? = null,
-    focusedIconTint: Color? = null
+    focusedIconTint: Color? = null,
+    /** A picture drawn before the label; [lightLogoUrl] is the one for the white (focused or highlighted) pill. */
+    logoUrl: String? = null,
+    lightLogoUrl: String? = logoUrl
 ) {
     val marquee = NuvioTheme.marquee
     val white = NuvioPrimitives.white
@@ -205,6 +208,15 @@ internal fun MarqueeGlassTextButton(
         contentPadding = PaddingValues(horizontal = horizontalPadding)
     ) {
         PillContentRow {
+            if (logoUrl != null) {
+                coil3.compose.AsyncImage(
+                    model = if (focused || highlighted) lightLogoUrl else logoUrl,
+                    contentDescription = null,
+                    contentScale = androidx.compose.ui.layout.ContentScale.Fit,
+                    modifier = Modifier.size(marquee.glassButton.textIconSize + 6.dp)
+                )
+                Spacer(modifier = Modifier.width(marquee.glassButton.textIconGap))
+            }
             if (icon != null) {
                 val tint = (if (focused || highlighted) focusedIconTint else iconTint) ?: LocalContentColor.current
                 Icon(
