@@ -17,7 +17,16 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.mutableLongStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.withContext
+import java.text.SimpleDateFormat
+import java.util.Locale
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -78,6 +87,11 @@ fun LauncherHomeScreen(
                 onPauseOrDispose { }
             }
         }
+        val context = LocalContext.current
+        val appsState = LocalAppsState.current
+        val inputs by produceState(emptyList<TvInput>()) {
+            value = withContext(Dispatchers.IO) { loadTvInputs(context) }
+        }
         val firstFocus = LocalContentFocusRequester.current
         val side = NuvioTheme.layout.tvSafeHorizontal
         val watching = remember(homeState.continueWatchingItems) { homeState.continueWatchingItems.take(MAX_CW) }
@@ -88,6 +102,7 @@ fun LauncherHomeScreen(
             contentPadding = PaddingValues(top = NuvioTheme.marquee.topBar.contentTop + 8.dp, bottom = 32.dp),
             verticalArrangement = Arrangement.spacedBy(20.dp)
         ) {
+            item(key = "clock") { ClockHeader() }
             item(key = "shortcuts") {
                 LazyRow(
                     contentPadding = PaddingValues(horizontal = side),
@@ -105,6 +120,23 @@ fun LauncherHomeScreen(
                     }
                 }
             }
+            if (appsState.recent.isNotEmpty()) {
+                item(key = "recent_apps") {
+                    Section(stringResource(R.string.home_recent_apps)) {
+                        LazyRow(
+                            contentPadding = PaddingValues(horizontal = side),
+                            horizontalArrangement = Arrangement.spacedBy(12.dp)
+                        ) {
+                            items(appsState.recent, key = { it.packageName }) { app ->
+                                AppCard(app, onClick = {
+                                    appsState.controller?.opened(app)
+                                    open(context, app.launch)
+                                })
+                            }
+                        }
+                    }
+                }
+            }
             if (watching.isNotEmpty()) {
                 item(key = "continue_watching") {
                     Section(stringResource(R.string.continue_watching)) {
@@ -114,6 +146,20 @@ fun LauncherHomeScreen(
                         ) {
                             items(watching, key = { it.stableKey() }) { item ->
                                 WatchingCard(item, onClick = { onContinueWatchingClick(item) })
+                            }
+                        }
+                    }
+                }
+            }
+            if (inputs.isNotEmpty()) {
+                item(key = "inputs") {
+                    Section(stringResource(R.string.home_inputs)) {
+                        LazyRow(
+                            contentPadding = PaddingValues(horizontal = side),
+                            horizontalArrangement = Arrangement.spacedBy(12.dp)
+                        ) {
+                            items(inputs, key = { it.id }) { input ->
+                                Tile(title = input.label, onClick = { openTvInput(context, input) })
                             }
                         }
                     }
@@ -303,6 +349,36 @@ private fun TeamLine(team: com.nuvio.tv.sports.Team, score: String) {
         )
         if (score.isNotEmpty()) {
             Text(text = score, style = MaterialTheme.typography.bodyMedium, color = NuvioTheme.colors.TextPrimary)
+        }
+    }
+}
+
+/** A-Tronics clock panel: the time large, the date under an eyebrow. Ticks once a minute, only while shown. */
+@Composable
+private fun ClockHeader() {
+    val context = LocalContext.current
+    var now by remember { mutableLongStateOf(System.currentTimeMillis()) }
+    LaunchedEffect(Unit) {
+        while (true) {
+            now = System.currentTimeMillis()
+            delay(60_000L - now % 60_000L + 50L)
+        }
+    }
+    val time = remember(now) { DateFormat.getTimeFormat(context).format(Date(now)) }
+    val date = remember(now) { SimpleDateFormat("EEEE, d MMMM", Locale.getDefault()).format(Date(now)) }
+    Column(Modifier.padding(start = NuvioTheme.layout.tvSafeHorizontal)) {
+        Text(
+            text = time,
+            style = MaterialTheme.typography.displaySmall,
+            color = NuvioTheme.colors.TextPrimary
+        )
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            Box(Modifier.width(24.dp).height(3.dp).background(NuvioTheme.colors.Secondary))
+            Text(
+                text = date.uppercase(),
+                style = MaterialTheme.typography.labelMedium.copy(fontFamily = com.nuvio.tv.ui.theme.PlexMonoFamily, letterSpacing = 1.5.sp),
+                color = NuvioTheme.colors.Secondary
+            )
         }
     }
 }

@@ -2,6 +2,19 @@ package com.nuvio.tv.ui.screens.apps
 
 import android.content.Context
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.window.Dialog
+import androidx.tv.material3.Button
+import androidx.tv.material3.ExperimentalTvMaterial3Api
+import com.nuvio.tv.R
 import androidx.compose.foundation.focusGroup
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -59,26 +72,48 @@ private suspend fun readApps(context: Context): List<InstalledApp> =
 /**
  * Home with the installed apps in a vertical strip on its leading side. Left from the first card of
  * a row enters the strip, Right returns to the row. The strip keeps its width while the list loads,
- * so Home is not laid out twice.
+ * so Home is not laid out twice. The apps (in the person's order, minus hidden ones) are shared with
+ * the content through [LocalAppsState]; holding OK on one opens its menu: move up or down, or hide.
  */
 @Composable
 fun HomeWithApps(content: @Composable () -> Unit) {
-    Row(Modifier.fillMaxSize()) {
-        AppRail()
-        Box(Modifier.weight(1f).fillMaxHeight()) { content() }
-    }
-}
-
-@Composable
-private fun AppRail() {
     val context = LocalContext.current
     var generation by remember { mutableIntStateOf(0) }
+    var prefsVersion by remember { mutableIntStateOf(0) }
     // Apps get installed and removed while we are in the background.
     LifecycleResumeEffect(Unit) {
         generation++
         onPauseOrDispose { }
     }
-    val apps by produceState(lastApps, generation) { value = readApps(context) }
+    val all by produceState(lastApps, generation) { value = readApps(context) }
+    val controller = remember { AppsController(context) { prefsVersion++ } }
+    val state = remember(all, prefsVersion) {
+        val hidden = controller.hidden()
+        val arranged = controller.arrange(all)
+        val visible = arranged.filter { it.packageName !in hidden }
+        val byPackage = visible.associateBy { it.packageName }
+        AppsState(
+            visible = visible,
+            recent = controller.recent().mapNotNull { byPackage[it] }.take(8),
+            hiddenCount = arranged.size - visible.size,
+            controller = controller
+        )
+    }
+    CompositionLocalProvider(LocalAppsState provides state) {
+        Row(Modifier.fillMaxSize()) {
+            AppRail()
+            Box(Modifier.weight(1f).fillMaxHeight()) { content() }
+        }
+    }
+}
+
+@OptIn(ExperimentalTvMaterial3Api::class)
+@Composable
+private fun AppRail() {
+    val context = LocalContext.current
+    val state = LocalAppsState.current
+    val controller = state.controller
+    var menuFor by remember { mutableStateOf<InstalledApp?>(null) }
     val rows = LocalContentFocusRequester.current
     val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
     val enterDirection = if (rtl) FocusDirection.Right else FocusDirection.Left
@@ -105,26 +140,119 @@ private fun AppRail() {
         contentPadding = PaddingValues(start = 20.dp, end = 12.dp, top = 8.dp, bottom = 24.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp)
     ) {
-        items(apps, key = { it.packageName }) { app ->
-            Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                Card(onClick = { open(context, app.launch) }, modifier = Modifier.size(TILE_WIDTH, TILE_HEIGHT)) {
-                    Image(
-                        bitmap = app.art,
-                        contentDescription = null,
-                        contentScale = ContentScale.Fit,
-                        modifier = Modifier.fillMaxSize()
-                    )
+        items(state.visible, key = { it.packageName }) { app ->
+            AppCard(
+                app = app,
+                onClick = {
+                    controller?.opened(app)
+                    open(context, app.launch)
+                },
+                onLongClick = { if (controller != null) menuFor = app }
+            )
+        }
+        if (state.hiddenCount > 0 && controller != null) {
+            item(key = "show_hidden") {
+                Card(onClick = controller::showAll, modifier = Modifier.size(TILE_WIDTH, TILE_HEIGHT)) {
+                    Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                        Text(
+                            text = stringResource(R.string.apps_show_hidden, state.hiddenCount),
+                            style = MaterialTheme.typography.labelSmall,
+                            textAlign = TextAlign.Center
+                        )
+                    }
                 }
-                Text(
-                    text = app.label,
-                    style = MaterialTheme.typography.labelSmall,
-                    color = NuvioTheme.colors.TextPrimary,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                    textAlign = TextAlign.Center,
-                    modifier = Modifier.width(TILE_WIDTH).padding(top = 4.dp)
-                )
             }
         }
     }
+
+    val target = menuFor
+    if (target != null && controller != null) {
+        val index = state.visible.indexOfFirst { it.packageName == target.packageName }
+        AppMenu(
+            app = target,
+            canMoveUp = index > 0,
+            canMoveDown = index in 0 until state.visible.lastIndex,
+            onMoveUp = { controller.move(target, -1, state.visible) },
+            onMoveDown = { controller.move(target, 1, state.visible) },
+            onHide = { controller.hide(target); menuFor = null },
+            onDismiss = { menuFor = null }
+        )
+    }
+}
+
+/** An app's banner or icon over its name; [onLongClick] (hold OK) opens the rail's menu. */
+@OptIn(ExperimentalTvMaterial3Api::class)
+@Composable
+internal fun AppCard(
+    app: InstalledApp,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    onLongClick: (() -> Unit)? = null
+) {
+    Column(modifier, horizontalAlignment = Alignment.CenterHorizontally) {
+        Card(onClick = onClick, onLongClick = onLongClick, modifier = Modifier.size(TILE_WIDTH, TILE_HEIGHT)) {
+            Image(
+                bitmap = app.art,
+                contentDescription = null,
+                contentScale = ContentScale.Fit,
+                modifier = Modifier.fillMaxSize()
+            )
+        }
+        Text(
+            text = app.label,
+            style = MaterialTheme.typography.labelSmall,
+            color = NuvioTheme.colors.TextPrimary,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+            textAlign = TextAlign.Center,
+            modifier = Modifier.width(TILE_WIDTH).padding(top = 4.dp)
+        )
+    }
+}
+
+@OptIn(ExperimentalTvMaterial3Api::class)
+@Composable
+private fun AppMenu(
+    app: InstalledApp,
+    canMoveUp: Boolean,
+    canMoveDown: Boolean,
+    onMoveUp: () -> Unit,
+    onMoveDown: () -> Unit,
+    onHide: () -> Unit,
+    onDismiss: () -> Unit
+) {
+    val first = remember { FocusRequester() }
+    Dialog(onDismissRequest = onDismiss) {
+        Column(
+            Modifier
+                .background(NuvioTheme.colors.BackgroundElevated, RoundedCornerShape(16.dp))
+                .padding(24.dp)
+                .width(300.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp)
+        ) {
+            Text(app.label, style = MaterialTheme.typography.titleMedium, color = NuvioTheme.colors.TextPrimary)
+            // Disabled moves are left out, so focus never lands on a button that does nothing.
+            if (canMoveUp) MenuButton(stringResource(R.string.apps_move_up), onMoveUp, Modifier.focusRequester(first))
+            if (canMoveDown) {
+                MenuButton(
+                    stringResource(R.string.apps_move_down),
+                    onMoveDown,
+                    if (canMoveUp) Modifier else Modifier.focusRequester(first)
+                )
+            }
+            MenuButton(
+                stringResource(R.string.apps_hide),
+                onHide,
+                if (canMoveUp || canMoveDown) Modifier else Modifier.focusRequester(first)
+            )
+            MenuButton(stringResource(R.string.apps_done), onDismiss)
+        }
+    }
+    LaunchedEffect(Unit) { runCatching { first.requestFocus() } }
+}
+
+@OptIn(ExperimentalTvMaterial3Api::class)
+@Composable
+private fun MenuButton(label: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
+    Button(onClick = onClick, modifier = modifier.fillMaxWidth()) { Text(label) }
 }

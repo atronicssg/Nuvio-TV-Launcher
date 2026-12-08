@@ -1987,6 +1987,13 @@
     <string name="apps_home_on" translatable="false">Nuvio</string>
     <string name="apps_home_off" translatable="false">Not set</string>
     <string name="settings_launcher_section" translatable="false">Launcher</string>
+    <string name="apps_move_up" translatable="false">Move up</string>
+    <string name="apps_move_down" translatable="false">Move down</string>
+    <string name="apps_hide" translatable="false">Hide from the strip</string>
+    <string name="apps_done" translatable="false">Done</string>
+    <string name="apps_show_hidden" translatable="false">Show %1$d hidden</string>
+    <string name="home_recent_apps" translatable="false">Recent apps</string>
+    <string name="home_inputs" translatable="false">TV inputs</string>
     <string name="apps_open_failed" translatable="false">Couldn\'t open that on this device</string>
     <!-- Live TV (Spec 34 D16, sandbox u34-live-tv-marquee v3) -->
     <string name="live_tv_filter_favorites">Favorites</string>
