@@ -4,6 +4,11 @@ import android.text.format.DateFormat
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.ui.unit.sp
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.Box
 import androidx.compose.ui.Alignment
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.Row
@@ -98,7 +103,15 @@ fun SportsScreen(
                 item { GameCard(open, Modifier.focusRequester(channelFocus), onClick = { openId = null }) }
                 val addon = state.addon.takeIf { it.gameId == open.game.id }
                 if (open.channels.isEmpty() && addon?.loading == false && addon.streams.isEmpty()) {
-                    item { Note(stringResource(R.string.sports_no_channels)) }
+                    item {
+                        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                            Note(stringResource(R.string.sports_no_channels))
+                            MarqueeGlassTextButton(
+                                label = stringResource(R.string.sports_search_addons),
+                                onClick = { viewModel.retryAddons(open.game) }
+                            )
+                        }
+                    }
                 }
                 if (addon?.loading == true) {
                     item { Note(stringResource(R.string.sports_addons_loading)) }
@@ -131,8 +144,14 @@ fun SportsScreen(
                         )
                     }
                     state.games.isEmpty() -> item { Note(stringResource(R.string.sports_no_games)) }
-                    else -> items(state.games, key = { it.game.id }) { entry ->
-                        GameCard(entry, onClick = { openId = entry.game.id })
+                    else -> {
+                        val groups = groupByDay(state.games, System.currentTimeMillis())
+                        groups.forEach { group ->
+                            item(key = "day:" + group.key) { DayHeader(dayLabel(group.key)) }
+                            items(group.games, key = { it.game.id }) { entry ->
+                                GameCard(entry, onClick = { openId = entry.game.id })
+                            }
+                        }
                     }
                 }
             }
@@ -145,19 +164,79 @@ private fun GameCard(entry: SportsGame, modifier: Modifier = Modifier, onClick: 
     val game = entry.game
     val context = LocalContext.current
     val time = Date(game.startMs)
-    val start = DateFormat.format("EEE ", time).toString() + DateFormat.getTimeFormat(context).format(time)
+    val start = DateFormat.getTimeFormat(context).format(time)
     val title = if (game.state == GameState.UPCOMING) {
         "${game.home.name}  v  ${game.away.name}"
     } else {
         "${game.home.name}  ${game.home.score.orEmpty()} - ${game.away.score.orEmpty()}  ${game.away.name}"
     }
-    val detail = when (game.state) {
+    val channels = if (entry.channels.isEmpty()) "" else stringResource(R.string.sports_channel_count, entry.channels.size)
+    // The left block answers "when": kickoff time, the minute it is on, or the result.
+    val lead = when (game.state) {
         GameState.UPCOMING -> start
-        GameState.LIVE -> stringResource(R.string.sports_live) + "  ·  " + game.status
+        GameState.LIVE -> game.status
         GameState.FINISHED -> game.status
     }
-    val channels = if (entry.channels.isEmpty()) "" else "  ·  " + stringResource(R.string.sports_channel_count, entry.channels.size)
-    SportsRow(title, detail + channels, onClick, modifier, game.home.smallLogo, game.away.smallLogo)
+    SportsRow(
+        title = title,
+        detail = channels,
+        onClick = onClick,
+        modifier = modifier,
+        startLogo = game.home.smallLogo,
+        endLogo = game.away.smallLogo,
+        lead = lead,
+        live = game.state == GameState.LIVE
+    )
+}
+
+private class DayGroup(val key: Long, val games: List<SportsGame>)
+
+private const val DAY_MS = 86_400_000L
+private const val LIVE_KEY = Long.MIN_VALUE
+
+/** Matches on now first, then one group per local day, in kickoff order. */
+private fun groupByDay(games: List<SportsGame>, now: Long): List<DayGroup> {
+    val offset = java.util.TimeZone.getDefault().getOffset(now).toLong()
+    fun day(ms: Long) = Math.floorDiv(ms + offset, DAY_MS)
+    val live = games.filter { it.game.state == GameState.LIVE }
+    val rest = games.filter { it.game.state != GameState.LIVE }.groupBy { day(it.game.startMs) }
+    return buildList {
+        if (live.isNotEmpty()) add(DayGroup(LIVE_KEY, live))
+        rest.toSortedMap().forEach { (d, list) -> add(DayGroup(d, list)) }
+    }
+}
+
+@Composable
+private fun dayLabel(key: Long): String {
+    if (key == LIVE_KEY) return stringResource(R.string.sports_group_live)
+    val now = System.currentTimeMillis()
+    val offset = java.util.TimeZone.getDefault().getOffset(now).toLong()
+    return when (key - Math.floorDiv(now + offset, DAY_MS)) {
+        0L -> stringResource(R.string.sports_group_today)
+        1L -> stringResource(R.string.sports_group_tomorrow)
+        -1L -> stringResource(R.string.sports_group_yesterday)
+        else -> java.text.SimpleDateFormat("EEEE d MMMM", java.util.Locale.getDefault()).format(Date(key * DAY_MS - offset + DAY_MS / 2))
+    }
+}
+
+/** The start screen's eyebrow, so day groups read like the rest of the app. */
+@Composable
+private fun DayHeader(text: String) {
+    Row(
+        Modifier.padding(top = 12.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(10.dp)
+    ) {
+        Box(Modifier.width(24.dp).height(3.dp).background(NuvioTheme.colors.Secondary))
+        Text(
+            text = text.uppercase(),
+            style = MaterialTheme.typography.labelMedium.copy(
+                fontFamily = com.nuvio.tv.ui.theme.PlexMonoFamily,
+                letterSpacing = 1.5.sp
+            ),
+            color = NuvioTheme.colors.Secondary
+        )
+    }
 }
 
 @Composable
@@ -167,7 +246,9 @@ private fun SportsRow(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     startLogo: String? = null,
-    endLogo: String? = null
+    endLogo: String? = null,
+    lead: String? = null,
+    live: Boolean = false
 ) {
     Card(onClick = onClick, modifier = modifier.fillMaxWidth()) {
         Row(
@@ -175,10 +256,19 @@ private fun SportsRow(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(14.dp)
         ) {
+            if (lead != null) {
+                Text(
+                    text = lead,
+                    style = MaterialTheme.typography.titleMedium,
+                    color = if (live) NuvioTheme.colors.Secondary else NuvioTheme.colors.TextSecondary,
+                    maxLines = 1,
+                    modifier = Modifier.width(76.dp)
+                )
+            }
             if (startLogo != null) TeamLogo(startLogo, 40.dp)
             Column(Modifier.weight(1f)) {
                 Text(title, style = MaterialTheme.typography.titleMedium)
-                Text(detail, style = MaterialTheme.typography.bodySmall)
+                if (detail.isNotEmpty()) Text(detail, style = MaterialTheme.typography.bodySmall)
             }
             if (endLogo != null) TeamLogo(endLogo, 40.dp)
         }

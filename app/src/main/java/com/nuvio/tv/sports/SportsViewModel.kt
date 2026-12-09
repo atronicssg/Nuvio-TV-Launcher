@@ -87,6 +87,12 @@ class SportsViewModel @Inject constructor(
         }
     }
 
+    /** Asks the addons again for [game], e.g. after one was installed or its list updated. */
+    fun retryAddons(game: Game) {
+        _state.update { it.copy(addon = AddonUi()) }
+        openGame(game)
+    }
+
     fun closeGame() {
         addonJob?.cancel()
         _state.update { it.copy(addon = AddonUi()) }

@@ -54,8 +54,8 @@ import com.nuvio.tv.ui.screens.home.HomeViewModel
 import com.nuvio.tv.ui.theme.NuvioTheme
 import java.util.Date
 
-private val CW_WIDTH = 220.dp
-private val CW_HEIGHT = 124.dp
+private val CW_WIDTH = 260.dp
+private val CW_HEIGHT = 146.dp
 private val SCORE_WIDTH = 250.dp
 private val SCORE_HEIGHT = 92.dp
 private val SHORTCUT_WIDTH = 230.dp
@@ -64,7 +64,7 @@ private val HERO_WIDTH = 340.dp
 private val SPACE_M = 16.dp
 private val SPACE_L = 32.dp
 private val SHORTCUT_HEIGHT = 84.dp
-private const val MAX_CW = 12
+private const val MAX_CW = 8
 private const val MAX_SCORES = 8
 
 /**
@@ -262,6 +262,13 @@ private fun WatchingCard(item: ContinueWatchingItem, onClick: () -> Unit) {
             height = CW_HEIGHT,
             containerColor = NuvioTheme.colors.BackgroundCard
         ) {
+            // The AT mark shows until the picture arrives (or if there is none).
+            Text(
+                text = "AT",
+                style = MaterialTheme.typography.headlineMedium,
+                color = NuvioTheme.colors.Secondary.copy(alpha = 0.35f),
+                modifier = Modifier.align(Alignment.Center)
+            )
             if (image != null) {
                 AsyncImage(
                     model = image,
@@ -270,6 +277,18 @@ private fun WatchingCard(item: ContinueWatchingItem, onClick: () -> Unit) {
                     modifier = Modifier.fillMaxSize()
                 )
             }
+            // A soft dark base so the progress bar and edges stay readable on bright frames.
+            Box(
+                Modifier
+                    .align(Alignment.BottomStart)
+                    .fillMaxWidth()
+                    .height(36.dp)
+                    .background(
+                        androidx.compose.ui.graphics.Brush.verticalGradient(
+                            listOf(androidx.compose.ui.graphics.Color.Transparent, androidx.compose.ui.graphics.Color.Black.copy(alpha = 0.55f))
+                        )
+                    )
+            )
             if (progress > 0f) {
                 Box(
                     Modifier
