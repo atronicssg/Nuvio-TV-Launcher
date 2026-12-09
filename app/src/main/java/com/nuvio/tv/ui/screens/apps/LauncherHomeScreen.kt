@@ -59,6 +59,10 @@ private val CW_HEIGHT = 124.dp
 private val SCORE_WIDTH = 250.dp
 private val SCORE_HEIGHT = 92.dp
 private val SHORTCUT_WIDTH = 230.dp
+private val HERO_WIDTH = 340.dp
+// Two spacings only: 16 inside a block, 32 between blocks.
+private val SPACE_M = 16.dp
+private val SPACE_L = 32.dp
 private val SHORTCUT_HEIGHT = 84.dp
 private const val MAX_CW = 12
 private const val MAX_SCORES = 8
@@ -95,18 +99,26 @@ fun LauncherHomeScreen(
         val firstFocus = LocalContentFocusRequester.current
         val side = NuvioTheme.layout.tvSafeHorizontal
         val watching = remember(homeState.continueWatchingItems) { homeState.continueWatchingItems.take(MAX_CW) }
-        val scores = remember(sportsState.games) { sportsState.games.take(MAX_SCORES) }
+        // The hero match: one live now, else the next to kick off. The row below skips it.
+        val hero = remember(sportsState.games) {
+            if (!liveTvEnabled) null
+            else sportsState.games.firstOrNull { it.game.state == GameState.LIVE }
+                ?: sportsState.games.firstOrNull { it.game.state == GameState.UPCOMING }
+        }
+        val scores = remember(sportsState.games, hero) {
+            sportsState.games.filter { it !== hero }.take(MAX_SCORES)
+        }
 
         LazyColumn(
             modifier = Modifier.fillMaxSize(),
             contentPadding = PaddingValues(top = NuvioTheme.marquee.topBar.contentTop + 8.dp, bottom = 32.dp),
-            verticalArrangement = Arrangement.spacedBy(20.dp)
+            verticalArrangement = Arrangement.spacedBy(SPACE_L)
         ) {
-            item(key = "clock") { ClockHeader() }
+            item(key = "hero") { HeroStrip(hero, onOpenSports) }
             item(key = "shortcuts") {
                 LazyRow(
                     contentPadding = PaddingValues(horizontal = side),
-                    horizontalArrangement = Arrangement.spacedBy(12.dp)
+                    horizontalArrangement = Arrangement.spacedBy(SPACE_M)
                 ) {
                     item {
                         Tile(
@@ -125,7 +137,7 @@ fun LauncherHomeScreen(
                     Section(stringResource(R.string.home_recent_apps)) {
                         LazyRow(
                             contentPadding = PaddingValues(horizontal = side),
-                            horizontalArrangement = Arrangement.spacedBy(12.dp)
+                            horizontalArrangement = Arrangement.spacedBy(SPACE_M)
                         ) {
                             items(appsState.recent, key = { it.packageName }) { app ->
                                 AppCard(app, onClick = {
@@ -142,7 +154,7 @@ fun LauncherHomeScreen(
                     Section(stringResource(R.string.continue_watching)) {
                         LazyRow(
                             contentPadding = PaddingValues(horizontal = side),
-                            horizontalArrangement = Arrangement.spacedBy(12.dp)
+                            horizontalArrangement = Arrangement.spacedBy(SPACE_M)
                         ) {
                             items(watching, key = { it.stableKey() }) { item ->
                                 WatchingCard(item, onClick = { onContinueWatchingClick(item) })
@@ -156,7 +168,7 @@ fun LauncherHomeScreen(
                     Section(stringResource(R.string.home_inputs)) {
                         LazyRow(
                             contentPadding = PaddingValues(horizontal = side),
-                            horizontalArrangement = Arrangement.spacedBy(12.dp)
+                            horizontalArrangement = Arrangement.spacedBy(SPACE_M)
                         ) {
                             items(inputs, key = { it.id }) { input ->
                                 Tile(title = input.label, onClick = { openTvInput(context, input) })
@@ -170,7 +182,7 @@ fun LauncherHomeScreen(
                     Section(stringResource(R.string.home_football)) {
                         LazyRow(
                             contentPadding = PaddingValues(horizontal = side),
-                            horizontalArrangement = Arrangement.spacedBy(12.dp)
+                            horizontalArrangement = Arrangement.spacedBy(SPACE_M)
                         ) {
                             items(scores, key = { it.game.id }) { entry ->
                                 ScoreCard(entry, onClick = onOpenSports)
@@ -187,7 +199,7 @@ fun LauncherHomeScreen(
 private fun Section(title: String, content: @Composable () -> Unit) {
     Column {
         Row(
-            modifier = Modifier.padding(start = NuvioTheme.layout.tvSafeHorizontal, bottom = 8.dp),
+            modifier = Modifier.padding(start = NuvioTheme.layout.tvSafeHorizontal, bottom = SPACE_M),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(10.dp)
         ) {
@@ -290,7 +302,7 @@ private fun WatchingCard(item: ContinueWatchingItem, onClick: () -> Unit) {
 }
 
 @Composable
-private fun ScoreCard(entry: SportsGame, onClick: () -> Unit) {
+private fun ScoreCard(entry: SportsGame, onClick: () -> Unit, width: androidx.compose.ui.unit.Dp = SCORE_WIDTH) {
     val context = LocalContext.current
     val game = entry.game
     val detail = when (game.state) {
@@ -298,13 +310,15 @@ private fun ScoreCard(entry: SportsGame, onClick: () -> Unit) {
             val time = Date(game.startMs)
             DateFormat.format("EEE ", time).toString() + DateFormat.getTimeFormat(context).format(time)
         }
-        GameState.LIVE -> stringResource(R.string.sports_live) + "  ·  " + game.status
+        GameState.LIVE -> game.status
         GameState.FINISHED -> game.status
     }
     val showScore = game.state != GameState.UPCOMING
+    // Finished matches sit back so live and upcoming ones stand out.
+    val nameColor = if (game.state == GameState.FINISHED) NuvioTheme.colors.TextSecondary else NuvioTheme.colors.TextPrimary
     MarqueeCard(
         onClick = onClick,
-        width = SCORE_WIDTH,
+        width = width,
         height = SCORE_HEIGHT,
         containerColor = NuvioTheme.colors.BackgroundCard
     ) {
@@ -314,15 +328,18 @@ private fun ScoreCard(entry: SportsGame, onClick: () -> Unit) {
                 .padding(horizontal = 14.dp, vertical = 8.dp),
             verticalArrangement = Arrangement.Center
         ) {
-            TeamLine(game.home, if (showScore) game.home.score.orEmpty() else "")
-            TeamLine(game.away, if (showScore) game.away.score.orEmpty() else "")
-            Text(
-                text = detail,
-                style = MaterialTheme.typography.labelSmall,
-                color = NuvioTheme.colors.TextSecondary,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis
-            )
+            TeamLine(game.home, if (showScore) game.home.score.orEmpty() else "", nameColor)
+            TeamLine(game.away, if (showScore) game.away.score.orEmpty() else "", nameColor)
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                if (game.state == GameState.LIVE) LiveBadge()
+                Text(
+                    text = detail,
+                    style = MaterialTheme.typography.labelSmall,
+                    color = NuvioTheme.colors.TextSecondary,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+            }
         }
     }
 }
@@ -336,19 +353,19 @@ private fun ContinueWatchingItem.stableKey(): String = when (this) {
 }
 
 @Composable
-private fun TeamLine(team: com.nuvio.tv.sports.Team, score: String) {
+private fun TeamLine(team: com.nuvio.tv.sports.Team, score: String, color: androidx.compose.ui.graphics.Color) {
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         team.smallLogo?.let { com.nuvio.tv.sports.TeamLogo(it, 20.dp) }
         Text(
             text = team.name,
             style = MaterialTheme.typography.bodyMedium,
-            color = NuvioTheme.colors.TextPrimary,
+            color = color,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
             modifier = Modifier.weight(1f)
         )
         if (score.isNotEmpty()) {
-            Text(text = score, style = MaterialTheme.typography.bodyMedium, color = NuvioTheme.colors.TextPrimary)
+            Text(text = score, style = MaterialTheme.typography.bodyMedium, color = color)
         }
     }
 }
@@ -366,7 +383,7 @@ private fun ClockHeader() {
     }
     val time = remember(now) { DateFormat.getTimeFormat(context).format(Date(now)) }
     val date = remember(now) { SimpleDateFormat("EEEE, d MMMM", Locale.getDefault()).format(Date(now)) }
-    Column(Modifier.padding(start = NuvioTheme.layout.tvSafeHorizontal)) {
+    Column {
         Text(
             text = time,
             style = MaterialTheme.typography.displaySmall,
@@ -379,6 +396,41 @@ private fun ClockHeader() {
                 style = MaterialTheme.typography.labelMedium.copy(fontFamily = com.nuvio.tv.ui.theme.PlexMonoFamily, letterSpacing = 1.5.sp),
                 color = NuvioTheme.colors.Secondary
             )
+        }
+    }
+}
+
+/** The single accent used as a signal: a small solid badge on a match that is on now. */
+@Composable
+private fun LiveBadge() {
+    Text(
+        text = stringResource(R.string.sports_live),
+        style = MaterialTheme.typography.labelSmall.copy(fontFamily = com.nuvio.tv.ui.theme.PlexMonoFamily, letterSpacing = 1.sp),
+        color = NuvioTheme.colors.OnSecondary,
+        modifier = Modifier
+            .background(NuvioTheme.colors.Secondary, androidx.compose.foundation.shape.CutCornerShape(bottomEnd = 6.dp))
+            .padding(horizontal = 8.dp, vertical = 2.dp)
+    )
+}
+
+/** Top of the start screen: the clock and date on the left, the live or next match beside them. */
+@Composable
+private fun HeroStrip(hero: SportsGame?, onOpenSports: () -> Unit) {
+    Row(
+        modifier = Modifier.padding(horizontal = NuvioTheme.layout.tvSafeHorizontal).fillMaxWidth(),
+        verticalAlignment = Alignment.Bottom,
+        horizontalArrangement = Arrangement.spacedBy(SPACE_L)
+    ) {
+        ClockHeader()
+        if (hero != null) {
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text(
+                    text = (if (hero.game.state == GameState.LIVE) stringResource(R.string.home_hero_live) else stringResource(R.string.home_hero_next)).uppercase(),
+                    style = MaterialTheme.typography.labelMedium.copy(fontFamily = com.nuvio.tv.ui.theme.PlexMonoFamily, letterSpacing = 1.5.sp),
+                    color = NuvioTheme.colors.Secondary
+                )
+                ScoreCard(hero, onClick = onOpenSports, width = HERO_WIDTH)
+            }
         }
     }
 }

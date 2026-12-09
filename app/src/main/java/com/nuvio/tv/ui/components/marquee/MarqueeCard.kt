@@ -86,6 +86,10 @@ internal fun MarqueeCard(
     content: @Composable BoxScope.() -> Unit
 ) {
     val marquee = NuvioTheme.marquee
+    // One focus look everywhere: the blue ring plus a slightly lighter fill (solid cards only).
+    val focusedFill = remember(containerColor) {
+        if (containerColor.alpha < 0.5f) containerColor else androidx.compose.ui.graphics.lerp(containerColor, Color.White, 0.10f)
+    }
     var isFocused by remember { mutableStateOf(false) }
     val longPress = rememberMarqueeLongPress()
     // A-Tronics: the site's cut bottom-right corner on every card and tile.
@@ -103,7 +107,7 @@ internal fun MarqueeCard(
         shape = CardDefaults.shape(cardShape),
         colors = CardDefaults.colors(
             containerColor = containerColor,
-            focusedContainerColor = containerColor
+            focusedContainerColor = focusedFill
         ),
         border = CardDefaults.border(border = edge, focusedBorder = if (showFocusChrome) ring else Border.None),
         // Nuvio AT: no focus zoom or glow (each focused card was an extra layer and shadow).

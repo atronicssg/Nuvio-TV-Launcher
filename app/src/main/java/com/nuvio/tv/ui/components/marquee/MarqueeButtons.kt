@@ -199,10 +199,10 @@ internal fun MarqueeGlassTextButton(
         colors = ButtonDefaults.colors(
             containerColor = if (highlighted) white else marquee.glassFill,
             contentColor = if (highlighted) black else restingLabelColor,
-            focusedContainerColor = white,
-            focusedContentColor = black,
-            pressedContainerColor = white,
-            pressedContentColor = black
+            focusedContainerColor = NuvioTheme.colors.Secondary,
+            focusedContentColor = NuvioTheme.colors.OnSecondary,
+            pressedContainerColor = NuvioTheme.colors.Secondary,
+            pressedContentColor = NuvioTheme.colors.OnSecondary
         ),
         scale = ButtonDefaults.scale(focusedScale = 1f, pressedScale = 1f),
         contentPadding = PaddingValues(horizontal = horizontalPadding)
@@ -210,7 +210,7 @@ internal fun MarqueeGlassTextButton(
         PillContentRow {
             if (logoUrl != null) {
                 coil3.compose.AsyncImage(
-                    model = if (focused || highlighted) lightLogoUrl else logoUrl,
+                    model = if (highlighted && !focused) lightLogoUrl else logoUrl,
                     contentDescription = null,
                     contentScale = androidx.compose.ui.layout.ContentScale.Fit,
                     modifier = Modifier.size(marquee.glassButton.textIconSize + 6.dp)

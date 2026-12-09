@@ -1992,6 +1992,8 @@
     <string name="apps_hide" translatable="false">Hide from the strip</string>
     <string name="apps_done" translatable="false">Done</string>
     <string name="apps_show_hidden" translatable="false">Show %1$d hidden</string>
+    <string name="home_hero_live" translatable="false">On now</string>
+    <string name="home_hero_next" translatable="false">Next match</string>
     <string name="home_recent_apps" translatable="false">Recent apps</string>
     <string name="home_inputs" translatable="false">TV inputs</string>
     <string name="apps_open_failed" translatable="false">Couldn\'t open that on this device</string>
