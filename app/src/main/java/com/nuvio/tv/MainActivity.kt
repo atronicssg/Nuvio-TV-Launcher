@@ -554,11 +554,16 @@ class MainActivity : ComponentActivity() {
                     LocalRecompositionHighlighterEnabled provides (BuildConfig.IS_DEBUG_BUILD && mainUiPrefs.composeHighlighterEnabled),
                     com.nuvio.tv.core.player.LocalTrailerPlayerPool provides trailerPlayerPool
                 ) {
+                // A very faint navy lift toward the bottom; a plain fill otherwise.
+                val baseBackground = NuvioTheme.colors.Background
+                val lifted = androidx.compose.ui.graphics.lerp(baseBackground, NuvioTheme.colors.Secondary, 0.07f)
                 Surface(
-                    modifier = Modifier.fillMaxSize(),
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .background(androidx.compose.ui.graphics.Brush.verticalGradient(listOf(baseBackground, lifted))),
                     shape = RectangleShape,
                     colors = SurfaceDefaults.colors(
-                        containerColor = NuvioTheme.colors.Background
+                        containerColor = androidx.compose.ui.graphics.Color.Transparent
                     )
                 ) {
                     val screensaverVisible by screensaverController.overlayVisible.collectAsState()

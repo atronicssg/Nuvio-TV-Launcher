@@ -3,6 +3,9 @@ package com.nuvio.tv.sports
 import android.text.format.DateFormat
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.material.icons.filled.LiveTv
+import androidx.compose.material.icons.filled.SportsSoccer
+import androidx.compose.material.icons.Icons
 import androidx.compose.foundation.layout.Column
 import androidx.compose.ui.unit.sp
 import androidx.compose.foundation.background
@@ -105,7 +108,7 @@ fun SportsScreen(
                 if (open.channels.isEmpty() && addon?.loading == false && addon.streams.isEmpty()) {
                     item {
                         Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                            Note(stringResource(R.string.sports_no_channels))
+                            com.nuvio.tv.ui.components.EmptyState(Icons.Filled.LiveTv, stringResource(R.string.sports_no_channels))
                             MarqueeGlassTextButton(
                                 label = stringResource(R.string.sports_search_addons),
                                 onClick = { viewModel.retryAddons(open.game) }
@@ -143,7 +146,9 @@ fun SportsScreen(
                             viewModel::refresh
                         )
                     }
-                    state.games.isEmpty() -> item { Note(stringResource(R.string.sports_no_games)) }
+                    state.games.isEmpty() -> item {
+                        com.nuvio.tv.ui.components.EmptyState(Icons.Filled.SportsSoccer, stringResource(R.string.sports_no_games))
+                    }
                     else -> {
                         val groups = groupByDay(state.games, System.currentTimeMillis())
                         groups.forEach { group ->

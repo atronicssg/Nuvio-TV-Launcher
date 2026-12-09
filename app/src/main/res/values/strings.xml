@@ -1972,6 +1972,7 @@
     <string name="sports_no_channels" translatable="false">None of your channels matched this match</string>
     <string name="sports_showing" translatable="false">SHOWING IT</string>
     <string name="sports_maybe" translatable="false">MAYBE</string>
+    <string name="home_empty_watching" translatable="false">Nothing started yet. Titles you watch appear here.</string>
     <string name="sports_group_live" translatable="false">Live now</string>
     <string name="sports_group_today" translatable="false">Today</string>
     <string name="sports_group_tomorrow" translatable="false">Tomorrow</string>

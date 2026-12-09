@@ -366,7 +366,7 @@ internal fun UpdateDownloadCard(
 ) {
     val context = LocalContext.current
     val tokens = NuvioTheme.marquee.settings
-    val shape = RoundedCornerShape(14.dp)
+    val shape = androidx.compose.foundation.shape.CutCornerShape(bottomEnd = 14.dp)
     Column(
         modifier = Modifier
             .fillMaxWidth()

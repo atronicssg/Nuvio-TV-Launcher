@@ -2,6 +2,9 @@ package com.nuvio.tv.ui.screens.apps
 
 import android.text.format.DateFormat
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.material.icons.filled.SportsSoccer
+import androidx.compose.material.icons.filled.History
+import androidx.compose.material.icons.Icons
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -174,6 +177,28 @@ fun LauncherHomeScreen(
                                 Tile(title = input.label, onClick = { openTvInput(context, input) })
                             }
                         }
+                    }
+                }
+            }
+            if (watching.isEmpty() && !homeState.isLoading) {
+                item(key = "continue_watching_empty") {
+                    Section(stringResource(R.string.continue_watching)) {
+                        com.nuvio.tv.ui.components.EmptyState(
+                            Icons.Filled.History,
+                            stringResource(R.string.home_empty_watching),
+                            Modifier.padding(start = side)
+                        )
+                    }
+                }
+            }
+            if (liveTvEnabled && scores.isEmpty() && hero == null && !sportsState.loading) {
+                item(key = "football_empty") {
+                    Section(stringResource(R.string.home_football)) {
+                        com.nuvio.tv.ui.components.EmptyState(
+                            Icons.Filled.SportsSoccer,
+                            stringResource(R.string.sports_no_games),
+                            Modifier.padding(start = side)
+                        )
                     }
                 }
             }

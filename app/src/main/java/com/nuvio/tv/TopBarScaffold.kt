@@ -437,10 +437,16 @@ private fun TopBar(
             ) {
                 if (previewingName != null) TopBarPreviewChip(previewingName)
                 if (showUpdate) TopBarUpdatePill(pulse = pulseUpdate, onPulsed = onUpdatePulsed, onClick = onUpdateClick)
-                TopBarClock()
-                TopBarDeviceSettings()
-                if (profile != null) {
-                    TopBarAvatar(profile = profile, onClick = onProfileClick)
+                // One cluster: clock, device settings and profile, evenly spaced.
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(16.dp)
+                ) {
+                    TopBarClock()
+                    TopBarDeviceSettings()
+                    if (profile != null) {
+                        TopBarAvatar(profile = profile, onClick = onProfileClick)
+                    }
                 }
             }
         }

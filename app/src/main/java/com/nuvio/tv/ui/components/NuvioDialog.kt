@@ -54,7 +54,8 @@ fun NuvioDialog(
     val dialogDensity = LocalDensity.current
     val dialogWindowHeightPx = LocalContext.current.resources.displayMetrics.heightPixels
     val maxDialogHeight = (with(dialogDensity) { dialogWindowHeightPx.toDp() } - NuvioTheme.spacing.xxxl).coerceAtLeast(320.dp)
-    val containerShape = RoundedCornerShape(containerCornerRadius)
+    // A-Tronics: sharp corners with the site's cut bottom-right corner.
+    val containerShape = androidx.compose.foundation.shape.CutCornerShape(bottomEnd = containerCornerRadius.coerceAtMost(28.dp))
     val backgroundModifier = if (containerBrush == null) {
         Modifier.background(Color.Black.copy(alpha = 0.85f), containerShape)
     } else {

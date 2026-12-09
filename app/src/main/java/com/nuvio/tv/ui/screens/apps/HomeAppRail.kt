@@ -10,6 +10,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.window.Dialog
 import androidx.tv.material3.Button
@@ -59,9 +60,9 @@ import com.nuvio.tv.ui.theme.NuvioTheme
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
-private val RAIL_WIDTH = 112.dp
-private val TILE_WIDTH = 80.dp
-private val TILE_HEIGHT = 45.dp
+private val RAIL_WIDTH = 124.dp
+private val TILE_WIDTH = 92.dp
+private val TILE_HEIGHT = 52.dp
 
 /** The last list read, so returning to Home shows the strip at once while it is read again. */
 private var lastApps: List<InstalledApp> = emptyList()
@@ -147,7 +148,8 @@ private fun AppRail() {
                     controller?.opened(app)
                     open(context, app.launch)
                 },
-                onLongClick = { if (controller != null) menuFor = app }
+                onLongClick = { if (controller != null) menuFor = app },
+                labelOnFocusOnly = true
             )
         }
         if (state.hiddenCount > 0 && controller != null) {
@@ -187,10 +189,16 @@ internal fun AppCard(
     app: InstalledApp,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
-    onLongClick: (() -> Unit)? = null
+    onLongClick: (() -> Unit)? = null,
+    labelOnFocusOnly: Boolean = false
 ) {
+    var focused by remember { mutableStateOf(false) }
     Column(modifier, horizontalAlignment = Alignment.CenterHorizontally) {
-        Card(onClick = onClick, onLongClick = onLongClick, modifier = Modifier.size(TILE_WIDTH, TILE_HEIGHT)) {
+        Card(
+            onClick = onClick,
+            onLongClick = onLongClick,
+            modifier = Modifier.size(TILE_WIDTH, TILE_HEIGHT).onFocusChanged { focused = it.isFocused }
+        ) {
             Image(
                 bitmap = app.art,
                 contentDescription = null,
@@ -201,7 +209,8 @@ internal fun AppCard(
         Text(
             text = app.label,
             style = MaterialTheme.typography.labelSmall,
-            color = NuvioTheme.colors.TextPrimary,
+            // In the rail the name appears only on the focused app; its space is kept so nothing shifts.
+            color = if (labelOnFocusOnly && !focused) androidx.compose.ui.graphics.Color.Transparent else NuvioTheme.colors.TextPrimary,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
             textAlign = TextAlign.Center,
