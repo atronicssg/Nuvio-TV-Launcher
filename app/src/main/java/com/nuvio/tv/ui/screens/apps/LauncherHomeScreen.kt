@@ -22,6 +22,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.mutableLongStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -112,6 +113,9 @@ fun LauncherHomeScreen(
             sportsState.games.filter { it !== hero }.take(MAX_SCORES)
         }
 
+        var receiveOpen by remember { mutableStateOf(false) }
+        if (receiveOpen) ReceiveFilesDialog(onDismiss = { receiveOpen = false })
+
         LazyColumn(
             modifier = Modifier.fillMaxSize(),
             contentPadding = PaddingValues(top = NuvioTheme.marquee.topBar.contentTop + 8.dp, bottom = 32.dp),
@@ -132,6 +136,9 @@ fun LauncherHomeScreen(
                     }
                     if (liveTvEnabled) {
                         item { Tile(title = stringResource(R.string.nav_live_tv), onClick = onOpenLiveTv) }
+                    }
+                    item {
+                        Tile(title = stringResource(R.string.home_shortcut_receive), onClick = { receiveOpen = true })
                     }
                 }
             }
