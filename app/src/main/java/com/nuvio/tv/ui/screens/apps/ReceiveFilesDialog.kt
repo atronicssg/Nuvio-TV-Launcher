@@ -1,5 +1,11 @@
 package com.nuvio.tv.ui.screens.apps
 
+import android.content.ActivityNotFoundException
+import android.content.Context
+import android.content.Intent
+import android.net.Uri
+import android.os.Build
+import android.provider.Settings
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
@@ -26,6 +32,7 @@ internal fun ReceiveFilesDialog(onDismiss: () -> Unit) {
     val view = LocalView.current
     var count by remember { mutableIntStateOf(0) }
     var last by remember { mutableStateOf("") }
+    var apk by remember { mutableStateOf<Pair<String, Uri>?>(null) }
     val title = stringResource(R.string.file_transfer_title)
     val folder = FileTransferServer.FOLDER
     val ip = remember { DeviceIpAddress.get(context) }
@@ -34,10 +41,11 @@ internal fun ReceiveFilesDialog(onDismiss: () -> Unit) {
         if (ip == null) null else FileTransferServer.startOnAvailablePort(
             context = context,
             pageHtml = { FileTransferWebPage.html(title, folder) },
-            onReceived = { name, _ ->
+            onReceived = { name, _, uri ->
                 // Runs on the server thread; Compose snapshot state is safe to write from there.
                 count += 1
                 last = name
+                if (name.endsWith(".apk", ignoreCase = true)) apk = name to uri
             }
         )
     }
@@ -61,6 +69,30 @@ internal fun ReceiveFilesDialog(onDismiss: () -> Unit) {
         url = url,
         hostLabel = if (server != null && ip != null) "$ip:${server.listeningPort}" else "",
         body = body,
-        onDismiss = onDismiss
+        onDismiss = onDismiss,
+        actionLabel = apk?.let { stringResource(R.string.file_transfer_install, it.first) },
+        onAction = apk?.let { (_, uri) -> { installApk(context, uri) } }
     )
+}
+
+/**
+ * Hands a received APK to Android's installer. When this app may not install apps yet, opens the
+ * "Install unknown apps" screen for it first; the person allows it once, then taps Install again.
+ * The installer itself shows its confirmation and checks the signature.
+ */
+private fun installApk(context: Context, uri: Uri) {
+    val needsPermission = Build.VERSION.SDK_INT >= Build.VERSION_CODES.O &&
+        !context.packageManager.canRequestPackageInstalls()
+    val intent = if (needsPermission) {
+        Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:${context.packageName}"))
+    } else {
+        Intent(Intent.ACTION_VIEW)
+            .setDataAndType(uri, "application/vnd.android.package-archive")
+            .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+    }
+    try {
+        context.startActivity(intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+    } catch (_: ActivityNotFoundException) {
+        // No installer or settings screen on this device: the file is still in Downloads / Nuvio AT.
+    }
 }

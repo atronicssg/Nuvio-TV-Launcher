@@ -1988,8 +1988,9 @@
     <string name="home_shortcut_receive" translatable="false">Receive files</string>
     <string name="file_transfer_title" translatable="false">Nuvio AT file transfer</string>
     <string name="file_transfer_eyebrow" translatable="false">RECEIVE FILES</string>
-    <string name="file_transfer_body" translatable="false">Scan the code with your phone, or open the address on a computer on the same Wi-Fi. Files are saved to Downloads / %1$s.</string>
+    <string name="file_transfer_body" translatable="false">Scan the code with your phone, or open the address on a computer on the same Wi-Fi. Files are saved to Downloads / %1$s. A received APK can be installed from here.</string>
     <string name="file_transfer_received" translatable="false">Received %1$d. Latest: %2$s. Saved to Downloads / %3$s.</string>
+    <string name="file_transfer_install" translatable="false">Install %1$s</string>
     <string name="file_transfer_no_network" translatable="false">The TV is not on a network. Connect it to Wi-Fi or Ethernet and try again.</string>
     <string name="file_transfer_no_port" translatable="false">Could not start the transfer service. Close this panel and try again.</string>
     <string name="home_shortcut_browse" translatable="false">Movies &amp; shows</string>

@@ -2,11 +2,13 @@ package com.nuvio.tv.core.server
 
 import android.content.ContentValues
 import android.content.Context
+import android.net.Uri
 import android.os.Build
 import android.os.Environment
 import android.provider.MediaStore
 import android.webkit.MimeTypeMap
 import fi.iki.elonen.NanoHTTPD
+import androidx.core.content.FileProvider
 import java.io.File
 import java.io.FileOutputStream
 import java.io.IOException
@@ -26,7 +28,7 @@ class FileTransferServer internal constructor(
     private val context: Context,
     private val token: String,
     private val pageHtml: () -> String,
-    private val onReceived: (name: String, bytes: Long) -> Unit,
+    private val onReceived: (name: String, bytes: Long, uri: Uri) -> Unit,
     port: Int
 ) : NanoHTTPD(null, port) {
 
@@ -72,11 +74,11 @@ class FileTransferServer internal constructor(
             sink.discard()
             return plain(Response.Status.BAD_REQUEST, "bad request")
         }
-        onReceived(name, length)
+        onReceived(name, length, sink.uri)
         return plain(Response.Status.OK, "saved")
     }
 
-    private class Sink(val stream: OutputStream, val finish: () -> Unit, val discard: () -> Unit)
+    private class Sink(val uri: Uri, val stream: OutputStream, val finish: () -> Unit, val discard: () -> Unit)
 
     /** `Download/Nuvio AT` through MediaStore on Android 10+ (visible in file managers, no permission needed). */
     private fun openSink(name: String): Sink? = runCatching {
@@ -92,6 +94,7 @@ class FileTransferServer internal constructor(
             val uri = resolver.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, values) ?: return@runCatching null
             val stream = resolver.openOutputStream(uri) ?: return@runCatching null
             Sink(
+                uri = uri,
                 stream = stream,
                 finish = {
                     resolver.update(uri, ContentValues().apply { put(MediaStore.Downloads.IS_PENDING, 0) }, null, null)
@@ -101,7 +104,10 @@ class FileTransferServer internal constructor(
         } else {
             val dir = File(context.getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS) ?: context.filesDir, FOLDER).apply { mkdirs() }
             val file = uniqueFile(dir, name)
-            Sink(FileOutputStream(file), finish = {}, discard = { runCatching { file.delete() } })
+            Sink(
+                uri = FileProvider.getUriForFile(context, "${context.packageName}.fileprovider", file),
+                stream = FileOutputStream(file),
+                finish = {}, discard = { runCatching { file.delete() } })
         }
     }.getOrNull()
 
@@ -149,7 +155,7 @@ class FileTransferServer internal constructor(
         fun startOnAvailablePort(
             context: Context,
             pageHtml: () -> String,
-            onReceived: (name: String, bytes: Long) -> Unit,
+            onReceived: (name: String, bytes: Long, uri: Uri) -> Unit,
             startPort: Int = DEFAULT_PORT,
             maxAttempts: Int = 10
         ): FileTransferServer? = startOnFirstAvailablePort(startPort, maxAttempts) { port ->
