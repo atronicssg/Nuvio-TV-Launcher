@@ -115,6 +115,10 @@ fun LauncherHomeScreen(
 
         var receiveOpen by remember { mutableStateOf(false) }
         if (receiveOpen) ReceiveFilesDialog(onDismiss = { receiveOpen = false })
+        var memoryOpen by remember { mutableStateOf(false) }
+        if (memoryOpen) MemoryDialog(onDismiss = { memoryOpen = false })
+        var privacyOpen by remember { mutableStateOf(false) }
+        if (privacyOpen) PrivacyDialog(onDismiss = { privacyOpen = false })
 
         LazyColumn(
             modifier = Modifier.fillMaxSize(),
@@ -140,6 +144,8 @@ fun LauncherHomeScreen(
                     item {
                         Tile(title = stringResource(R.string.home_shortcut_receive), onClick = { receiveOpen = true })
                     }
+                    item { Tile(title = stringResource(R.string.home_shortcut_memory), onClick = { memoryOpen = true }) }
+                    item { Tile(title = stringResource(R.string.home_shortcut_privacy), onClick = { privacyOpen = true }) }
                 }
             }
             if (appsState.recent.isNotEmpty()) {

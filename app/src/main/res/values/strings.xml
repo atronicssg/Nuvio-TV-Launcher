@@ -1993,6 +1993,32 @@
     <string name="file_transfer_install" translatable="false">Install %1$s</string>
     <string name="file_transfer_no_network" translatable="false">The TV is not on a network. Connect it to Wi-Fi or Ethernet and try again.</string>
     <string name="file_transfer_no_port" translatable="false">Could not start the transfer service. Close this panel and try again.</string>
+    <string name="home_shortcut_memory" translatable="false">Memory</string>
+    <string name="home_shortcut_privacy" translatable="false">Privacy</string>
+    <string name="memory_eyebrow" translatable="false">MEMORY</string>
+    <string name="memory_loading" translatable="false">Reading memory…</string>
+    <string name="memory_free" translatable="false">Free %1$s of %2$s</string>
+    <string name="memory_freed" translatable="false">Freed about %1$s</string>
+    <string name="memory_free_up" translatable="false">Free up memory</string>
+    <string name="memory_working" translatable="false">Working…</string>
+    <string name="memory_refresh" translatable="false">Refresh</string>
+    <string name="memory_adb_off" translatable="false">To see which apps use memory, turn on network debugging once: connect a PC and run “adb tcpip 5555” (it resets when the TV restarts), then press Refresh.</string>
+    <string name="memory_adb_allow" translatable="false">Allow network debugging on the TV and choose Always allow, then press Refresh.</string>
+    <string name="privacy_eyebrow" translatable="false">PRIVACY</string>
+    <string name="privacy_intro" translatable="false">No analytics or ads. These are the addresses the app can contact, only when the feature is used or switched on.</string>
+    <string name="privacy_outro" translatable="false">Addons, playlists and channel packs you add contact their own servers. Signing in to sync uses the account service you set up.</string>
+    <string name="privacy_close" translatable="false">Close</string>
+    <string name="privacy_posters" translatable="false">Posters and details</string>
+    <string name="privacy_sports" translatable="false">Football scores and logos</string>
+    <string name="privacy_catalogs" translatable="false">Default catalog</string>
+    <string name="privacy_subtitles" translatable="false">Subtitles</string>
+    <string name="privacy_skip" translatable="false">Skip intro markers</string>
+    <string name="privacy_ratings" translatable="false">Ratings</string>
+    <string name="privacy_tracking" translatable="false">Watch history sync (if connected)</string>
+    <string name="privacy_live" translatable="false">Live TV channel lists and guides</string>
+    <string name="privacy_updates" translatable="false">App updates</string>
+    <string name="privacy_dns" translatable="false">Secure DNS (if enabled)</string>
+    <string name="privacy_connectivity" translatable="false">Android network checks</string>
     <string name="home_shortcut_browse" translatable="false">Movies &amp; shows</string>
     <string name="home_football" translatable="false">Football</string>
     <string name="apps_device_settings" translatable="false">Device settings</string>
