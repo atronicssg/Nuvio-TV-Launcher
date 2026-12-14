@@ -94,6 +94,15 @@ internal fun MarqueeCard(
     val longPress = rememberMarqueeLongPress()
     // A-Tronics: the site's cut bottom-right corner on every card and tile.
     val cardShape = shape ?: remember { CutCornerShape(bottomEnd = 14.dp) }
+    // Premium rest state: a hairline edge (about 10% white) where the caller gave none. Callers that pass
+    // their own edge keep it.
+    val restEdge = remember(cardShape, edge) {
+        if (edge == Border.None) {
+            Border(border = BorderStroke(1.dp, Color.White.copy(alpha = 0.10f)), shape = cardShape)
+        } else {
+            edge
+        }
+    }
     val ring = remember(cardShape, marquee.ring, marquee.ringWidth, ringGap) {
         Border(border = BorderStroke(marquee.ringWidth, marquee.ring), inset = ringGap, shape = cardShape)
     }
@@ -109,7 +118,7 @@ internal fun MarqueeCard(
             containerColor = containerColor,
             focusedContainerColor = focusedFill
         ),
-        border = CardDefaults.border(border = edge, focusedBorder = if (showFocusChrome) ring else Border.None),
+        border = CardDefaults.border(border = restEdge, focusedBorder = if (showFocusChrome) ring else Border.None),
         // Nuvio AT: no focus zoom or glow (each focused card was an extra layer and shadow).
         scale = CardDefaults.scale(focusedScale = 1f),
         glow = CardDefaults.glow()

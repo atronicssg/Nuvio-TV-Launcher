@@ -66,6 +66,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.tv.material3.Text
 import coil3.imageLoader
 import com.nuvio.tv.R
@@ -824,8 +825,12 @@ internal fun MarqueeRowTitle(row: HeroCarouselRow, active: () -> Boolean) {
             Row(modifier = modifier, horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)) {
                 title(Modifier.alignByBaseline().weight(1f, fill = false))
                 Text(
-                    text = titleSuffix,
-                    style = NuvioTheme.textStyles.meta,
+                    text = titleSuffix.uppercase(),
+                    style = NuvioTheme.textStyles.meta.copy(
+                        fontFamily = com.nuvio.tv.ui.theme.PlexMonoFamily,
+                        fontSize = 11.sp,
+                        letterSpacing = 1.sp
+                    ),
                     color = marquee.onImage3,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,

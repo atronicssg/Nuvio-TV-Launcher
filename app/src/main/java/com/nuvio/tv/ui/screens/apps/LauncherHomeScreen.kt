@@ -3,7 +3,13 @@ package com.nuvio.tv.ui.screens.apps
 import android.text.format.DateFormat
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.material.icons.filled.SportsSoccer
+import androidx.compose.material.icons.filled.Download
+import androidx.compose.material.icons.filled.Explore
 import androidx.compose.material.icons.filled.History
+import androidx.compose.material.icons.filled.LiveTv
+import androidx.compose.material.icons.filled.Memory
+import androidx.compose.material.icons.filled.Shield
+import androidx.compose.material.icons.filled.Tv
 import androidx.compose.material.icons.Icons
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -45,7 +51,14 @@ import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.tv.material3.MaterialTheme
+import androidx.tv.material3.Icon
 import androidx.tv.material3.Text
+import androidx.compose.foundation.layout.size
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
 import coil3.compose.AsyncImage
 import com.nuvio.tv.LocalContentFocusRequester
 import com.nuvio.tv.R
@@ -120,8 +133,18 @@ fun LauncherHomeScreen(
         var privacyOpen by remember { mutableStateOf(false) }
         if (privacyOpen) PrivacyDialog(onDismiss = { privacyOpen = false })
 
+        val glow = NuvioTheme.colors.Secondary
         LazyColumn(
-            modifier = Modifier.fillMaxSize(),
+            modifier = Modifier.fillMaxSize().drawBehind {
+                // One static soft blue glow from the top-left corner: depth without any animation.
+                drawRect(
+                    Brush.radialGradient(
+                        colors = listOf(glow.copy(alpha = 0.16f), Color.Transparent),
+                        center = Offset(size.width * 0.12f, 0f),
+                        radius = size.width * 0.65f
+                    )
+                )
+            },
             contentPadding = PaddingValues(top = NuvioTheme.marquee.topBar.contentTop + 8.dp, bottom = 32.dp),
             verticalArrangement = Arrangement.spacedBy(SPACE_L)
         ) {
@@ -133,19 +156,20 @@ fun LauncherHomeScreen(
                 ) {
                     item {
                         Tile(
+                            icon = Icons.Filled.Explore,
                             title = stringResource(R.string.home_shortcut_browse),
                             onClick = onOpenBrowse,
                             modifier = Modifier.focusRequester(firstFocus)
                         )
                     }
                     if (liveTvEnabled) {
-                        item { Tile(title = stringResource(R.string.nav_live_tv), onClick = onOpenLiveTv) }
+                        item { Tile(icon = Icons.Filled.LiveTv, title = stringResource(R.string.nav_live_tv), onClick = onOpenLiveTv) }
                     }
                     item {
-                        Tile(title = stringResource(R.string.home_shortcut_receive), onClick = { receiveOpen = true })
+                        Tile(icon = Icons.Filled.Download, title = stringResource(R.string.home_shortcut_receive), onClick = { receiveOpen = true })
                     }
-                    item { Tile(title = stringResource(R.string.home_shortcut_memory), onClick = { memoryOpen = true }) }
-                    item { Tile(title = stringResource(R.string.home_shortcut_privacy), onClick = { privacyOpen = true }) }
+                    item { Tile(icon = Icons.Filled.Memory, title = stringResource(R.string.home_shortcut_memory), onClick = { memoryOpen = true }) }
+                    item { Tile(icon = Icons.Filled.Shield, title = stringResource(R.string.home_shortcut_privacy), onClick = { privacyOpen = true }) }
                 }
             }
             if (appsState.recent.isNotEmpty()) {
@@ -187,7 +211,7 @@ fun LauncherHomeScreen(
                             horizontalArrangement = Arrangement.spacedBy(SPACE_M)
                         ) {
                             items(inputs, key = { it.id }) { input ->
-                                Tile(title = input.label, onClick = { openTvInput(context, input) })
+                                Tile(icon = Icons.Filled.Tv, title = input.label, onClick = { openTvInput(context, input) })
                             }
                         }
                     }
@@ -237,7 +261,9 @@ fun LauncherHomeScreen(
 private fun Section(title: String, content: @Composable () -> Unit) {
     Column {
         Row(
-            modifier = Modifier.padding(start = NuvioTheme.layout.tvSafeHorizontal, bottom = SPACE_M),
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(start = NuvioTheme.layout.tvSafeHorizontal, end = NuvioTheme.layout.tvSafeHorizontal, bottom = SPACE_M),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(10.dp)
         ) {
@@ -248,13 +274,15 @@ private fun Section(title: String, content: @Composable () -> Unit) {
                 style = MaterialTheme.typography.labelMedium.copy(fontFamily = com.nuvio.tv.ui.theme.PlexMonoFamily, letterSpacing = 1.5.sp),
                 color = NuvioTheme.colors.Secondary
             )
+            // A hairline carries the eyebrow across the screen: structure without weight.
+            Box(Modifier.weight(1f).height(1.dp).background(Color.White.copy(alpha = 0.08f)))
         }
         content()
     }
 }
 
 @Composable
-private fun Tile(title: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
+private fun Tile(title: String, onClick: () -> Unit, modifier: Modifier = Modifier, icon: ImageVector? = null) {
     MarqueeCard(
         onClick = onClick,
         width = SHORTCUT_WIDTH,
@@ -262,12 +290,26 @@ private fun Tile(title: String, onClick: () -> Unit, modifier: Modifier = Modifi
         modifier = modifier,
         containerColor = NuvioTheme.colors.BackgroundCard
     ) {
-        Text(
-            text = title,
-            style = MaterialTheme.typography.titleMedium,
-            color = NuvioTheme.colors.TextPrimary,
-            modifier = Modifier.align(Alignment.Center)
-        )
+        Row(
+            modifier = Modifier.align(Alignment.Center).padding(horizontal = 16.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            if (icon != null) {
+                Icon(
+                    imageVector = icon,
+                    contentDescription = null,
+                    tint = NuvioTheme.colors.Secondary,
+                    modifier = Modifier.size(26.dp)
+                )
+            }
+            Text(
+                text = title,
+                style = MaterialTheme.typography.titleMedium,
+                color = NuvioTheme.colors.TextPrimary,
+                maxLines = 1
+            )
+        }
     }
 }
 
