@@ -52,6 +52,8 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.tv.material3.MaterialTheme
 import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.material.icons.filled.Home
+import kotlinx.coroutines.launch
 import androidx.tv.material3.Icon
 import androidx.tv.material3.Text
 import androidx.compose.foundation.layout.size
@@ -171,6 +173,7 @@ fun LauncherHomeScreen(
                     }
                     item { Tile(icon = Icons.Filled.Memory, title = stringResource(R.string.home_shortcut_memory), onClick = { memoryOpen = true }) }
                     item { Tile(icon = Icons.Filled.Shield, title = stringResource(R.string.home_shortcut_privacy), onClick = { privacyOpen = true }) }
+                    item { HomeOverrideTile() }
                 }
             }
             if (appsState.recent.isNotEmpty()) {
@@ -529,4 +532,37 @@ private fun HeroStrip(hero: SportsGame?, onOpenSports: () -> Unit) {
             }
         }
     }
+}
+
+/** Turns the Home override on or off: through on-device ADB when it is open, else via Accessibility settings. */
+@Composable
+private fun HomeOverrideTile() {
+    val context = LocalContext.current
+    val scope = androidx.compose.runtime.rememberCoroutineScope()
+    val on = androidx.compose.ui.res.stringResource(R.string.home_override_on)
+    val off = androidx.compose.ui.res.stringResource(R.string.home_override_off)
+    val manual = androidx.compose.ui.res.stringResource(R.string.home_override_manual)
+    Tile(
+        icon = Icons.Filled.Home,
+        title = stringResource(R.string.home_shortcut_override),
+        onClick = {
+            scope.launch {
+                val turnOn = !com.nuvio.tv.core.system.HomeOverrideService.isEnabled(context)
+                val done = withContext(Dispatchers.IO) {
+                    com.nuvio.tv.core.system.HomeOverrideService.setEnabled(context, turnOn)
+                }
+                if (done) {
+                    android.widget.Toast.makeText(context, if (turnOn) on else off, android.widget.Toast.LENGTH_LONG).show()
+                } else {
+                    android.widget.Toast.makeText(context, manual, android.widget.Toast.LENGTH_LONG).show()
+                    runCatching {
+                        context.startActivity(
+                            android.content.Intent(android.provider.Settings.ACTION_ACCESSIBILITY_SETTINGS)
+                                .addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)
+                        )
+                    }
+                }
+            }
+        }
+    )
 }
