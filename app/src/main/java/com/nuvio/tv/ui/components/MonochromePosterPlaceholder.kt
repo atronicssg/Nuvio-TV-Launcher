@@ -31,16 +31,17 @@ fun MonochromePosterPlaceholder(
     Box(
         modifier = modifier
             .fillMaxSize()
-            .background(Color(0xFF14141A))
+            .background(NuvioTheme.colors.BackgroundCard)
             .border(NuvioTheme.spacing.hairline, Color.White.copy(alpha = 0.08f)),
         contentAlignment = Alignment.Center
     ) {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
-            Icon(
-                imageVector = Icons.Filled.ImageNotSupported,
-                contentDescription = null,
-                tint = Color.White.copy(alpha = 0.35f),
-                modifier = Modifier.size(28.dp)
+            // The Nuvio AT mark, as on the start screen's cards, instead of a generic "no image" icon.
+            Text(
+                text = "AT",
+                style = MaterialTheme.typography.headlineSmall,
+                color = NuvioTheme.colors.Secondary.copy(alpha = 0.35f),
+                maxLines = 1
             )
             Spacer(modifier = Modifier.height(6.dp))
             Text(

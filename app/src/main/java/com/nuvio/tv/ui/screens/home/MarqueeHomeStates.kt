@@ -98,7 +98,7 @@ internal fun MarqueeHomeSkeleton(
     Box(
         modifier = modifier
             .fillMaxSize()
-            .background(NuvioPrimitives.black)
+            .background(NuvioTheme.colors.Background)
             .drawBehind {
                 fun bar(x: Dp, y: Dp, w: Dp, h: Dp, r: Dp = BAR_RADIUS) = marqueeSkeletonBar(fill, x, y, w, h, r)
                 fun textBar(x: Dp, lineTop: Dp, lineHeight: Dp, barSize: DpSize) =

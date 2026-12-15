@@ -51,6 +51,7 @@ import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.tv.material3.MaterialTheme
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.tv.material3.Icon
 import androidx.tv.material3.Text
 import androidx.compose.foundation.layout.size
@@ -283,11 +284,12 @@ private fun Section(title: String, content: @Composable () -> Unit) {
 
 @Composable
 private fun Tile(title: String, onClick: () -> Unit, modifier: Modifier = Modifier, icon: ImageVector? = null) {
+    var focused by remember { mutableStateOf(false) }
     MarqueeCard(
         onClick = onClick,
         width = SHORTCUT_WIDTH,
         height = SHORTCUT_HEIGHT,
-        modifier = modifier,
+        modifier = modifier.onFocusChanged { focused = it.isFocused },
         containerColor = NuvioTheme.colors.BackgroundCard
     ) {
         Row(
@@ -296,12 +298,7 @@ private fun Tile(title: String, onClick: () -> Unit, modifier: Modifier = Modifi
             horizontalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             if (icon != null) {
-                Icon(
-                    imageVector = icon,
-                    contentDescription = null,
-                    tint = NuvioTheme.colors.Secondary,
-                    modifier = Modifier.size(26.dp)
-                )
+                com.nuvio.tv.ui.theme.AtIcon(icon, focused = focused)
             }
             Text(
                 text = title,

@@ -12,6 +12,8 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
@@ -173,14 +175,23 @@ internal fun MarqueeHeroBlock(
     Layout(
         modifier = modifier.width(width),
         content = {
-            Text(
-                text = eyebrow.orEmpty().uppercase(),
-                style = NuvioTheme.textStyles.eyebrow,
-                color = accent(),
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-                modifier = Modifier.staggered(0)
-            )
+            // The site's eyebrow: a short accent dash before the small spaced capitals (one layout child).
+            Row(modifier = Modifier.staggered(0), verticalAlignment = Alignment.CenterVertically) {
+                Box(
+                    Modifier
+                        .width(20.dp)
+                        .height(3.dp)
+                        .drawBehind { drawRect(accent()) }
+                )
+                Spacer(Modifier.width(10.dp))
+                Text(
+                    text = eyebrow.orEmpty().uppercase(),
+                    style = NuvioTheme.textStyles.eyebrow,
+                    color = accent(),
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+            }
             MarqueeLogoTitle(
                 title = preview.title,
                 logo = preview.logo,
