@@ -2020,10 +2020,11 @@
     <string name="privacy_dns" translatable="false">Secure DNS (if enabled)</string>
     <string name="privacy_connectivity" translatable="false">Android network checks</string>
     <string name="home_override_label" translatable="false">Nuvio AT home override</string>
-    <string name="home_override_description" translatable="false">Opens Nuvio AT when the TV\'s own launcher appears, so the Home button always brings you here. It only watches which window opens; it reads no screen content and no key presses.</string>
+    <string name="home_override_description" translatable="false">Opens Nuvio AT when the TV\'s own launcher appears, so the Home button always brings you here. It watches which window opens and the Home key only; it reads no screen content. Hold Home to open the TV\'s own launcher.</string>
     <string name="home_shortcut_override" translatable="false">Home override</string>
     <string name="home_override_on" translatable="false">Home override is on. Press Home to try it.</string>
     <string name="home_override_off" translatable="false">Home override is off.</string>
+    <string name="home_override_restored" translatable="false">Home override was switched off by the TV and is back on.</string>
     <string name="home_override_manual" translatable="false">Turn on “Nuvio AT home override” in Accessibility settings.</string>
     <string name="home_shortcut_browse" translatable="false">Movies &amp; shows</string>
     <string name="home_football" translatable="false">Football</string>

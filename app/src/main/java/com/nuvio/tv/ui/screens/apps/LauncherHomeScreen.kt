@@ -542,6 +542,19 @@ private fun HomeOverrideTile() {
     val on = androidx.compose.ui.res.stringResource(R.string.home_override_on)
     val off = androidx.compose.ui.res.stringResource(R.string.home_override_off)
     val manual = androidx.compose.ui.res.stringResource(R.string.home_override_manual)
+    val restored = androidx.compose.ui.res.stringResource(R.string.home_override_restored)
+    // Android sometimes switches accessibility services off (after an update, say). If the person had it on,
+    // quietly turn it back on through ADB when that is available.
+    androidx.compose.runtime.LaunchedEffect(Unit) {
+        if (com.nuvio.tv.core.system.HomeOverrideService.wanted(context) &&
+            !com.nuvio.tv.core.system.HomeOverrideService.isEnabled(context)
+        ) {
+            val back = withContext(Dispatchers.IO) {
+                com.nuvio.tv.core.system.HomeOverrideService.setEnabled(context, true)
+            }
+            if (back) android.widget.Toast.makeText(context, restored, android.widget.Toast.LENGTH_LONG).show()
+        }
+    }
     Tile(
         icon = Icons.Filled.Home,
         title = stringResource(R.string.home_shortcut_override),
@@ -551,6 +564,7 @@ private fun HomeOverrideTile() {
                 val done = withContext(Dispatchers.IO) {
                     com.nuvio.tv.core.system.HomeOverrideService.setEnabled(context, turnOn)
                 }
+                if (done || !turnOn) com.nuvio.tv.core.system.HomeOverrideService.setWanted(context, turnOn)
                 if (done) {
                     android.widget.Toast.makeText(context, if (turnOn) on else off, android.widget.Toast.LENGTH_LONG).show()
                 } else {
