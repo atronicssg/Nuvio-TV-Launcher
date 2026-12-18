@@ -1993,6 +1993,7 @@
     <string name="file_transfer_install" translatable="false">Install %1$s</string>
     <string name="file_transfer_no_network" translatable="false">The TV is not on a network. Connect it to Wi-Fi or Ethernet and try again.</string>
     <string name="file_transfer_no_port" translatable="false">Could not start the transfer service. Close this panel and try again.</string>
+    <string name="home_system" translatable="false">System</string>
     <string name="home_shortcut_memory" translatable="false">Memory</string>
     <string name="home_shortcut_privacy" translatable="false">Privacy</string>
     <string name="memory_eyebrow" translatable="false">MEMORY</string>

@@ -171,9 +171,6 @@ fun LauncherHomeScreen(
                     item {
                         Tile(icon = Icons.Filled.Download, title = stringResource(R.string.home_shortcut_receive), onClick = { receiveOpen = true })
                     }
-                    item { Tile(icon = Icons.Filled.Memory, title = stringResource(R.string.home_shortcut_memory), onClick = { memoryOpen = true }) }
-                    item { Tile(icon = Icons.Filled.Shield, title = stringResource(R.string.home_shortcut_privacy), onClick = { privacyOpen = true }) }
-                    item { HomeOverrideTile() }
                 }
             }
             if (appsState.recent.isNotEmpty()) {
@@ -254,6 +251,19 @@ fun LauncherHomeScreen(
                                 ScoreCard(entry, onClick = onOpenSports)
                             }
                         }
+                    }
+                }
+            }
+            // System tools on their own row at the end, so the first row stays for watching.
+            item(key = "system") {
+                Section(stringResource(R.string.home_system)) {
+                    LazyRow(
+                        contentPadding = PaddingValues(horizontal = side),
+                        horizontalArrangement = Arrangement.spacedBy(SPACE_M)
+                    ) {
+                        item { Tile(icon = Icons.Filled.Memory, title = stringResource(R.string.home_shortcut_memory), onClick = { memoryOpen = true }) }
+                        item { Tile(icon = Icons.Filled.Shield, title = stringResource(R.string.home_shortcut_privacy), onClick = { privacyOpen = true }) }
+                        item { HomeOverrideTile() }
                     }
                 }
             }
