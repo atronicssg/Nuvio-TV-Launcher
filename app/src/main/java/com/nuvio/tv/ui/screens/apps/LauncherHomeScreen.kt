@@ -173,23 +173,6 @@ fun LauncherHomeScreen(
                     }
                 }
             }
-            if (appsState.recent.isNotEmpty()) {
-                item(key = "recent_apps") {
-                    Section(stringResource(R.string.home_recent_apps)) {
-                        LazyRow(
-                            contentPadding = PaddingValues(horizontal = side),
-                            horizontalArrangement = Arrangement.spacedBy(SPACE_M)
-                        ) {
-                            items(appsState.recent, key = { it.packageName }) { app ->
-                                AppCard(app, onClick = {
-                                    appsState.controller?.opened(app)
-                                    open(context, app.launch)
-                                })
-                            }
-                        }
-                    }
-                }
-            }
             if (watching.isNotEmpty()) {
                 item(key = "continue_watching") {
                     Section(stringResource(R.string.continue_watching)) {
