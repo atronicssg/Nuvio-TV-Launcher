@@ -279,6 +279,11 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         StartupLatencyTrace.markOnce("activity_create")
         window?.setBackgroundDrawable(null)
+        // Short logo intro, cold start only and at most once an hour; any key skips it.
+        if (savedInstanceState == null && com.nuvio.tv.ui.components.AtIntro.shouldPlay(this)) {
+            com.nuvio.tv.ui.components.AtIntro.markPlayed(this)
+            com.nuvio.tv.ui.components.AtIntro.visible.value = true
+        }
 
         // Wire the Activity-level launcher to the tracker
         externalPlaybackTracker.activityLauncher = externalPlayerLauncher
@@ -1073,6 +1078,11 @@ class MainActivity : ComponentActivity() {
                             tipLink = cardTipLink
                         )
                         MarqueeToastHost(state = toast, modifier = Modifier.align(Alignment.BottomCenter))
+                        if (com.nuvio.tv.ui.components.AtIntro.visible.value) {
+                            com.nuvio.tv.ui.components.AtIntroOverlay(
+                                onFinished = com.nuvio.tv.ui.components.AtIntro::skip
+                            )
+                        }
                     }
                 }
             }
@@ -1191,6 +1201,14 @@ class MainActivity : ComponentActivity() {
         if (swallowKeysUntilUp) {
             if (event.action == KeyEvent.ACTION_UP) {
                 swallowKeysUntilUp = false
+            }
+            return true
+        }
+        if (com.nuvio.tv.ui.components.AtIntro.visible.value) {
+            // First key press skips the intro and is swallowed (with its matching up).
+            if (event.action == KeyEvent.ACTION_DOWN) {
+                com.nuvio.tv.ui.components.AtIntro.skip()
+                swallowKeysUntilUp = true
             }
             return true
         }
