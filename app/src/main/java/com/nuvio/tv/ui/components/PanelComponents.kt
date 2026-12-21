@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.components
 
+import com.nuvio.tv.ui.theme.atCut
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
@@ -167,7 +168,7 @@ internal fun PanelActionRow(
         shape = CardDefaults.shape(RoundedCornerShape(999.dp)),
         border = CardDefaults.border(
             border = Border(BorderStroke(1.dp, Color.Transparent), shape = RoundedCornerShape(999.dp)),
-            focusedBorder = Border(BorderStroke(2.dp, Color.White), shape = RoundedCornerShape(999.dp))
+            focusedBorder = Border(BorderStroke(2.dp, NuvioPrimitives.atBlue), shape = RoundedCornerShape(999.dp))
         ),
         scale = CardDefaults.scale(focusedScale = 1f, pressedScale = 1f)
     ) {
@@ -260,10 +261,10 @@ internal fun PlayerPanelRow(
     var isFocused by remember { mutableStateOf(false) }
     val interactionSource = remember { MutableInteractionSource() }
 
-    val darkContent = Color.Black
+    val darkContent = NuvioPrimitives.onAtBlue
     val bgColor by animateColorAsState(
         targetValue = when {
-            isFocused -> Color.White
+            isFocused -> NuvioPrimitives.atBlue
             selected && selectedFill -> Color.White.copy(alpha = 0.16f)
             else -> Color.Transparent
         },
@@ -292,7 +293,7 @@ internal fun PlayerPanelRow(
         modifier = modifier
             .fillMaxWidth()
             .alpha(if (enabled) 1f else DISABLED_ROW_ALPHA)
-            .clip(RoundedCornerShape(10.dp))
+            .clip(atCut(10.dp))
             .background(bgColor)
             .then(if (focusRequester != null) Modifier.focusRequester(focusRequester) else Modifier)
             .onFocusChanged {
@@ -435,7 +436,7 @@ private fun PanelRowTag(text: String, color: Color, focused: Boolean, modifier: 
         modifier = modifier
             .border(
                 width = 1.dp,
-                color = if (focused) Color.Black.copy(alpha = 0.45f) else Color.White.copy(alpha = 0.38f),
+                color = if (focused) NuvioPrimitives.onAtBlue.copy(alpha = 0.55f) else Color.White.copy(alpha = 0.38f),
                 shape = RoundedCornerShape(4.dp)
             )
             .padding(horizontal = 4.dp)
@@ -662,7 +663,7 @@ private fun PanelColorDot(
     val interactionSource = remember { MutableInteractionSource() }
     var isFocused by remember { mutableStateOf(false) }
     val ring = when {
-        isFocused -> NuvioPrimitives.white
+        isFocused -> NuvioPrimitives.atBlue
         selected -> tokens.dotSelectedRing
         else -> null
     }
@@ -716,7 +717,7 @@ internal fun PanelPill(
             .clip(CircleShape)
             .background(
                 when {
-                    isFocused -> NuvioPrimitives.white
+                    isFocused -> NuvioPrimitives.atBlue
                     selected -> NuvioTheme.marquee.glassFill
                     else -> tokens.segmentFill
                 }
@@ -796,8 +797,8 @@ private fun PanelStepperButton(
             .onFocusChanged { isFocused = it.isFocused },
         colors = CardDefaults.colors(
             containerColor = NuvioTheme.marquee.glassFill,
-            focusedContainerColor = NuvioPrimitives.white,
-            pressedContainerColor = NuvioPrimitives.white
+            focusedContainerColor = NuvioPrimitives.atBlue,
+            pressedContainerColor = NuvioPrimitives.atBlue
         ),
         shape = CardDefaults.shape(CircleShape),
         scale = CardDefaults.scale(focusedScale = 1f, pressedScale = 1f)
@@ -806,7 +807,7 @@ private fun PanelStepperButton(
             Icon(
                 imageVector = icon,
                 contentDescription = null,
-                tint = if (isFocused) NuvioPrimitives.black else NuvioPrimitives.white,
+                tint = if (isFocused) NuvioPrimitives.onAtBlue else NuvioPrimitives.white,
                 modifier = Modifier.size(tokens.stepperIconSize)
             )
         }

@@ -1,5 +1,6 @@
 package com.nuvio.tv.livetv.ui
 
+import com.nuvio.tv.ui.theme.atCut
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -195,7 +196,7 @@ internal fun LiveTvRow(
     var focused by remember { mutableStateOf(false) }
     val longPress = rememberMarqueeLongPress()
     val markFill = if (focused) live.searchMarkFocused else live.searchMark
-    val shape = RoundedCornerShape(live.rowRadius)
+    val shape = atCut(live.rowRadius)
     Surface(
         onClick = { longPress.click(onClick) },
         modifier = modifier

@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.components.marquee
 
+import com.nuvio.tv.ui.theme.atCut
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -15,7 +16,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.runtime.Composable
@@ -132,7 +132,7 @@ internal fun MarqueeFormRow(
 @Composable
 internal fun Modifier.formRowSurface(lit: Boolean): Modifier {
     val marquee = NuvioTheme.marquee
-    val shape = RoundedCornerShape(marquee.formRow.radius)
+    val shape = atCut(marquee.formRow.radius)
     return clip(shape)
         .background(if (lit) marquee.glassFill else marquee.formRow.fill)
         .then(if (lit) Modifier.border(marquee.ringWidth, marquee.ring, shape) else Modifier)

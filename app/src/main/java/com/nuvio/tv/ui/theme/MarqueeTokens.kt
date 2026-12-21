@@ -1849,7 +1849,7 @@ data class NuvioTopBarTokens(
 
 object NuvioMarquee {
     val tokens = NuvioMarqueeTokens(
-        ring = NuvioPrimitives.white,
+        ring = NuvioPrimitives.atBlue,
         ringWidth = 2.dp,
         onImage2 = NuvioPrimitives.white.copy(alpha = 0.72f),
         onImage3 = NuvioPrimitives.white.copy(alpha = 0.50f),

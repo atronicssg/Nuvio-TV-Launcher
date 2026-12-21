@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.screens.addon
 
+import com.nuvio.tv.ui.theme.atCut
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
@@ -15,7 +16,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.relocation.BringIntoViewRequester
 import androidx.compose.foundation.relocation.bringIntoViewRequester
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -70,7 +70,7 @@ internal fun StripListRow(
     // While onClick is set the strip is closed, so it does not come back open when onClick goes.
     val overridden = onClick != null
     LaunchedEffect(overridden) { if (overridden) stripOpen = false }
-    val shape = RoundedCornerShape(tokens.rowRadius)
+    val shape = atCut(tokens.rowRadius)
     val bringIntoView = remember { BringIntoViewRequester() }
     val strip = remember { FocusRequester() }
     // The strip composes a frame after OK opens it: Down before then must not name a detached requester.

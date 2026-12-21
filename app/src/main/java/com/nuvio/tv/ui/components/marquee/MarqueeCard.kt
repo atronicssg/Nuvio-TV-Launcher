@@ -151,13 +151,13 @@ internal fun MarqueeActionTile(
 ) {
     val marquee = NuvioTheme.marquee
     var isFocused by remember { mutableStateOf(false) }
-    val content = if (isFocused) NuvioPrimitives.black else NuvioPrimitives.white
+    val content = if (isFocused) NuvioPrimitives.onAtBlue else NuvioPrimitives.white
     MarqueeCard(
         onClick = onClick,
         width = width,
         height = height,
         glowColor = if (isFocused) accent().copy(alpha = marquee.glowCardAlpha) else Color.Transparent,
-        containerColor = if (isFocused) NuvioPrimitives.white else marquee.glassFill,
+        containerColor = if (isFocused) NuvioPrimitives.atBlue else marquee.glassFill,
         modifier = modifier
             .focusProperties { canFocus = focusable }
             .onFocusChanged { isFocused = it.isFocused }

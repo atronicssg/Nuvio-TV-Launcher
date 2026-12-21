@@ -6,6 +6,9 @@ object NuvioPrimitives {
     val transparent = Color.Transparent
     val black = Color(0xFF000000)
     val white = Color(0xFFFFFFFF)
+    /** A-Tronics focus colour (the website's bright blue) and the dark ink used on top of it. */
+    val atBlue = Color(0xFF4C8DFF)
+    val onAtBlue = Color(0xFF04122B)
     val neutral950 = Color(0xFF0D0D0D)
     val neutral925 = Color(0xFF111111)
     val neutral900 = Color(0xFF1A1A1A)

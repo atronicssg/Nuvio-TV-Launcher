@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.components.sources
 
+import com.nuvio.tv.ui.theme.atCut
 import com.nuvio.tv.domain.model.ReleaseResolution
 import com.nuvio.tv.core.stream.resolutionLabel
 import androidx.compose.foundation.BorderStroke
@@ -10,7 +11,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.FlashOn
 import androidx.compose.material.icons.filled.History
@@ -137,7 +137,7 @@ internal fun StreamSourceRow(
     val cached = !useAddonText && stream.streamData?.cached == true
     var focused by remember { mutableStateOf(false) }
     val longPress = rememberMarqueeLongPress()
-    val shape = RoundedCornerShape(tokens.rowRadius)
+    val shape = atCut(tokens.rowRadius)
     // tv-material centres the stroke on the outline; half the width inwards keeps the whole
     // ring inside the row (the mockup's inset ring), so the list never clips it.
     val ring = Border(BorderStroke(marquee.ringWidth, marquee.ring), inset = -(marquee.ringWidth / 2), shape = shape)

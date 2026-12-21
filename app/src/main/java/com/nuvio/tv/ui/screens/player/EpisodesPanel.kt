@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.screens.player
 
+import com.nuvio.tv.ui.theme.atCut
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -238,7 +239,7 @@ private fun PlayerEpisodeRow(
             episode.released?.let(::formatReleaseDate)?.takeIf { it.isNotBlank() }
         ).joinToString(" · ")
     }
-    val shape = RoundedCornerShape(tokens.episodeRowRadius)
+    val shape = atCut(tokens.episodeRowRadius)
     val ring = Border(BorderStroke(marquee.ringWidth, marquee.ring), inset = -(marquee.ringWidth / 2), shape = shape)
 
     Card(
