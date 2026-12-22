@@ -17,6 +17,7 @@ import com.nuvio.tv.data.local.TrailerSource
 import com.nuvio.tv.domain.model.ContinueWatchingCardStyle
 import com.nuvio.tv.domain.model.ContinueWatchingSortMode
 import com.nuvio.tv.domain.model.DiscoverLocation
+import com.nuvio.tv.domain.model.EpisodeOptionsOverlayStyle
 import com.nuvio.tv.domain.model.DetailImdbRatingsVisibility
 import com.nuvio.tv.domain.model.HomeImdbRatingsVisibility
 import com.nuvio.tv.domain.model.TrailerAutoplayMode
@@ -51,6 +52,7 @@ data class LayoutSettingsUiState(
     val trailerCardPreviewDelaySeconds: Int = TrailerPreviewDelay.DEFAULT_S,
     val focusedPosterBackdropTrailerMuted: Boolean = true,
     val blurUnwatchedEpisodes: Boolean = false,
+    val episodeOptionsOverlayStyle: EpisodeOptionsOverlayStyle = EpisodeOptionsOverlayStyle.ARTWORK,
     val homeImdbRatingsVisibility: HomeImdbRatingsVisibility = HomeImdbRatingsVisibility.SHOW_ALL,
     val detailImdbRatingsVisibility: DetailImdbRatingsVisibility = DetailImdbRatingsVisibility.SHOW_ALL,
     val blurContinueWatchingNextUp: Boolean = false,
@@ -77,6 +79,7 @@ sealed class LayoutSettingsEvent {
     data class SetTrailerCardPreviewDelaySeconds(val seconds: Int) : LayoutSettingsEvent()
     data class SetFocusedPosterBackdropTrailerMuted(val muted: Boolean) : LayoutSettingsEvent()
     data class SetBlurUnwatchedEpisodes(val enabled: Boolean) : LayoutSettingsEvent()
+    data class SetEpisodeOptionsOverlayStyle(val style: EpisodeOptionsOverlayStyle) : LayoutSettingsEvent()
     data class SetHomeImdbRatingsVisibility(val visibility: HomeImdbRatingsVisibility) : LayoutSettingsEvent()
     data class SetDetailImdbRatingsVisibility(val visibility: DetailImdbRatingsVisibility) : LayoutSettingsEvent()
     data class SetBlurContinueWatchingNextUp(val enabled: Boolean) : LayoutSettingsEvent()
@@ -141,6 +144,7 @@ class LayoutSettingsViewModel @Inject constructor(
         layoutPreferenceDataStore.trailerCardPreviewDelaySeconds.bindTo { copy(trailerCardPreviewDelaySeconds = it) }
         layoutPreferenceDataStore.focusedPosterBackdropTrailerMuted.bindTo { copy(focusedPosterBackdropTrailerMuted = it) }
         layoutPreferenceDataStore.blurUnwatchedEpisodes.bindTo { copy(blurUnwatchedEpisodes = it) }
+        layoutPreferenceDataStore.episodeOptionsOverlayStyle.bindTo { copy(episodeOptionsOverlayStyle = it) }
         layoutPreferenceDataStore.homeImdbRatingsVisibility.bindTo { copy(homeImdbRatingsVisibility = it) }
         layoutPreferenceDataStore.detailImdbRatingsVisibility.bindTo { copy(detailImdbRatingsVisibility = it) }
         layoutPreferenceDataStore.blurContinueWatchingNextUp.bindTo { copy(blurContinueWatchingNextUp = it) }
@@ -201,6 +205,7 @@ class LayoutSettingsViewModel @Inject constructor(
             is LayoutSettingsEvent.SetTrailerCardPreviewDelaySeconds -> setTrailerCardPreviewDelaySeconds(event.seconds)
             is LayoutSettingsEvent.SetFocusedPosterBackdropTrailerMuted -> setFocusedPosterBackdropTrailerMuted(event.muted)
             is LayoutSettingsEvent.SetBlurUnwatchedEpisodes -> setBlurUnwatchedEpisodes(event.enabled)
+            is LayoutSettingsEvent.SetEpisodeOptionsOverlayStyle -> setEpisodeOptionsOverlayStyle(event.style)
             is LayoutSettingsEvent.SetHomeImdbRatingsVisibility -> setHomeImdbRatingsVisibility(event.visibility)
             is LayoutSettingsEvent.SetDetailImdbRatingsVisibility -> setDetailImdbRatingsVisibility(event.visibility)
             is LayoutSettingsEvent.SetBlurContinueWatchingNextUp -> setBlurContinueWatchingNextUp(event.enabled)
@@ -357,6 +362,13 @@ class LayoutSettingsViewModel @Inject constructor(
         if (_uiState.value.imdbTrailersEnabled == enabled) return
         viewModelScope.launch {
             trailerSettingsDataStore.setSource(if (enabled) TrailerSource.IMDB else TrailerSource.YOUTUBE)
+        }
+    }
+
+    private fun setEpisodeOptionsOverlayStyle(style: EpisodeOptionsOverlayStyle) {
+        if (_uiState.value.episodeOptionsOverlayStyle == style) return
+        viewModelScope.launch {
+            layoutPreferenceDataStore.setEpisodeOptionsOverlayStyle(style)
         }
     }
 

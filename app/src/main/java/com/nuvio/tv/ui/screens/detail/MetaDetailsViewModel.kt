@@ -508,6 +508,7 @@ class MetaDetailsViewModel @Inject constructor(
         observeMovieResumeProgress()
         observeRelatedWatchedStatus()
         observeBlurUnwatchedEpisodes()
+        observeEpisodeOptionsOverlayStyle()
         observeOverallRatingsVisibility()
         observeDetailImdbRatingsVisibility()
         observeShowFullReleaseDate()
@@ -826,6 +827,18 @@ class MetaDetailsViewModel @Inject constructor(
                     if (state.isMovieWatched == watched) state else state.copy(isMovieWatched = watched)
                 }
             }
+        }
+    }
+
+    private fun observeEpisodeOptionsOverlayStyle() {
+        viewModelScope.launch {
+            layoutPreferenceDataStore.episodeOptionsOverlayStyle
+                .distinctUntilChanged()
+                .collectLatest { style ->
+                    _uiState.update { state ->
+                        if (state.episodeOptionsOverlayStyle == style) state else state.copy(episodeOptionsOverlayStyle = style)
+                    }
+                }
         }
     }
 

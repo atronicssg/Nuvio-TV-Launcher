@@ -35,7 +35,14 @@ data class PersonPage(
     val initials: String,
     /** The image blurred under the first frame: the photo, else the first credit's backdrop. */
     val fieldImage: String?,
+    /**
+     * The filmography's tabs, like the official app: All / Movies / Series over the person's main
+     * department's credits (the route's department first), or one tab named for the department when
+     * the credits are all one kind.
+     */
     val tabs: List<PersonTab>,
+    /** The main department's name ("Acting"), shown on the context line; null without credits. */
+    val department: String?,
     /** Card shape = Landscape: the tabs' items carry landscape art. */
     val landscape: Boolean
 )
@@ -74,6 +81,9 @@ internal interface PersonCopy {
     fun asRole(roles: String): String
     fun episodes(count: Int): String
     fun type(series: Boolean): String
+    fun filterAll(): String = "All"
+    fun filterMovies(): String = "Movies"
+    fun filterSeries(): String = "Series"
 }
 
 private const val SEPARATOR = " \u00B7 "
@@ -110,10 +120,31 @@ internal fun personPage(
             ?: departments.firstNotNullOfOrNull { dept ->
                 dept.credits.firstNotNullOfOrNull { it.preview.background?.takeIf(String::isNotBlank) }
             },
-        tabs = departments.map { dept ->
-            PersonTab(dept.name, dept.credits.map { personCreditCard(it, dept.name, landscape, copy) })
-        },
+        tabs = filmographyTabs(departments.firstOrNull(), landscape, copy),
+        department = departments.firstOrNull()?.name,
         landscape = landscape
+    )
+}
+
+/**
+ * The official app's filmography: the main department's credits (newest first, as TMDB gave them)
+ * under All / Movies / Series, the filters only when there are both movies and series. One kind
+ * only: a single tab named for the department.
+ */
+internal fun filmographyTabs(
+    main: PersonDepartment?,
+    landscape: Boolean,
+    copy: PersonCopy
+): List<PersonTab> {
+    if (main == null) return emptyList()
+    val cards = main.credits.map { personCreditCard(it, main.name, landscape, copy) }
+    val series = cards.filter { isSeriesType(it.credit.preview.apiType) }
+    val movies = cards.filterNot { isSeriesType(it.credit.preview.apiType) }
+    if (series.isEmpty() || movies.isEmpty()) return listOf(PersonTab(main.name, cards))
+    return listOf(
+        PersonTab(copy.filterAll(), cards),
+        PersonTab(copy.filterMovies(), movies),
+        PersonTab(copy.filterSeries(), series)
     )
 }
 

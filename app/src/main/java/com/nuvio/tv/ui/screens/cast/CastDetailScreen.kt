@@ -314,7 +314,7 @@ private fun PersonContent(
         }
         MarqueeContextLine(
             name = page.person.name,
-            detail = selectedTab?.department,
+            detail = page.department ?: selectedTab?.department,
             modifier = Modifier
                 .graphicsLayer { alpha = scroll }
                 .widthIn(max = person.infoWidth)

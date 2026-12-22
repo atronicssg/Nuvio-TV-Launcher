@@ -64,6 +64,7 @@ import coil3.request.ImageRequest
 import coil3.request.crossfade
 import coil3.request.transformations
 import com.nuvio.tv.R
+import com.nuvio.tv.domain.model.EpisodeOptionsOverlayStyle
 import com.nuvio.tv.domain.model.Video
 import com.nuvio.tv.ui.components.ImdbRatingSourceLabel
 import com.nuvio.tv.ui.theme.NuvioTheme
@@ -84,6 +85,7 @@ internal fun EpisodeOptionsOverlay(
     imdbRating: Double? = null,
     isWatched: Boolean,
     blurUnwatchedEpisodes: Boolean = false,
+    style: EpisodeOptionsOverlayStyle = EpisodeOptionsOverlayStyle.ARTWORK,
     isPending: Boolean,
     isSeasonFullyWatched: Boolean = false,
     hasPreviousEpisodes: Boolean = false,
@@ -116,9 +118,14 @@ internal fun EpisodeOptionsOverlay(
     val verticalPadding = if (isCompactLayout) 24.dp else 48.dp
     val contentSpacing = if (isCompactLayout) 40.dp else 72.dp
     val actionsWidth = if (isCompactLayout) 320.dp else 360.dp
-    val blurUnwatchedBackdrop = blurUnwatchedEpisodes && !isWatched
-    val thumbnailUrl = remember(episode.thumbnail, blurUnwatchedBackdrop) {
-        if (blurUnwatchedBackdrop) {
+    // NONE: no artwork. BLUR: always blurred. ARTWORK: blurred only for unwatched when that is on.
+    val showBackdrop = style != EpisodeOptionsOverlayStyle.NONE
+    val blurUnwatchedBackdrop = showBackdrop &&
+        (style == EpisodeOptionsOverlayStyle.BLUR || (blurUnwatchedEpisodes && !isWatched))
+    val thumbnailUrl = remember(episode.thumbnail, blurUnwatchedBackdrop, showBackdrop) {
+        if (!showBackdrop) {
+            null
+        } else if (blurUnwatchedBackdrop) {
             episode.thumbnail?.takeIf { it.isNotBlank() }
         } else {
             episodeOverlayBackdropUrl(episode.thumbnail)

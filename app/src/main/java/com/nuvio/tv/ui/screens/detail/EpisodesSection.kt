@@ -50,6 +50,7 @@ import coil3.request.transformations
 import com.nuvio.tv.R
 import com.nuvio.tv.data.local.EpisodeOptionsStyle
 import com.nuvio.tv.data.local.EpisodeOptionsStylePreference
+import com.nuvio.tv.domain.model.EpisodeOptionsOverlayStyle
 import com.nuvio.tv.domain.model.isEpisodeWatched
 import com.nuvio.tv.domain.model.Video
 import com.nuvio.tv.domain.model.WatchProgress
@@ -250,6 +251,7 @@ fun EpisodesRow(
     watchedEpisodes: Set<Pair<Int, Int>> = emptySet(),
     episodeWatchedPendingKeys: Set<String> = emptySet(),
     blurUnwatchedEpisodes: Boolean = false,
+    episodeOptionsOverlayStyle: EpisodeOptionsOverlayStyle = EpisodeOptionsOverlayStyle.ARTWORK,
     onEpisodeClick: (Video) -> Unit,
     onEpisodeManualPlayClick: (Video) -> Unit = onEpisodeClick,
     onEpisodeStartFromBeginningClick: (Video) -> Unit = onEpisodeClick,
@@ -442,6 +444,7 @@ fun EpisodesRow(
                 imdbRating = imdbRating,
                 isWatched = selectedWatched,
                 blurUnwatchedEpisodes = blurUnwatchedEpisodes,
+                style = episodeOptionsOverlayStyle,
                 isPending = isPending,
                 isSeasonFullyWatched = isSeasonFullyWatched,
                 hasPreviousEpisodes = hasPreviousEpisodes,

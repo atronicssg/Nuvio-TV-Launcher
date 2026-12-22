@@ -4507,4 +4507,13 @@
     <string name="simkl_anime_seasons_season">One per season</string>
     <string name="simkl_anime_seasons_show_description">Seasons together, matched by IMDb, then TMDB or TVDB.</string>
     <string name="simkl_anime_seasons_season_description">Each season its own title, matched by Kitsu, then MyAnimeList.</string>
+    <string name="layout_episode_options_overlay" translatable="false">Episode options overlay</string>
+    <string name="layout_episode_options_overlay_sub" translatable="false">What shows behind the options when you hold an episode.</string>
+    <string name="layout_episode_options_overlay_none" translatable="false">None</string>
+    <string name="layout_episode_options_overlay_none_desc" translatable="false">Plain full-screen gradient, no episode artwork.</string>
+    <string name="layout_episode_options_overlay_artwork" translatable="false">Artwork</string>
+    <string name="layout_episode_options_overlay_artwork_desc" translatable="false">Full-screen layout with the episode artwork.</string>
+    <string name="layout_episode_options_overlay_blur" translatable="false">Blur</string>
+    <string name="layout_episode_options_overlay_blur_desc" translatable="false">Full-screen layout with blurred episode artwork.</string>
+    <string name="cast_detail_filter_all" translatable="false">All</string>
 </resources>

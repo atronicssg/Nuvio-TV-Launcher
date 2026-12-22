@@ -22,6 +22,7 @@ import com.nuvio.tv.domain.model.ContinueWatchingCardStyle
 import com.nuvio.tv.domain.model.ContinueWatchingSortMode
 import com.nuvio.tv.domain.model.DetailImdbRatingsVisibility
 import com.nuvio.tv.domain.model.DiscoverLocation
+import com.nuvio.tv.domain.model.EpisodeOptionsOverlayStyle
 import com.nuvio.tv.domain.model.HomeImdbRatingsVisibility
 import com.nuvio.tv.domain.model.TrailerAutoplayMode
 import com.nuvio.tv.domain.model.TrailerPreviewDelay
@@ -33,7 +34,7 @@ import com.nuvio.tv.ui.util.requestFocusAfterFrames
 private enum class LayoutSection { HOME, DETAIL, STREAMS, CONTINUE_WATCHING }
 
 /** The side-panel pickers this pane opens. */
-private enum class LayoutPicker { DISCOVER, EPISODE_RATINGS, CW_SORT }
+private enum class LayoutPicker { DISCOVER, EPISODE_RATINGS, EPISODE_OVERLAY, CW_SORT }
 
 private const val GROUP_HOME = "layout_home"
 private const val GROUP_DETAIL = "layout_detail"
@@ -113,6 +114,7 @@ fun LayoutSettingsContent(
                 state = uiState,
                 onEvent = onEvent,
                 onOpenEpisodeRatings = { picker = LayoutPicker.EPISODE_RATINGS },
+                onOpenEpisodeOverlay = { picker = LayoutPicker.EPISODE_OVERLAY },
                 groupOpen = groups.isOpen(GROUP_DETAIL),
                 onToggleGroup = { groups.toggle(GROUP_DETAIL) },
                 entryFocus = initialFocusRequester
@@ -146,6 +148,11 @@ fun LayoutSettingsContent(
             LayoutPicker.EPISODE_RATINGS -> EpisodeRatingsPicker(
                 selected = uiState.detailImdbRatingsVisibility,
                 onSelect = { onEvent(LayoutSettingsEvent.SetDetailImdbRatingsVisibility(it)) },
+                onDismiss = { picker = null }
+            )
+            LayoutPicker.EPISODE_OVERLAY -> EpisodeOverlayPicker(
+                selected = uiState.episodeOptionsOverlayStyle,
+                onSelect = { onEvent(LayoutSettingsEvent.SetEpisodeOptionsOverlayStyle(it)) },
                 onDismiss = { picker = null }
             )
             LayoutPicker.CW_SORT -> CwSortPicker(
@@ -306,17 +313,26 @@ private fun LazyListScope.detailItems(
     state: LayoutSettingsUiState,
     onEvent: (LayoutSettingsEvent) -> Unit,
     onOpenEpisodeRatings: () -> Unit,
+    onOpenEpisodeOverlay: () -> Unit,
     groupOpen: Boolean,
     onToggleGroup: () -> Unit,
     entryFocus: FocusRequester?
 ) {
+    item(key = "layout_episode_overlay") {
+        SettingsValueRow(
+            title = stringResource(R.string.layout_episode_options_overlay),
+            subtitle = stringResource(R.string.layout_episode_options_overlay_sub),
+            value = episodeOverlayLabel(state.episodeOptionsOverlayStyle),
+            onClick = onOpenEpisodeOverlay,
+            modifier = Modifier.optionalFocusRequester(entryFocus)
+        )
+    }
     item(key = "layout_blur_unwatched") {
         SettingsSwitchRow(
             title = stringResource(R.string.layout_blur_unwatched),
             subtitle = stringResource(R.string.layout_blur_unwatched_sub),
             checked = state.blurUnwatchedEpisodes,
-            onCheckedChange = { onEvent(LayoutSettingsEvent.SetBlurUnwatchedEpisodes(it)) },
-            modifier = Modifier.optionalFocusRequester(entryFocus)
+            onCheckedChange = { onEvent(LayoutSettingsEvent.SetBlurUnwatchedEpisodes(it)) }
         )
     }
     item(key = "layout_episode_ratings") {
@@ -593,6 +609,47 @@ private fun DiscoverPicker(
                 DiscoverLocation.OFF,
                 discoverLocationLabel(DiscoverLocation.OFF),
                 stringResource(R.string.layout_discover_off_desc)
+            )
+        ),
+        selectedValue = selected,
+        onSelect = onSelect,
+        onDismiss = onDismiss
+    )
+}
+
+@Composable
+private fun episodeOverlayLabel(style: EpisodeOptionsOverlayStyle): String = stringResource(
+    when (style) {
+        EpisodeOptionsOverlayStyle.BLUR -> R.string.layout_episode_options_overlay_blur
+        EpisodeOptionsOverlayStyle.ARTWORK -> R.string.layout_episode_options_overlay_artwork
+        EpisodeOptionsOverlayStyle.NONE -> R.string.layout_episode_options_overlay_none
+    }
+)
+
+@Composable
+private fun EpisodeOverlayPicker(
+    selected: EpisodeOptionsOverlayStyle,
+    onSelect: (EpisodeOptionsOverlayStyle) -> Unit,
+    onDismiss: () -> Unit
+) {
+    SettingsPickerPanel(
+        title = stringResource(R.string.layout_episode_options_overlay),
+        caption = stringResource(R.string.layout_episode_options_overlay_sub),
+        options = listOf(
+            SettingsPickerOption(
+                EpisodeOptionsOverlayStyle.BLUR,
+                stringResource(R.string.layout_episode_options_overlay_blur),
+                stringResource(R.string.layout_episode_options_overlay_blur_desc)
+            ),
+            SettingsPickerOption(
+                EpisodeOptionsOverlayStyle.ARTWORK,
+                stringResource(R.string.layout_episode_options_overlay_artwork),
+                stringResource(R.string.layout_episode_options_overlay_artwork_desc)
+            ),
+            SettingsPickerOption(
+                EpisodeOptionsOverlayStyle.NONE,
+                stringResource(R.string.layout_episode_options_overlay_none),
+                stringResource(R.string.layout_episode_options_overlay_none_desc)
             )
         ),
         selectedValue = selected,

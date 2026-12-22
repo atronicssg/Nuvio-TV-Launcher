@@ -121,7 +121,9 @@ class PersonPageTest {
         )
         val page = personPage(person, "Directing", landscape = true, today, dates, copy)
 
-        assertEquals(listOf("Directing", "Acting"), page.tabs.map { it.department })
+        // Official-style filmography: only the route's department, one kind of credit -> one tab.
+        assertEquals(listOf("Directing"), page.tabs.map { it.department })
+        assertEquals("Directing", page.department)
         assertEquals("Mira Halden-Vos \u00B7 Mira H.", page.alsoKnownAs)
         assertEquals("backdrop", page.tabs.first().cards.single().item.imageUrl)
         assertEquals("Zagreb, Croatia", page.placeOfBirth)

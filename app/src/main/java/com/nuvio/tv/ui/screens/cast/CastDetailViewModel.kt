@@ -71,6 +71,9 @@ class CastDetailViewModel @Inject constructor(
         override fun asRole(roles: String) = res.getString(R.string.cast_role_as, roles)
         override fun episodes(count: Int) = res.getQuantityString(R.plurals.cast_episode_count_short, count, count)
         override fun type(series: Boolean) = res.getString(if (series) R.string.type_series else R.string.type_movie)
+        override fun filterAll() = res.getString(R.string.cast_detail_filter_all)
+        override fun filterMovies() = res.getString(R.string.type_movies)
+        override fun filterSeries() = res.getString(R.string.type_series_plural)
     }
 
     // The page rebuilds when Card shape changes (the cards carry their art); off the main thread,
