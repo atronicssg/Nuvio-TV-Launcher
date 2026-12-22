@@ -53,6 +53,7 @@ data class LayoutSettingsUiState(
     val focusedPosterBackdropTrailerMuted: Boolean = true,
     val blurUnwatchedEpisodes: Boolean = false,
     val episodeOptionsOverlayStyle: EpisodeOptionsOverlayStyle = EpisodeOptionsOverlayStyle.ARTWORK,
+    val detailSeasonPostersEnabled: Boolean = false,
     val homeImdbRatingsVisibility: HomeImdbRatingsVisibility = HomeImdbRatingsVisibility.SHOW_ALL,
     val detailImdbRatingsVisibility: DetailImdbRatingsVisibility = DetailImdbRatingsVisibility.SHOW_ALL,
     val blurContinueWatchingNextUp: Boolean = false,
@@ -80,6 +81,7 @@ sealed class LayoutSettingsEvent {
     data class SetFocusedPosterBackdropTrailerMuted(val muted: Boolean) : LayoutSettingsEvent()
     data class SetBlurUnwatchedEpisodes(val enabled: Boolean) : LayoutSettingsEvent()
     data class SetEpisodeOptionsOverlayStyle(val style: EpisodeOptionsOverlayStyle) : LayoutSettingsEvent()
+    data class SetDetailSeasonPostersEnabled(val enabled: Boolean) : LayoutSettingsEvent()
     data class SetHomeImdbRatingsVisibility(val visibility: HomeImdbRatingsVisibility) : LayoutSettingsEvent()
     data class SetDetailImdbRatingsVisibility(val visibility: DetailImdbRatingsVisibility) : LayoutSettingsEvent()
     data class SetBlurContinueWatchingNextUp(val enabled: Boolean) : LayoutSettingsEvent()
@@ -145,6 +147,7 @@ class LayoutSettingsViewModel @Inject constructor(
         layoutPreferenceDataStore.focusedPosterBackdropTrailerMuted.bindTo { copy(focusedPosterBackdropTrailerMuted = it) }
         layoutPreferenceDataStore.blurUnwatchedEpisodes.bindTo { copy(blurUnwatchedEpisodes = it) }
         layoutPreferenceDataStore.episodeOptionsOverlayStyle.bindTo { copy(episodeOptionsOverlayStyle = it) }
+        layoutPreferenceDataStore.detailSeasonPostersEnabled.bindTo { copy(detailSeasonPostersEnabled = it) }
         layoutPreferenceDataStore.homeImdbRatingsVisibility.bindTo { copy(homeImdbRatingsVisibility = it) }
         layoutPreferenceDataStore.detailImdbRatingsVisibility.bindTo { copy(detailImdbRatingsVisibility = it) }
         layoutPreferenceDataStore.blurContinueWatchingNextUp.bindTo { copy(blurContinueWatchingNextUp = it) }
@@ -206,6 +209,7 @@ class LayoutSettingsViewModel @Inject constructor(
             is LayoutSettingsEvent.SetFocusedPosterBackdropTrailerMuted -> setFocusedPosterBackdropTrailerMuted(event.muted)
             is LayoutSettingsEvent.SetBlurUnwatchedEpisodes -> setBlurUnwatchedEpisodes(event.enabled)
             is LayoutSettingsEvent.SetEpisodeOptionsOverlayStyle -> setEpisodeOptionsOverlayStyle(event.style)
+            is LayoutSettingsEvent.SetDetailSeasonPostersEnabled -> setDetailSeasonPostersEnabled(event.enabled)
             is LayoutSettingsEvent.SetHomeImdbRatingsVisibility -> setHomeImdbRatingsVisibility(event.visibility)
             is LayoutSettingsEvent.SetDetailImdbRatingsVisibility -> setDetailImdbRatingsVisibility(event.visibility)
             is LayoutSettingsEvent.SetBlurContinueWatchingNextUp -> setBlurContinueWatchingNextUp(event.enabled)
@@ -362,6 +366,13 @@ class LayoutSettingsViewModel @Inject constructor(
         if (_uiState.value.imdbTrailersEnabled == enabled) return
         viewModelScope.launch {
             trailerSettingsDataStore.setSource(if (enabled) TrailerSource.IMDB else TrailerSource.YOUTUBE)
+        }
+    }
+
+    private fun setDetailSeasonPostersEnabled(enabled: Boolean) {
+        if (_uiState.value.detailSeasonPostersEnabled == enabled) return
+        viewModelScope.launch {
+            layoutPreferenceDataStore.setDetailSeasonPostersEnabled(enabled)
         }
     }
 

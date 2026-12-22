@@ -327,6 +327,14 @@ private fun LazyListScope.detailItems(
             modifier = Modifier.optionalFocusRequester(entryFocus)
         )
     }
+    item(key = "layout_season_posters") {
+        SettingsSwitchRow(
+            title = stringResource(R.string.layout_season_posters),
+            subtitle = stringResource(R.string.layout_season_posters_sub),
+            checked = state.detailSeasonPostersEnabled,
+            onCheckedChange = { onEvent(LayoutSettingsEvent.SetDetailSeasonPostersEnabled(it)) }
+        )
+    }
     item(key = "layout_blur_unwatched") {
         SettingsSwitchRow(
             title = stringResource(R.string.layout_blur_unwatched),

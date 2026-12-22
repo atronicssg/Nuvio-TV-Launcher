@@ -509,6 +509,7 @@ class MetaDetailsViewModel @Inject constructor(
         observeRelatedWatchedStatus()
         observeBlurUnwatchedEpisodes()
         observeEpisodeOptionsOverlayStyle()
+        observeSeasonPostersEnabled()
         observeOverallRatingsVisibility()
         observeDetailImdbRatingsVisibility()
         observeShowFullReleaseDate()
@@ -826,6 +827,37 @@ class MetaDetailsViewModel @Inject constructor(
                 _uiState.update { state ->
                     if (state.isMovieWatched == watched) state else state.copy(isMovieWatched = watched)
                 }
+            }
+        }
+    }
+
+    private fun observeSeasonPostersEnabled() {
+        viewModelScope.launch {
+            layoutPreferenceDataStore.detailSeasonPostersEnabled
+                .distinctUntilChanged()
+                .collectLatest { enabled ->
+                    _uiState.update { state ->
+                        if (state.seasonPostersEnabled == enabled) state else state.copy(seasonPostersEnabled = enabled)
+                    }
+                }
+        }
+    }
+
+    private var seasonPostersJob: Job? = null
+
+    /** Behind the layout switch and the TMDB master flag; a series only; one request (see the service). */
+    private fun loadSeasonPostersAsync(meta: Meta) {
+        seasonPostersJob?.cancel()
+        if (resolveTmdbContentType(meta) != ContentType.SERIES) return
+        seasonPostersJob = viewModelScope.launch {
+            if (!layoutPreferenceDataStore.detailSeasonPostersEnabled.first()) return@launch
+            val settings = tmdbSettingsDataStore.settings.first()
+            if (!settings.enabled) return@launch
+            val tmdbId = resolveTmdbIdFor(meta)?.takeIf { it.isNotBlank() } ?: return@launch
+            val posters = tmdbMetadataService.fetchSeasonPosters(tmdbId, settings.language)
+            if (posters.isEmpty()) return@launch
+            _uiState.update { state ->
+                if (state.meta == null || state.meta.id == meta.id) state.copy(tmdbSeasonPosters = posters) else state
             }
         }
     }
@@ -1215,6 +1247,7 @@ class MetaDetailsViewModel @Inject constructor(
         // Fire all independent async jobs immediately — they run in parallel. Under a rating
         // limit there is no More like this (Spec 64 D11: TMDB titles carry no US rating).
         if (ratingLimit == null) loadMoreLikeThisAsync(meta)
+        loadSeasonPostersAsync(meta)
         // Render-raw-first (0.8.4-nt1): paint the meta NOW so the details screen
         // appears immediately; applyMeta below re-publishes it and runs the side
         // effects once.

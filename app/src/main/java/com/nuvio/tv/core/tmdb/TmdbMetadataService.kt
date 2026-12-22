@@ -78,6 +78,7 @@ class TmdbMetadataService(
     private val collectionRefCache = ConcurrentHashMap<String, CachedCollectionRef>()
     private val personCache = ConcurrentHashMap<String, PersonDetail>()
     private val moreLikeThisCache = ConcurrentHashMap<String, List<MetaPreview>>()
+    private val seasonPostersCache = ConcurrentHashMap<String, Map<Int, String>>()
     private val entityHeaderCache = ConcurrentHashMap<String, TmdbEntityHeader>()
     private val entityRailCache = ConcurrentHashMap<String, TmdbEntityRailPageResult>()
     private val entityBrowseCache = ConcurrentHashMap<String, TmdbEntityBrowseData>()
@@ -501,6 +502,35 @@ class TmdbMetadataService(
             )
             .toList()
     }
+
+    /**
+     * The poster of each season of a series, by season number, in one `tv/{id}` request (the official
+     * app reads every season's full episode list for this; the show's `seasons` list already has the
+     * posters). Empty on any failure and not cached then, so it fills once the request can succeed.
+     */
+    suspend fun fetchSeasonPosters(tmdbId: String, language: String = "en"): Map<Int, String> =
+        withContext(ioDispatcher) {
+            val normalizedLanguage = normalizeTmdbLanguage(language)
+            val cacheKey = "$tmdbId:$normalizedLanguage:season_posters"
+            seasonPostersCache[cacheKey]?.let { return@withContext it }
+            val numericId = tmdbId.toIntOrNull() ?: return@withContext emptyMap()
+            try {
+                val seasons = tmdbApi.getTvDetails(numericId, apiKeys.key(), normalizedLanguage)
+                    .body()?.seasons ?: return@withContext emptyMap()
+                val posters = seasons.mapNotNull { season ->
+                    val number = season.seasonNumber ?: return@mapNotNull null
+                    val path = season.posterPath?.takeIf { it.isNotBlank() } ?: return@mapNotNull null
+                    number to "https://image.tmdb.org/t/p/w342$path"
+                }.toMap()
+                if (posters.isNotEmpty()) seasonPostersCache[cacheKey] = posters
+                posters
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                Log.w(TAG, "Failed to fetch season posters for $tmdbId: ${e.message}")
+                emptyMap()
+            }
+        }
 
     suspend fun fetchMoreLikeThis(
         tmdbId: String,

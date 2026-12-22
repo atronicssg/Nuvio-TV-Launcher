@@ -367,6 +367,8 @@ fun MetaDetailsScreen(
                     episodeWatchedPendingKeys = uiState.episodeWatchedPendingKeys,
                     blurUnwatchedEpisodes = uiState.blurUnwatchedEpisodes,
                     episodeOptionsOverlayStyle = uiState.episodeOptionsOverlayStyle,
+                    seasonPostersEnabled = uiState.seasonPostersEnabled,
+                    tmdbSeasonPosters = uiState.tmdbSeasonPosters,
                     showFullReleaseDate = uiState.showFullReleaseDate,
                     overallRatingsVisibility = uiState.overallRatingsVisibility,
                     detailImdbRatingsVisibility = uiState.detailImdbRatingsVisibility,
@@ -737,6 +739,8 @@ private fun MetaDetailsContent(
     episodeWatchedPendingKeys: Set<String>,
     blurUnwatchedEpisodes: Boolean,
     episodeOptionsOverlayStyle: EpisodeOptionsOverlayStyle,
+    seasonPostersEnabled: Boolean,
+    tmdbSeasonPosters: Map<Int, String>,
     showFullReleaseDate: Boolean,
     mdbList: DetailMdbListUi = DetailMdbListUi(),
     mdbListRatings: DetailMdbListRatingsUi = DetailMdbListRatingsUi(),
@@ -1360,8 +1364,18 @@ private fun MetaDetailsContent(
                             .graphicsLayer { alpha = if (sectionsFocused.value) 0f else 1f }
                             .padding(bottom = detailTokens.chipsToCards)
                     ) {
+                        val seasonPosters = remember(seasonPostersEnabled, meta, seasons, tmdbSeasonPosters) {
+                            if (!seasonPostersEnabled) {
+                                null
+                            } else {
+                                resolveSeasonPosters(meta, seasons, tmdbSeasonPosters)?.let { found ->
+                                    seasons.associateWith { season -> found[season] ?: meta.poster }
+                                }
+                            }
+                        }
                         SeasonChips(
                             seasons = seasons,
+                            posters = seasonPosters,
                             selectedSeason = selectedSeason,
                             onSeasonSelected = onSeasonSelected,
                             onSeasonLongPress = { seasonOptionsDialogSeason = it },

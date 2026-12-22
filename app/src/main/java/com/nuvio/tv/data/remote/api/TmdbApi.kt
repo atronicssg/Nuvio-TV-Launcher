@@ -325,7 +325,15 @@ data class TmdbDetailsResponse(
     @SerialName("poster_path") val posterPath: String? = null,
     @SerialName("last_air_date") val lastAirDate: String? = null,
     @SerialName("status") val status: String? = null,
-    @SerialName("belongs_to_collection") val belongsToCollection: TmdbCollectionSummary? = null
+    @SerialName("belongs_to_collection") val belongsToCollection: TmdbCollectionSummary? = null,
+    /** A series' seasons (`tv/{id}`): the poster of each, in one request. */
+    @SerialName("seasons") val seasons: List<TmdbSeasonSummary>? = null
+)
+
+@Serializable
+data class TmdbSeasonSummary(
+    @SerialName("season_number") val seasonNumber: Int? = null,
+    @SerialName("poster_path") val posterPath: String? = null
 )
 
 /** Spec 117: the fields content filters read from `movie|tv/{id}?append_to_response=keywords`. */

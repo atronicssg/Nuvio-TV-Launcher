@@ -10,6 +10,8 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyListPrefetchStrategy
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
@@ -39,6 +41,7 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
 import androidx.tv.material3.ClickableSurfaceDefaults
 import androidx.tv.material3.ExperimentalTvMaterial3Api
 import androidx.tv.material3.Surface
@@ -51,6 +54,7 @@ import com.nuvio.tv.R
 import com.nuvio.tv.data.local.EpisodeOptionsStyle
 import com.nuvio.tv.data.local.EpisodeOptionsStylePreference
 import com.nuvio.tv.domain.model.EpisodeOptionsOverlayStyle
+import com.nuvio.tv.domain.model.Meta
 import com.nuvio.tv.domain.model.isEpisodeWatched
 import com.nuvio.tv.domain.model.Video
 import com.nuvio.tv.domain.model.WatchProgress
@@ -94,6 +98,21 @@ internal fun episodeRowInitialIndex(
     else -> 0
 }.coerceAtLeast(0)
 
+/** The poster of each season that has one: an addon's (on the episodes or the meta), else TMDB's; null when none has. */
+internal fun resolveSeasonPosters(meta: Meta, seasons: List<Int>, tmdb: Map<Int, String> = emptyMap()): Map<Int, String>? {
+    val posters = seasons.mapNotNull { season ->
+        val poster = meta.videos.firstNotNullOfOrNull { video ->
+            video.seasonPoster?.takeIf { video.season == season && it.isNotBlank() }
+        } ?: meta.seasonPosters[season]?.takeIf { it.isNotBlank() }
+            ?: tmdb[season]?.takeIf { it.isNotBlank() }
+        poster?.let { season to it }
+    }.toMap()
+    return posters.takeIf { it.isNotEmpty() }
+}
+
+private val SEASON_POSTER_WIDTH = 92.dp
+private val SEASON_POSTER_HEIGHT = 138.dp
+
 /** "Season 2", or "Specials" for season 0. */
 @Composable
 internal fun seasonLabel(season: Int): String =
@@ -117,6 +136,7 @@ internal fun SeasonChips(
     onSeasonLongPress: ((Int) -> Unit)?,
     onSeasonFocused: (Int) -> Unit,
     selectedChipFocusRequester: FocusRequester,
+    posters: Map<Int, String?>? = null,
     upFocusRequester: FocusRequester? = null,
     downFocusRequester: () -> FocusRequester? = { null },
     isFocusEnabled: Boolean = true,
@@ -167,12 +187,7 @@ internal fun SeasonChips(
     ) {
         items(sortedSeasons, key = { it }) { season ->
             val isSelected = season == selectedSeason
-            SeasonChip(
-                label = seasonLabel(season),
-                isSelected = isSelected,
-                onClick = { onSeasonSelected(season) },
-                onLongPress = onSeasonLongPress?.let { { it(season) } },
-                modifier = Modifier
+            val chipModifier = Modifier
                     .then(if (isSelected) Modifier.focusRequester(selectedChipFocusRequester) else Modifier)
                     .focusProperties {
                         canFocus = isFocusEnabled
@@ -187,8 +202,98 @@ internal fun SeasonChips(
                         onSeasonFocused(season)
                         if (!isSelected && !suppressFocusSwitch) pendingSeason = season
                     }
-            )
+            if (posters != null) {
+                SeasonPosterChip(
+                    label = seasonLabel(season),
+                    posterUrl = posters[season],
+                    isSelected = isSelected,
+                    onClick = { onSeasonSelected(season) },
+                    onLongPress = onSeasonLongPress?.let { { it(season) } },
+                    modifier = chipModifier
+                )
+            } else {
+                SeasonChip(
+                    label = seasonLabel(season),
+                    isSelected = isSelected,
+                    onClick = { onSeasonSelected(season) },
+                    onLongPress = onSeasonLongPress?.let { { it(season) } },
+                    modifier = chipModifier
+                )
+            }
         }
+    }
+}
+
+/** A season as a poster with its name under it: the focus ring on the poster, a hairline when it is the selected season. */
+@OptIn(ExperimentalTvMaterial3Api::class)
+@Composable
+private fun SeasonPosterChip(
+    label: String,
+    posterUrl: String?,
+    isSelected: Boolean,
+    onClick: () -> Unit,
+    onLongPress: (() -> Unit)?,
+    modifier: Modifier = Modifier
+) {
+    val marquee = NuvioTheme.marquee
+    val longPress = rememberMarqueeLongPress()
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val shape = com.nuvio.tv.ui.theme.atCut(10.dp)
+    // Decoded at about its size (2x): a row of these stays small in memory on a 2 GB TV.
+    val request = remember(posterUrl) {
+        posterUrl?.let {
+            coil3.request.ImageRequest.Builder(context).data(it).size(184, 276).build()
+        }
+    }
+    androidx.compose.foundation.layout.Column(horizontalAlignment = Alignment.CenterHorizontally) {
+        Surface(
+            onClick = { longPress.click(onClick) },
+            modifier = modifier
+                .size(width = SEASON_POSTER_WIDTH, height = SEASON_POSTER_HEIGHT)
+                .then(longPress.modifier(onLongPress)),
+            shape = ClickableSurfaceDefaults.shape(shape = shape),
+            colors = ClickableSurfaceDefaults.colors(
+                containerColor = marquee.glassFill,
+                focusedContainerColor = marquee.glassFill,
+                pressedContainerColor = marquee.glassFill
+            ),
+            border = ClickableSurfaceDefaults.border(
+                border = if (isSelected) {
+                    androidx.tv.material3.Border(
+                        androidx.compose.foundation.BorderStroke(1.dp, Color.White.copy(alpha = 0.55f)),
+                        shape = shape
+                    )
+                } else {
+                    androidx.tv.material3.Border.None
+                },
+                focusedBorder = androidx.tv.material3.Border(
+                    androidx.compose.foundation.BorderStroke(marquee.ringWidth, marquee.ring),
+                    shape = shape
+                )
+            ),
+            scale = ClickableSurfaceDefaults.scale(focusedScale = 1f)
+        ) {
+            if (request != null) {
+                coil3.compose.AsyncImage(
+                    model = request,
+                    contentDescription = null,
+                    modifier = Modifier.fillMaxSize(),
+                    contentScale = androidx.compose.ui.layout.ContentScale.Crop
+                )
+            } else {
+                com.nuvio.tv.ui.components.MonochromePosterPlaceholder(modifier = Modifier.fillMaxSize())
+            }
+        }
+        Text(
+            text = label,
+            style = NuvioTheme.textStyles.cardLabel,
+            color = if (isSelected) Color.White else marquee.onImage3,
+            maxLines = 1,
+            textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+            modifier = Modifier
+                .width(SEASON_POSTER_WIDTH)
+                .padding(top = 6.dp)
+        )
     }
 }
 
