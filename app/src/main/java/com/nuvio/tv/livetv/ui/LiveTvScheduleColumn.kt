@@ -311,10 +311,10 @@ private fun LiveTvScheduleRow(
         colors = ClickableSurfaceDefaults.colors(
             containerColor = if (airing) live.scheduleNowFill else Color.Transparent,
             contentColor = if (past) marquee.onImage3 else white,
-            focusedContainerColor = white,
-            focusedContentColor = black,
-            pressedContainerColor = white,
-            pressedContentColor = black
+            focusedContainerColor = NuvioPrimitives.atBlue,
+            focusedContentColor = NuvioPrimitives.onAtBlue,
+            pressedContainerColor = NuvioPrimitives.atBlue,
+            pressedContentColor = NuvioPrimitives.onAtBlue
         ),
         scale = ClickableSurfaceDefaults.scale(scale = 1f, focusedScale = 1f, pressedScale = 1f)
     ) {

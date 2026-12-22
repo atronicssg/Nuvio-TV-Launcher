@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.screens.account
 
+import com.nuvio.tv.ui.theme.atCut
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -251,7 +252,7 @@ private fun SignInIntro(useEmailLogin: Boolean, modifier: Modifier, action: @Com
 @Composable
 internal fun SignInCard(eyebrow: String, modifier: Modifier, content: @Composable ColumnScope.() -> Unit) {
     val tokens = NuvioTheme.marquee.settings
-    val shape = RoundedCornerShape(tokens.signInCardRadius)
+    val shape = atCut(tokens.signInCardRadius)
     Column(
         modifier = modifier
             .clip(shape)

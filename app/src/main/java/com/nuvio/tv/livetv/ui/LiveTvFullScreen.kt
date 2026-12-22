@@ -733,10 +733,10 @@ private fun LiveTvSearchChip(onClick: () -> Unit) {
         colors = ClickableSurfaceDefaults.colors(
             containerColor = live.chipFill,
             contentColor = marquee.onImage2,
-            focusedContainerColor = NuvioPrimitives.white,
-            focusedContentColor = NuvioPrimitives.black,
-            pressedContainerColor = NuvioPrimitives.white,
-            pressedContentColor = NuvioPrimitives.black
+            focusedContainerColor = NuvioPrimitives.atBlue,
+            focusedContentColor = NuvioPrimitives.onAtBlue,
+            pressedContainerColor = NuvioPrimitives.atBlue,
+            pressedContentColor = NuvioPrimitives.onAtBlue
         ),
         scale = ClickableSurfaceDefaults.scale(scale = 1f, focusedScale = 1f, pressedScale = 1f)
     ) {
@@ -770,10 +770,10 @@ private fun LiveTvChip(label: String, selected: Boolean, onSelect: () -> Unit, m
         colors = ClickableSurfaceDefaults.colors(
             containerColor = if (selected) marquee.glassFill else live.chipFill,
             contentColor = if (selected) white else marquee.onImage2,
-            focusedContainerColor = white,
-            focusedContentColor = black,
-            pressedContainerColor = white,
-            pressedContentColor = black
+            focusedContainerColor = NuvioPrimitives.atBlue,
+            focusedContentColor = NuvioPrimitives.onAtBlue,
+            pressedContainerColor = NuvioPrimitives.atBlue,
+            pressedContentColor = NuvioPrimitives.onAtBlue
         ),
         border = ClickableSurfaceDefaults.border(
             border = if (selected) Border(BorderStroke(live.chipRing, white), shape = CircleShape) else Border.None,

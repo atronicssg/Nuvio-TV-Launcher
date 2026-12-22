@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.screens.tip
 
+import com.nuvio.tv.ui.theme.atCut
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -256,7 +257,7 @@ private fun TipCardContent(
 internal fun BoxScope.TipQrCard(gap: Dp, content: @Composable ColumnScope.() -> Unit) {
     val tokens = NuvioTheme.marquee.tip
     val settings = NuvioTheme.marquee.settings
-    val shape = RoundedCornerShape(settings.signInCardRadius)
+    val shape = atCut(settings.signInCardRadius)
     Column(
         modifier = Modifier
             .align(Alignment.TopEnd)

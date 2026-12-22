@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.screens.settings.backup
 
+import com.nuvio.tv.ui.theme.atCut
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -134,7 +135,7 @@ internal fun BackupRow(
     titleEnd: @Composable (() -> Unit)? = null,
 ) {
     var focused by remember { mutableStateOf(false) }
-    val shape = RoundedCornerShape(BackupDims.rowRadius)
+    val shape = atCut(BackupDims.rowRadius)
     val marquee = NuvioTheme.marquee
     Row(
         modifier = modifier
@@ -144,7 +145,7 @@ internal fun BackupRow(
             .then(
                 when {
                     plain -> Modifier
-                    focused -> Modifier.background(BackupDims.focusFill).border(2.dp, NuvioPrimitives.white, shape)
+                    focused -> Modifier.background(BackupDims.focusFill).border(2.dp, NuvioPrimitives.atBlue, shape)
                     else -> Modifier.background(BackupDims.restFill)
                 },
             )
@@ -319,7 +320,7 @@ internal fun BackupPanelTitle(title: String, note: String) {
 /** `.b1pin`: one dot per digit typed, the caret, and [count] at the end; [error] rings it red. */
 @Composable
 internal fun BackupPinField(digits: Int, count: String, error: Boolean) {
-    val shape = RoundedCornerShape(BackupDims.rowRadius)
+    val shape = atCut(BackupDims.rowRadius)
     Row(
         modifier = Modifier
             .padding(start = 6.dp, top = 6.dp, end = 6.dp, bottom = 2.dp)
@@ -346,7 +347,7 @@ internal fun BackupFootNote(icon: ImageVector, text: AnnotatedString) {
         modifier = Modifier
             .padding(top = 8.dp)
             .fillMaxWidth()
-            .clip(RoundedCornerShape(BackupDims.rowRadius))
+            .clip(atCut(BackupDims.rowRadius))
             .background(BackupDims.footFill)
             .padding(horizontal = 14.dp, vertical = 10.dp),
         horizontalArrangement = Arrangement.spacedBy(12.dp),

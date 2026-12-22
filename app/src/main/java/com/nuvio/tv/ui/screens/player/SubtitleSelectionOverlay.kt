@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.screens.player
 
+import com.nuvio.tv.ui.theme.atCut
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -412,7 +413,7 @@ private fun SubtitleStyleContent(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(vertical = 4.dp)
-                    .background(NuvioTheme.marquee.playerPanel.segmentFill, RoundedCornerShape(NuvioTheme.radii.md))
+                    .background(NuvioTheme.marquee.playerPanel.segmentFill, atCut(NuvioTheme.radii.md))
                     .padding(horizontal = NuvioTheme.spacing.md, vertical = NuvioTheme.spacing.sm),
                 horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)
             ) {
@@ -569,12 +570,12 @@ private fun SubtitleDelayRow(
     val tokens = NuvioTheme.marquee.playerPanel
     val interactionSource = remember { MutableInteractionSource() }
     var isFocused by remember { mutableStateOf(false) }
-    val content = if (isFocused) NuvioPrimitives.black else NuvioPrimitives.white
+    val content = if (isFocused) NuvioPrimitives.onAtBlue else NuvioPrimitives.white
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(10.dp))
-            .background(if (isFocused) NuvioPrimitives.white else Color.Transparent)
+            .clip(atCut(10.dp))
+            .background(if (isFocused) NuvioPrimitives.atBlue else Color.Transparent)
             .focusRequester(focusRequester)
             .onFocusChanged { isFocused = it.isFocused }
             .clickable(interactionSource = interactionSource, indication = null, onClick = onClick)

@@ -131,10 +131,10 @@ internal fun LiveTvPill(
         colors = ClickableSurfaceDefaults.colors(
             containerColor = if (glass) marquee.glassFill else Color.Transparent,
             contentColor = if (glass) white else marquee.onImage3,
-            focusedContainerColor = white,
-            focusedContentColor = black,
-            pressedContainerColor = white,
-            pressedContentColor = black
+            focusedContainerColor = NuvioPrimitives.atBlue,
+            focusedContentColor = NuvioPrimitives.onAtBlue,
+            pressedContainerColor = NuvioPrimitives.atBlue,
+            pressedContentColor = NuvioPrimitives.onAtBlue
         ),
         scale = ClickableSurfaceDefaults.scale(scale = 1f, focusedScale = 1f, pressedScale = 1f)
     ) {
@@ -208,10 +208,10 @@ internal fun LiveTvRow(
         colors = ClickableSurfaceDefaults.colors(
             containerColor = if (selected) live.selectedFill else Color.Transparent,
             contentColor = white,
-            focusedContainerColor = white,
-            focusedContentColor = black,
-            pressedContainerColor = white,
-            pressedContentColor = black
+            focusedContainerColor = NuvioPrimitives.atBlue,
+            focusedContentColor = NuvioPrimitives.onAtBlue,
+            pressedContainerColor = NuvioPrimitives.atBlue,
+            pressedContentColor = NuvioPrimitives.onAtBlue
         ),
         scale = ClickableSurfaceDefaults.scale(scale = 1f, focusedScale = 1f, pressedScale = 1f),
         glow = ClickableSurfaceDefaults.glow(
@@ -346,7 +346,7 @@ internal fun LiveTvRow(
 @Composable
 private fun LiveTvRowBar(fraction: Float, focused: Boolean) {
     val live = NuvioTheme.marquee.liveTv
-    val ink = if (focused) NuvioPrimitives.black else NuvioPrimitives.white
+    val ink = if (focused) NuvioPrimitives.onAtBlue else NuvioPrimitives.white
     val shape = RoundedCornerShape(2.dp)
     Box(
         modifier = Modifier
@@ -435,7 +435,7 @@ internal fun LiveTvLiveBadge(modifier: Modifier = Modifier) {
 @Composable
 private fun LiveTvTag(text: String, focused: Boolean, warn: Boolean = false) {
     val live = NuvioTheme.marquee.liveTv
-    val ink = if (focused) NuvioPrimitives.black else NuvioPrimitives.white
+    val ink = if (focused) NuvioPrimitives.onAtBlue else NuvioPrimitives.white
     val shape = RoundedCornerShape(live.badgeRadius)
     Text(
         text = text,

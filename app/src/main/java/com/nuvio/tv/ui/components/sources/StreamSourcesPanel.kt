@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.components.sources
 
+import com.nuvio.tv.ui.theme.atCut
 import android.view.KeyEvent
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
@@ -767,7 +768,7 @@ private fun StreamSkeletonRows() {
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(rowHeight)
-                    .clip(RoundedCornerShape(tokens.rowRadius))
+                    .clip(atCut(tokens.rowRadius))
                     .background(tokens.skeletonRowFill)
                     .drawBehind {
                         val contentWidth = size.width.toDp() - padH * 2

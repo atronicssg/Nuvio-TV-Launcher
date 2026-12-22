@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.screens.collection
 
+import com.nuvio.tv.ui.theme.atCut
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -212,7 +213,7 @@ internal fun CollectionListRow(
     val marquee = NuvioTheme.marquee
     val tokens = marquee.collections
     var focusWithin by remember { mutableStateOf(false) }
-    val shape = RoundedCornerShape(tokens.rowRadius)
+    val shape = atCut(tokens.rowRadius)
     Column(
         modifier = Modifier
             .fillMaxWidth()

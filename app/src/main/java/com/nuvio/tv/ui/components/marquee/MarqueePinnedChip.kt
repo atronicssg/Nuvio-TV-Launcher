@@ -65,10 +65,10 @@ internal fun MarqueePinnedChip(
         colors = ButtonDefaults.colors(
             containerColor = if (look == PinnedChipLook.FILLED) stream.circleOnFill else marquee.glassFill,
             contentColor = if (look == PinnedChipLook.PLAIN) marquee.onImage2 else white,
-            focusedContainerColor = white,
-            focusedContentColor = black,
-            pressedContainerColor = white,
-            pressedContentColor = black
+            focusedContainerColor = NuvioPrimitives.atBlue,
+            focusedContentColor = NuvioPrimitives.onAtBlue,
+            pressedContainerColor = NuvioPrimitives.atBlue,
+            pressedContentColor = NuvioPrimitives.onAtBlue
         ),
         border = ButtonDefaults.border(
             border = if (look == PinnedChipLook.RINGED) {

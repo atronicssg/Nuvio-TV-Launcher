@@ -388,7 +388,7 @@ private fun SettingsThemeSwatches(
                     val isSelected = theme == selected
                     val name = theme.localizedName()
                     val ring = when {
-                        focused -> NuvioPrimitives.white
+                        focused -> NuvioPrimitives.atBlue
                         isSelected -> tokens.swatchSelectedRing
                         else -> Color.Transparent
                     }

@@ -113,14 +113,14 @@ internal fun PreviewPane(
 private fun PreviewOption(choice: PreviewChoice, art: AvatarArt?, picked: Boolean, modifier: Modifier, onClick: () -> Unit) {
     var focused by remember { mutableStateOf(false) }
     val shape = RoundedCornerShape(OPTION_RADIUS)
-    val ink = if (focused) NuvioPrimitives.black else NuvioPrimitives.white
+    val ink = if (focused) NuvioPrimitives.onAtBlue else NuvioPrimitives.white
     val dim = if (focused) ROW_SUBTITLE_FOCUSED else NuvioTheme.marquee.onImage3
     Row(
         modifier = modifier
             .fillMaxWidth()
             .height(OPTION_HEIGHT)
             .clip(shape)
-            .background(if (focused) NuvioPrimitives.white else OPTION_FILL)
+            .background(if (focused) NuvioPrimitives.atBlue else OPTION_FILL)
             .then(if (picked && !focused) Modifier.border(1.dp, OPTION_PICKED_EDGE, shape) else Modifier)
             .onFocusChanged { focused = it.isFocused }
             .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = onClick)

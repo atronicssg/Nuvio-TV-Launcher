@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.screens.welcome
 
+import com.nuvio.tv.ui.theme.atCut
 import android.app.Activity
 import android.content.Context
 import android.os.Build
@@ -260,7 +261,7 @@ internal fun WelcomeCardFrame(
     val card = marquee.settings
     MarqueeVeilDialog(onDismissRequest = onDismissRequest, veil = tokens.veil, initialFocus = initialFocus) {
         ProfileWordmark()
-        val shape = RoundedCornerShape(card.signInCardRadius)
+        val shape = atCut(card.signInCardRadius)
         Column(
             modifier = Modifier
                 .align(Alignment.TopCenter)
@@ -324,7 +325,7 @@ internal fun WelcomeRowLine(
         modifier = modifier
             .fillMaxWidth()
             .heightIn(min = tokens.rowMinHeight)
-            .background(tokens.rowFill, RoundedCornerShape(tokens.rowRadius))
+            .background(tokens.rowFill, atCut(tokens.rowRadius))
             .padding(horizontal = tokens.rowPaddingHorizontal),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(tokens.rowIconGap)

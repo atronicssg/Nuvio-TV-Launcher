@@ -468,10 +468,10 @@ private fun AboutChip(text: String, role: String?, onClick: (() -> Unit)?, modif
         colors = ButtonDefaults.colors(
             containerColor = marquee.glassFill,
             contentColor = NuvioPrimitives.white,
-            focusedContainerColor = NuvioPrimitives.white,
-            focusedContentColor = NuvioPrimitives.black,
-            pressedContainerColor = NuvioPrimitives.white,
-            pressedContentColor = NuvioPrimitives.black
+            focusedContainerColor = NuvioPrimitives.atBlue,
+            focusedContentColor = NuvioPrimitives.onAtBlue,
+            pressedContainerColor = NuvioPrimitives.atBlue,
+            pressedContentColor = NuvioPrimitives.onAtBlue
         ),
         scale = ButtonDefaults.scale(focusedScale = 1f, pressedScale = 1f),
         contentPadding = PaddingValues(horizontal = detail.aboutChipPadding)

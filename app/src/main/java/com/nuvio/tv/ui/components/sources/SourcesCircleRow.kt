@@ -373,10 +373,10 @@ private fun SourcesCircle(
             colors = IconButtonDefaults.colors(
                 containerColor = restingFill,
                 contentColor = if (warning) tokens.limitWarn else white,
-                focusedContainerColor = white,
-                focusedContentColor = black,
-                pressedContainerColor = white,
-                pressedContentColor = black
+                focusedContainerColor = NuvioPrimitives.atBlue,
+                focusedContentColor = NuvioPrimitives.onAtBlue,
+                pressedContainerColor = NuvioPrimitives.atBlue,
+                pressedContentColor = NuvioPrimitives.onAtBlue
             ),
             border = IconButtonDefaults.border(
                 border = restingBorder,

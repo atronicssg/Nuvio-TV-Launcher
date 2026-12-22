@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.screens.profile
 
+import com.nuvio.tv.ui.theme.atCut
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -439,7 +440,7 @@ private fun ListRow(
             .fillMaxWidth()
             .heightIn(min = ROW_MIN_HEIGHT)
             .clip(RoundedCornerShape(ROW_RADIUS))
-            .background(if (focused) NuvioPrimitives.white else Color.Transparent)
+            .background(if (focused) NuvioPrimitives.atBlue else Color.Transparent)
             .focusRequester(focusRequester)
             .onFocusChanged {
                 focused = it.isFocused
@@ -454,7 +455,7 @@ private fun ListRow(
             Text(
                 text = title,
                 style = rowTitleStyle(),
-                color = if (focused) NuvioPrimitives.black else NuvioPrimitives.white,
+                color = if (focused) NuvioPrimitives.onAtBlue else NuvioPrimitives.white,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
             )
@@ -543,7 +544,7 @@ private fun PackPane(
     )
     LaunchedEffect(entry.pack.id) { scroll.scrollTo(0) }
     val scrollable = scroll.maxValue > 0
-    val shape = RoundedCornerShape(PANE_RADIUS)
+    val shape = atCut(PANE_RADIUS)
     Column(
         modifier = Modifier
             .padding(start = PANE_START, top = BODY_TOP, end = PAGE_END, bottom = PANE_BOTTOM)

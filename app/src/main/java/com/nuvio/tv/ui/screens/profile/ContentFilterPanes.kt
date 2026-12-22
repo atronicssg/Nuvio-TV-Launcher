@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.screens.profile
 
+import com.nuvio.tv.ui.theme.atCut
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -88,7 +89,7 @@ internal fun EditablePane(
     foot: @Composable () -> Unit,
     content: @Composable ColumnScope.() -> Unit
 ) {
-    val shape = RoundedCornerShape(PANE_RADIUS)
+    val shape = atCut(PANE_RADIUS)
     Column(
         modifier = Modifier
             .padding(start = PANE_START, top = BODY_TOP, end = PAGE_END, bottom = PANE_BOTTOM)
@@ -223,7 +224,7 @@ private fun FocusChip(text: String, removes: Boolean, outlined: Boolean, modifie
             .clip(shape)
             .background(
                 when {
-                    focused -> NuvioPrimitives.white
+                    focused -> NuvioPrimitives.atBlue
                     outlined -> Color.Transparent
                     else -> CHIP_FILL
                 }
@@ -274,7 +275,7 @@ internal fun AddChip(label: String, onSubmit: (String) -> Unit, focusRequester: 
             .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null) { editing = true }
             .height(CHIP_HEIGHT)
             .clip(shape)
-            .background(if (focused) NuvioPrimitives.white else Color.Transparent)
+            .background(if (focused) NuvioPrimitives.atBlue else Color.Transparent)
             .then(if (focused) Modifier else Modifier.border(1.dp, ADD_EDGE, shape))
             .padding(horizontal = CHIP_PADDING_H),
         contentAlignment = Alignment.CenterStart
@@ -321,7 +322,7 @@ internal fun SmallButton(text: String, onClick: () -> Unit) {
         modifier = Modifier
             .height(BUTTON_HEIGHT)
             .clip(RoundedCornerShape(BUTTON_HEIGHT / 2))
-            .background(if (focused) NuvioPrimitives.white else NuvioTheme.marquee.glassFill)
+            .background(if (focused) NuvioPrimitives.atBlue else NuvioTheme.marquee.glassFill)
             .onFocusChanged { focused = it.isFocused }
             .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = onClick)
             .padding(horizontal = BUTTON_PADDING_H),
@@ -330,7 +331,7 @@ internal fun SmallButton(text: String, onClick: () -> Unit) {
         Text(
             text = text,
             style = NuvioTheme.textStyles.panelPill,
-            color = if (focused) NuvioPrimitives.black else NuvioPrimitives.white,
+            color = if (focused) NuvioPrimitives.onAtBlue else NuvioPrimitives.white,
             maxLines = 1
         )
     }
@@ -551,7 +552,7 @@ private fun GenreCell(label: String, picked: Boolean, onClick: () -> Unit, modif
             .clip(RoundedCornerShape(GENRE_HEIGHT / 2))
             .background(
                 when {
-                    focused -> NuvioPrimitives.white
+                    focused -> NuvioPrimitives.atBlue
                     picked -> GENRE_PICKED_FILL
                     else -> CHIP_FILL
                 }

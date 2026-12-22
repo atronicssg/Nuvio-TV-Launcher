@@ -614,10 +614,10 @@ private fun GuideDayChip(label: String, selected: Boolean, enabled: Boolean, onC
         colors = ClickableSurfaceDefaults.colors(
             containerColor = if (selected) marquee.glassFill else Color.Transparent,
             contentColor = if (selected) NuvioPrimitives.white else marquee.onImage3,
-            focusedContainerColor = NuvioPrimitives.white,
-            focusedContentColor = NuvioPrimitives.black,
-            pressedContainerColor = NuvioPrimitives.white,
-            pressedContentColor = NuvioPrimitives.black
+            focusedContainerColor = NuvioPrimitives.atBlue,
+            focusedContentColor = NuvioPrimitives.onAtBlue,
+            pressedContainerColor = NuvioPrimitives.atBlue,
+            pressedContentColor = NuvioPrimitives.onAtBlue
         ),
         scale = ClickableSurfaceDefaults.scale(scale = 1f, focusedScale = 1f, pressedScale = 1f)
     ) {
@@ -811,7 +811,7 @@ private fun GuideProgrammeCell(cell: GuideCell.Programme, focused: Boolean, comp
         bottomEnd = if (cell.cutEnd) cut else r
     )
     val fill = when {
-        focused -> NuvioPrimitives.white
+        focused -> NuvioPrimitives.atBlue
         cell.time == ScheduleTime.NOW -> live.guideAiringFill
         else -> live.guideCellFill
     }
@@ -902,7 +902,7 @@ private fun GuideNoneCell(focused: Boolean, width: Dp, loading: Boolean) {
             .width(width - live.guideGap)
             .fillMaxHeight()
             .then(
-                if (focused) Modifier.background(NuvioPrimitives.white, shape)
+                if (focused) Modifier.background(NuvioPrimitives.atBlue, shape)
                 else Modifier.border(1.dp, if (loading) live.guideWaitEdge else live.guideNoneEdge, shape)
             )
             .padding(horizontal = live.guideCellPaddingHorizontal),

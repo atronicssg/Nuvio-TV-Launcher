@@ -320,10 +320,10 @@ private fun SeasonChip(
         colors = ClickableSurfaceDefaults.colors(
             containerColor = if (isSelected) marquee.glassFill else Color.Transparent,
             contentColor = if (isSelected) white else marquee.onImage3,
-            focusedContainerColor = white,
-            focusedContentColor = black,
-            pressedContainerColor = white,
-            pressedContentColor = black
+            focusedContainerColor = NuvioPrimitives.atBlue,
+            focusedContentColor = NuvioPrimitives.onAtBlue,
+            pressedContainerColor = NuvioPrimitives.atBlue,
+            pressedContentColor = NuvioPrimitives.onAtBlue
         ),
         scale = ClickableSurfaceDefaults.scale(focusedScale = 1f)
     ) {

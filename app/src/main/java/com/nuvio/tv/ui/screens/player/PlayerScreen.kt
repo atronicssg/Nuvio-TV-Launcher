@@ -5,6 +5,7 @@
 
 package com.nuvio.tv.ui.screens.player
 
+import com.nuvio.tv.ui.theme.atCut
 import com.nuvio.tv.ui.components.marquee.LocalMarqueeToast
 import com.nuvio.tv.ui.components.marquee.MarqueeLoadingScreen
 import com.nuvio.tv.ui.components.marquee.formatRatingScore
@@ -2288,7 +2289,7 @@ private fun StreamSourceIndicator(text: String) {
         modifier = Modifier
             .background(
                 color = Color.Black.copy(alpha = 0.82f),
-                shape = RoundedCornerShape(20.dp)
+                shape = atCut(20.dp)
             )
             .padding(horizontal = 14.dp, vertical = NuvioTheme.spacing.sm),
         verticalAlignment = Alignment.CenterVertically
@@ -2310,7 +2311,7 @@ private fun PlayerEngineSwitchIndicator(
 ) {
     Column(
         modifier = Modifier
-            .clip(RoundedCornerShape(20.dp))
+            .clip(atCut(20.dp))
             .background(Color.Black.copy(alpha = 0.86f))
             .padding(horizontal = 22.dp, vertical = NuvioTheme.spacing.lg),
         horizontalAlignment = Alignment.CenterHorizontally

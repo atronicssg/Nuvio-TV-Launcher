@@ -70,7 +70,7 @@ fun PinKeypad(
                             Icon(
                                 imageVector = Icons.AutoMirrored.Filled.Backspace,
                                 contentDescription = null,
-                                tint = if (focused) NuvioPrimitives.black else NuvioPrimitives.white,
+                                tint = if (focused) NuvioPrimitives.onAtBlue else NuvioPrimitives.white,
                                 modifier = Modifier.size(tokens.keyIconSize)
                             )
                         }
@@ -83,7 +83,7 @@ fun PinKeypad(
                             Text(
                                 text = key.toString(),
                                 style = NuvioTheme.textStyles.pinKey,
-                                color = if (focused) NuvioPrimitives.black else NuvioPrimitives.white
+                                color = if (focused) NuvioPrimitives.onAtBlue else NuvioPrimitives.white
                             )
                         }
                     }
@@ -112,7 +112,7 @@ private fun PinKey(
                 scaleY = scale
             }
             .clip(CircleShape)
-            .background(if (isFocused) NuvioPrimitives.white else tokens.keyFill)
+            .background(if (isFocused) NuvioPrimitives.atBlue else tokens.keyFill)
             .onFocusChanged { isFocused = it.isFocused }
             .clickable(
                 interactionSource = remember { MutableInteractionSource() },

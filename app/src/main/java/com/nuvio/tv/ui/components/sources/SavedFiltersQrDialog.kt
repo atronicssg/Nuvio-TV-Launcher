@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.components.sources
 
+import com.nuvio.tv.ui.theme.atCut
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -42,7 +43,7 @@ internal fun SavedFiltersQrDialog(
     val marquee = NuvioTheme.marquee
     val tokens = marquee.stream
     val qrTokens = marquee.settings
-    val shape = RoundedCornerShape(tokens.sheetRadius)
+    val shape = atCut(tokens.sheetRadius)
     MarqueeVeilDialog(onDismissRequest = onDismiss, veil = tokens.phoneVeil) {
         Row(
             modifier = Modifier

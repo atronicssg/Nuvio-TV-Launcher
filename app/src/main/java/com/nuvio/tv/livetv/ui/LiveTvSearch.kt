@@ -171,10 +171,10 @@ internal fun LiveTvSearchButton(onClick: () -> Unit, modifier: Modifier = Modifi
         colors = ClickableSurfaceDefaults.colors(
             containerColor = marquee.glassFill,
             contentColor = NuvioPrimitives.white,
-            focusedContainerColor = NuvioPrimitives.white,
-            focusedContentColor = NuvioPrimitives.black,
-            pressedContainerColor = NuvioPrimitives.white,
-            pressedContentColor = NuvioPrimitives.black
+            focusedContainerColor = NuvioPrimitives.atBlue,
+            focusedContentColor = NuvioPrimitives.onAtBlue,
+            pressedContainerColor = NuvioPrimitives.atBlue,
+            pressedContentColor = NuvioPrimitives.onAtBlue
         ),
         scale = ClickableSurfaceDefaults.scale(scale = 1f, focusedScale = 1f, pressedScale = 1f)
     ) {
@@ -330,10 +330,10 @@ internal fun LiveTvSearchField(
                     colors = IconButtonDefaults.colors(
                         containerColor = Color.Transparent,
                         contentColor = marquee.onImage2,
-                        focusedContainerColor = NuvioPrimitives.white,
-                        focusedContentColor = NuvioPrimitives.black,
-                        pressedContainerColor = NuvioPrimitives.white,
-                        pressedContentColor = NuvioPrimitives.black
+                        focusedContainerColor = NuvioPrimitives.atBlue,
+                        focusedContentColor = NuvioPrimitives.onAtBlue,
+                        pressedContainerColor = NuvioPrimitives.atBlue,
+                        pressedContentColor = NuvioPrimitives.onAtBlue
                     )
                 ) {
                     Icon(

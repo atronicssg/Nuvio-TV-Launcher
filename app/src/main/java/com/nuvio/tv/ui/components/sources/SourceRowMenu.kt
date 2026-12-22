@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.components.sources
 
+import com.nuvio.tv.ui.theme.atCut
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -81,7 +82,7 @@ internal fun SourceRowMenu(
     hideNames: Boolean = false
 ) {
     val tokens = NuvioTheme.marquee.stream
-    val shape = RoundedCornerShape(tokens.rowMenuRadius)
+    val shape = atCut(tokens.rowMenuRadius)
     val actionFocus = remember { FocusRequester() }
     val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
     MarqueeVeilDialog(onDismissRequest = onDismiss, veil = tokens.rowMenuVeil, initialFocus = actionFocus) {
@@ -210,14 +211,14 @@ private fun RowMenuItem(
         modifier = modifier
             .fillMaxWidth()
             .onFocusChanged { focused = it.isFocused },
-        shape = ClickableSurfaceDefaults.shape(shape = RoundedCornerShape(tokens.rowMenuItemRadius)),
+        shape = ClickableSurfaceDefaults.shape(shape = atCut(tokens.rowMenuItemRadius)),
         colors = ClickableSurfaceDefaults.colors(
             containerColor = Color.Transparent,
             contentColor = marquee.onImage2,
-            focusedContainerColor = white,
-            focusedContentColor = black,
-            pressedContainerColor = white,
-            pressedContentColor = black
+            focusedContainerColor = NuvioPrimitives.atBlue,
+            focusedContentColor = NuvioPrimitives.onAtBlue,
+            pressedContainerColor = NuvioPrimitives.atBlue,
+            pressedContentColor = NuvioPrimitives.onAtBlue
         ),
         scale = ClickableSurfaceDefaults.scale(focusedScale = 1f)
     ) {

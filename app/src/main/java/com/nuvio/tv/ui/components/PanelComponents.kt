@@ -94,7 +94,7 @@ internal fun CompactPanel(
 ) {
     Column(
         modifier = modifier
-            .clip(RoundedCornerShape(20.dp))
+            .clip(atCut(20.dp))
             .background(color)
             .padding(contentPadding),
         content = content

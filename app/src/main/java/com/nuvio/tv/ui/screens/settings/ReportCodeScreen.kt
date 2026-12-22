@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.screens.settings
 
+import com.nuvio.tv.ui.theme.atCut
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -119,7 +120,7 @@ internal fun ReportCodeScreen(code: String, onDone: () -> Unit) {
                 color = marquee.onImage3
             )
         }
-        val shape = RoundedCornerShape(settings.signInCardRadius)
+        val shape = atCut(settings.signInCardRadius)
         Column(
             modifier = Modifier
                 .align(Alignment.TopEnd)

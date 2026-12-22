@@ -230,7 +230,7 @@ private fun EmojiCell(emoji: String, current: Boolean, onClick: () -> Unit, modi
             .clip(shape)
             .background(
                 when {
-                    focused -> NuvioPrimitives.white
+                    focused -> NuvioPrimitives.atBlue
                     current -> marquee.glassFill
                     else -> tokens.emojiCellFill
                 }

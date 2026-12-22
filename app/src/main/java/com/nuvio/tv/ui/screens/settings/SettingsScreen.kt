@@ -553,7 +553,7 @@ private fun SettingsRailItem(
                     )
                 }
             }
-            .background(if (focused) NuvioPrimitives.white else Color.Transparent, CircleShape)
+            .background(if (focused) NuvioPrimitives.atBlue else Color.Transparent, CircleShape)
             .clickable(
                 interactionSource = remember { MutableInteractionSource() },
                 indication = null,

@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.screens.settings
 
+import com.nuvio.tv.ui.theme.atCut
 import android.view.KeyEvent
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -202,7 +203,7 @@ internal fun SettingsCard(
 @Composable
 internal fun SettingsResultsPanel(modifier: Modifier = Modifier, content: @Composable () -> Unit) {
     val tokens = NuvioTheme.marquee.settings
-    val shape = RoundedCornerShape(tokens.resultsRadius)
+    val shape = atCut(tokens.resultsRadius)
     Column(
         modifier = modifier
             .fillMaxWidth()
@@ -550,7 +551,7 @@ internal fun SettingsPill(
             .clip(CircleShape)
             .background(
                 when {
-                    focused -> NuvioPrimitives.white
+                    focused -> NuvioPrimitives.atBlue
                     selected -> marquee.glassFill
                     else -> restingFill
                 }
@@ -712,7 +713,7 @@ internal fun SettingsAdvancedPill(
             modifier = Modifier
                 .height(tokens.groupPillHeight)
                 .clip(CircleShape)
-                .background(if (focused) NuvioPrimitives.white else tokens.chipFill)
+                .background(if (focused) NuvioPrimitives.atBlue else tokens.chipFill)
                 .onFocusChanged { focused = it.isFocused }
                 .clickable(
                     interactionSource = remember { MutableInteractionSource() },

@@ -183,10 +183,10 @@ private fun LiveTvPickerPill(
         colors = ClickableSurfaceDefaults.colors(
             containerColor = if (glass) marquee.glassFill else Color.Transparent,
             contentColor = if (all) marquee.onImage2 else white,
-            focusedContainerColor = white,
-            focusedContentColor = black,
-            pressedContainerColor = white,
-            pressedContentColor = black
+            focusedContainerColor = NuvioPrimitives.atBlue,
+            focusedContentColor = NuvioPrimitives.onAtBlue,
+            pressedContainerColor = NuvioPrimitives.atBlue,
+            pressedContentColor = NuvioPrimitives.onAtBlue
         ),
         border = ClickableSurfaceDefaults.border(
             border = if (glass) Border.None else Border(BorderStroke(1.dp, live.pillOutline), shape = CircleShape),

@@ -1,5 +1,6 @@
 package com.nuvio.tv.livetv.ui
 
+import com.nuvio.tv.ui.theme.atCut
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -797,7 +798,7 @@ private fun GuideSuggestionRow(
 ) {
     val live = NuvioTheme.marquee.liveTv
     val tokens = NuvioTheme.marquee.collections
-    val shape = RoundedCornerShape(tokens.rowRadius)
+    val shape = atCut(tokens.rowRadius)
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -1340,10 +1341,10 @@ private fun AddTabs(selected: AddTab, onSelect: (AddTab) -> Unit) {
                 colors = ButtonDefaults.colors(
                     containerColor = if (on) TAB_FILL_ON else TAB_FILL,
                     contentColor = if (on) NuvioPrimitives.white else TAB_LABEL,
-                    focusedContainerColor = NuvioPrimitives.white,
-                    focusedContentColor = NuvioPrimitives.black,
-                    pressedContainerColor = NuvioPrimitives.white,
-                    pressedContentColor = NuvioPrimitives.black
+                    focusedContainerColor = NuvioPrimitives.atBlue,
+                    focusedContentColor = NuvioPrimitives.onAtBlue,
+                    pressedContainerColor = NuvioPrimitives.atBlue,
+                    pressedContentColor = NuvioPrimitives.onAtBlue
                 ),
                 scale = ButtonDefaults.scale(focusedScale = 1f, pressedScale = 1f),
                 contentPadding = PaddingValues(horizontal = TAB_PADDING)

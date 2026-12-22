@@ -155,10 +155,10 @@ internal fun MarqueeFilterPill(
         colors = ButtonDefaults.colors(
             containerColor = marquee.glassFill,
             contentColor = white,
-            focusedContainerColor = white,
-            focusedContentColor = black,
-            pressedContainerColor = white,
-            pressedContentColor = black
+            focusedContainerColor = NuvioPrimitives.atBlue,
+            focusedContentColor = NuvioPrimitives.onAtBlue,
+            pressedContainerColor = NuvioPrimitives.atBlue,
+            pressedContentColor = NuvioPrimitives.onAtBlue
         ),
         contentPadding = PaddingValues(start = search.filterPillPaddingStart, end = search.filterPillPaddingEnd)
     ) {

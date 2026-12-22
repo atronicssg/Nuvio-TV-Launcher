@@ -263,10 +263,10 @@ internal fun MarqueeGlassButton(
         colors = IconButtonDefaults.colors(
             containerColor = marquee.glassFill,
             contentColor = white,
-            focusedContainerColor = white,
-            focusedContentColor = black,
-            pressedContainerColor = white,
-            pressedContentColor = black,
+            focusedContainerColor = NuvioPrimitives.atBlue,
+            focusedContentColor = NuvioPrimitives.onAtBlue,
+            pressedContainerColor = NuvioPrimitives.atBlue,
+            pressedContentColor = NuvioPrimitives.onAtBlue,
             disabledContainerColor = marquee.glassFill,
             disabledContentColor = marquee.onImage3
         )

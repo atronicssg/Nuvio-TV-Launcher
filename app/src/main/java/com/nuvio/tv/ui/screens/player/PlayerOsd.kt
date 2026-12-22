@@ -1249,10 +1249,10 @@ private fun OsdIconButton(
         colors = IconButtonDefaults.colors(
             containerColor = containerColor,
             contentColor = white,
-            focusedContainerColor = white,
-            focusedContentColor = black,
-            pressedContainerColor = white,
-            pressedContentColor = black
+            focusedContainerColor = NuvioPrimitives.atBlue,
+            focusedContentColor = NuvioPrimitives.onAtBlue,
+            pressedContainerColor = NuvioPrimitives.atBlue,
+            pressedContentColor = NuvioPrimitives.onAtBlue
         )
     ) {
         Icon(painter = painter, contentDescription = contentDescription, modifier = Modifier.size(osd.iconSize))
@@ -1288,10 +1288,10 @@ private fun OsdPlayPauseButton(
         colors = IconButtonDefaults.colors(
             containerColor = Color.Transparent,
             contentColor = white,
-            focusedContainerColor = white,
-            focusedContentColor = black,
-            pressedContainerColor = white,
-            pressedContentColor = black
+            focusedContainerColor = NuvioPrimitives.atBlue,
+            focusedContentColor = NuvioPrimitives.onAtBlue,
+            pressedContainerColor = NuvioPrimitives.atBlue,
+            pressedContentColor = NuvioPrimitives.onAtBlue
         ),
         border = IconButtonDefaults.border(
             focusedBorder = Border(
@@ -1358,13 +1358,13 @@ internal fun OsdPill(
  * pressed = [focusedFill] (white; `trayDimmedFill` for a pill that can't act), black content.
  */
 @Composable
-internal fun osdGlassPillColors(focusedFill: Color = NuvioPrimitives.white) = ButtonDefaults.colors(
+internal fun osdGlassPillColors(focusedFill: Color = NuvioPrimitives.atBlue) = ButtonDefaults.colors(
     containerColor = NuvioTheme.marquee.glassFill,
     contentColor = NuvioPrimitives.white,
     focusedContainerColor = focusedFill,
-    focusedContentColor = NuvioPrimitives.black,
+    focusedContentColor = NuvioPrimitives.onAtBlue,
     pressedContainerColor = focusedFill,
-    pressedContentColor = NuvioPrimitives.black
+    pressedContentColor = NuvioPrimitives.onAtBlue
 )
 
 /** The 4 dp accent dot centred under an icon, `dotBottom` above the button's edge (Subtitles on; F3 Q6). */

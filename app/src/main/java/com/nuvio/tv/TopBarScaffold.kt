@@ -613,10 +613,10 @@ private fun TopBarUpdatePill(pulse: Int?, onPulsed: (Int) -> Unit, onClick: () -
         colors = ClickableSurfaceDefaults.colors(
             containerColor = bar.updatePillFill,
             contentColor = bar.updatePillText,
-            focusedContainerColor = NuvioPrimitives.white,
-            focusedContentColor = NuvioPrimitives.black,
-            pressedContainerColor = NuvioPrimitives.white,
-            pressedContentColor = NuvioPrimitives.black
+            focusedContainerColor = NuvioPrimitives.atBlue,
+            focusedContentColor = NuvioPrimitives.onAtBlue,
+            pressedContainerColor = NuvioPrimitives.atBlue,
+            pressedContentColor = NuvioPrimitives.onAtBlue
         ),
         border = ClickableSurfaceDefaults.border(
             border = Border(border = BorderStroke(1.dp, bar.updatePillEdge), shape = CircleShape),

@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.screens.profile
 
+import com.nuvio.tv.ui.theme.atCut
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -273,9 +274,9 @@ private fun UploadDim(modifier: Modifier = Modifier, content: @Composable () -> 
 
 /** `.u44card`: near-black glass, 22 radius, a faint white edge. */
 private fun Modifier.uploadCard(): Modifier =
-    clip(RoundedCornerShape(CARD_RADIUS))
+    clip(atCut(CARD_RADIUS))
         .background(CARD_FILL)
-        .border(1.dp, NuvioPrimitives.white.copy(alpha = 0.1f), RoundedCornerShape(CARD_RADIUS))
+        .border(1.dp, NuvioPrimitives.white.copy(alpha = 0.1f), atCut(CARD_RADIUS))
         .padding(horizontal = 28.dp, vertical = 26.dp)
 
 @Composable

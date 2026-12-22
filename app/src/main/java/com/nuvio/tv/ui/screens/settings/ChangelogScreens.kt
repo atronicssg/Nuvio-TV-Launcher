@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.screens.settings
 
+import com.nuvio.tv.ui.theme.atCut
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -211,7 +212,7 @@ private fun ChangelogSkeletonRow() {
         modifier = Modifier
             .fillMaxWidth()
             .height(tokens.rowMinHeight)
-            .background(NuvioPrimitives.white.copy(alpha = 0.04f), RoundedCornerShape(BOX_RADIUS))
+            .background(NuvioPrimitives.white.copy(alpha = 0.04f), atCut(BOX_RADIUS))
     )
 }
 
@@ -272,7 +273,7 @@ private fun ChangelogChip(text: String, color: Color, fill: Color) {
         color = color,
         modifier = Modifier
             .padding(start = 8.dp)
-            .background(fill, RoundedCornerShape(10.dp))
+            .background(fill, atCut(10.dp))
             .padding(horizontal = 8.dp, vertical = 2.dp)
     )
 }
@@ -369,7 +370,7 @@ internal fun ChangelogReleasePage(
                         color = NuvioPrimitives.white,
                         modifier = Modifier
                             .fillMaxWidth()
-                            .background(NuvioPrimitives.white.copy(alpha = 0.04f), RoundedCornerShape(BOX_RADIUS))
+                            .background(NuvioPrimitives.white.copy(alpha = 0.04f), atCut(BOX_RADIUS))
                             .padding(horizontal = 14.dp, vertical = 10.dp)
                     )
                 }
@@ -457,19 +458,19 @@ private fun ChangelogVideoTile(video: ReleaseVideo, title: String, onClick: () -
             modifier = Modifier
                 .align(Alignment.Center)
                 .size(VIDEO_PLAY_SIZE)
-                .background(if (focused) NuvioPrimitives.white else NuvioPrimitives.black.copy(alpha = 0.55f), CircleShape)
+                .background(if (focused) NuvioPrimitives.atBlue else NuvioPrimitives.black.copy(alpha = 0.55f), CircleShape)
                 .then(if (focused) Modifier else Modifier.border(1.5.dp, NuvioPrimitives.white.copy(alpha = 0.5f), CircleShape)),
             contentAlignment = Alignment.Center
         ) {
             Icon(
                 imageVector = Icons.Filled.PlayArrow,
                 contentDescription = null,
-                tint = if (focused) NuvioPrimitives.black else NuvioPrimitives.white,
+                tint = if (focused) NuvioPrimitives.onAtBlue else NuvioPrimitives.white,
                 modifier = Modifier.size(28.dp)
             )
         }
         // `.s80vid.focus`: the white ring over the image and play disc.
-        if (focused) Box(modifier = Modifier.fillMaxSize().border(3.dp, NuvioPrimitives.white, shape))
+        if (focused) Box(modifier = Modifier.fillMaxSize().border(3.dp, NuvioPrimitives.atBlue, shape))
         Text(
             text = title,
             style = NuvioTheme.textStyles.settingsNote.copy(fontSize = 13.sp, fontWeight = FontWeight.SemiBold),
@@ -490,7 +491,7 @@ private fun ChangelogNotes(text: String, modifier: Modifier) {
     val scrollState = rememberScrollState()
     val scope = rememberCoroutineScope()
     var focused by remember { mutableStateOf(false) }
-    val shape = RoundedCornerShape(BOX_RADIUS)
+    val shape = atCut(BOX_RADIUS)
     Box(
         modifier = modifier
             .fillMaxWidth()

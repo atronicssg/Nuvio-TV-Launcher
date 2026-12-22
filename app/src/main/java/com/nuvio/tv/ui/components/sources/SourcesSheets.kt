@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.ui.components.sources
 
+import com.nuvio.tv.ui.theme.atCut
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.focusGroup
@@ -254,7 +255,7 @@ private fun SheetShell(
     Column(
         modifier = modifier
             .fillMaxSize()
-            .clip(RoundedCornerShape(tokens.sheetRadius))
+            .clip(atCut(tokens.sheetRadius))
             .background(tokens.sheetFill)
             .padding(
                 start = tokens.sheetPaddingHorizontal,
@@ -615,10 +616,10 @@ private fun SheetChip(
         colors = ButtonDefaults.colors(
             containerColor = fill,
             contentColor = contentColor,
-            focusedContainerColor = white,
-            focusedContentColor = black,
-            pressedContainerColor = white,
-            pressedContentColor = black
+            focusedContainerColor = NuvioPrimitives.atBlue,
+            focusedContentColor = NuvioPrimitives.onAtBlue,
+            pressedContainerColor = NuvioPrimitives.atBlue,
+            pressedContentColor = NuvioPrimitives.onAtBlue
         ),
         contentPadding = PaddingValues(horizontal = tokens.facetChipPadding)
     ) {
@@ -812,7 +813,7 @@ private fun SheetRow(
     val tokens = marquee.stream
     val white = NuvioPrimitives.white
     val black = NuvioPrimitives.black
-    val shape = RoundedCornerShape(tokens.sheetRowRadius)
+    val shape = atCut(tokens.sheetRowRadius)
     var focused by remember { mutableStateOf(false) }
     val longPress = rememberMarqueeLongPress()
     Surface(
@@ -826,10 +827,10 @@ private fun SheetRow(
         colors = ClickableSurfaceDefaults.colors(
             containerColor = tokens.rowFill,
             contentColor = restingColor ?: if (selected) white else marquee.onImage2,
-            focusedContainerColor = white,
-            focusedContentColor = black,
-            pressedContainerColor = white,
-            pressedContentColor = black
+            focusedContainerColor = NuvioPrimitives.atBlue,
+            focusedContentColor = NuvioPrimitives.onAtBlue,
+            pressedContainerColor = NuvioPrimitives.atBlue,
+            pressedContentColor = NuvioPrimitives.onAtBlue
         ),
         scale = ClickableSurfaceDefaults.scale(focusedScale = 1f),
         border = ClickableSurfaceDefaults.border(

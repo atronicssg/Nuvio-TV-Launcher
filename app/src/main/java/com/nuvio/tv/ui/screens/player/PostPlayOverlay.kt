@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.screens.player
 
+import com.nuvio.tv.ui.theme.atCut
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.animateDpAsState
@@ -99,7 +100,7 @@ fun PostPlayOverlay(
     var cardFocused by remember { mutableStateOf(false) }
     val hairline = NuvioTheme.spacing.hairline
     val edge = remember(marquee.cardRadius, hairline, osd.postPlayCardHairline) {
-        Border(BorderStroke(hairline, osd.postPlayCardHairline), shape = RoundedCornerShape(marquee.cardRadius))
+        Border(BorderStroke(hairline, osd.postPlayCardHairline), shape = atCut(marquee.cardRadius))
     }
 
     val transition = updateTransition(targetState = mode, label = "PostPlayMode")
@@ -198,7 +199,7 @@ fun PreviousEpisodeSearchCard(
     // Keeps the last episode through the exit animation.
     var shown by remember { mutableStateOf(episode) }
     if (episode != null) shown = episode
-    val shape = RoundedCornerShape(marquee.cardRadius)
+    val shape = atCut(marquee.cardRadius)
     AnimatedVisibility(
         visible = episode != null,
         enter = PostPlayCardEnter,

@@ -1103,10 +1103,10 @@ private fun RecentSearchRow(
         colors = ClickableSurfaceDefaults.colors(
             containerColor = Color.Transparent,
             contentColor = if (icon == null) marquee.onImage2 else white,
-            focusedContainerColor = white,
-            focusedContentColor = black,
-            pressedContainerColor = white,
-            pressedContentColor = black
+            focusedContainerColor = NuvioPrimitives.atBlue,
+            focusedContentColor = NuvioPrimitives.onAtBlue,
+            pressedContainerColor = NuvioPrimitives.atBlue,
+            pressedContentColor = NuvioPrimitives.onAtBlue
         ),
         scale = ClickableSurfaceDefaults.scale(scale = 1f, focusedScale = 1f, pressedScale = 1f)
     ) {
@@ -1299,10 +1299,10 @@ private fun SearchInputField(
                     colors = IconButtonDefaults.colors(
                         containerColor = Color.Transparent,
                         contentColor = marquee.onImage2,
-                        focusedContainerColor = NuvioPrimitives.white,
-                        focusedContentColor = NuvioPrimitives.black,
-                        pressedContainerColor = NuvioPrimitives.white,
-                        pressedContentColor = NuvioPrimitives.black
+                        focusedContainerColor = NuvioPrimitives.atBlue,
+                        focusedContentColor = NuvioPrimitives.onAtBlue,
+                        pressedContainerColor = NuvioPrimitives.atBlue,
+                        pressedContentColor = NuvioPrimitives.onAtBlue
                     )
                 ) {
                     Icon(

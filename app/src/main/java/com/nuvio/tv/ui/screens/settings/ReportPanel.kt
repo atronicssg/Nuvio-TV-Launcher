@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.screens.settings
 
+import com.nuvio.tv.ui.theme.atCut
 import android.text.format.DateFormat
 import android.text.format.Formatter
 import androidx.compose.foundation.background
@@ -304,7 +305,7 @@ private fun ReportPartRow(part: ReportPart, summary: String, focusRequester: Foc
             Icon(
                 imageVector = part.icon,
                 contentDescription = null,
-                tint = if (focused) NuvioPrimitives.black else NuvioPrimitives.white,
+                tint = if (focused) NuvioPrimitives.onAtBlue else NuvioPrimitives.white,
                 modifier = Modifier.size(18.dp)
             )
         }
@@ -502,7 +503,7 @@ private fun ReportPartView(part: ReportPart, file: ReportFile, onBack: () -> Uni
         else -> stringResource(R.string.report_part_exact)
     }
     MarqueeVeilDialog(onDismissRequest = onBack, veil = NuvioPrimitives.black.copy(alpha = 0.82f), initialFocus = back) {
-        val shape = RoundedCornerShape(card.signInCardRadius)
+        val shape = atCut(card.signInCardRadius)
         Column(
             modifier = Modifier
                 .fillMaxSize()
@@ -574,7 +575,7 @@ private fun ReportPartView(part: ReportPart, file: ReportFile, onBack: () -> Uni
 /** `.s116lg`: the monospace box. */
 @Composable
 private fun Modifier.logBox(): Modifier {
-    val shape = RoundedCornerShape(10.dp)
+    val shape = atCut(10.dp)
     return this
         .fillMaxHeight()
         .background(NuvioPrimitives.black.copy(alpha = 0.45f), shape)
