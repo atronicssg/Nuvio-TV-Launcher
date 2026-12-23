@@ -318,6 +318,9 @@ private fun LazyListScope.detailItems(
     onToggleGroup: () -> Unit,
     entryFocus: FocusRequester?
 ) {
+    item(key = "layout_group_episodes") {
+        SettingsSectionLabel(text = stringResource(R.string.layout_detail_group_episodes))
+    }
     item(key = "layout_episode_overlay") {
         SettingsValueRow(
             title = stringResource(R.string.layout_episode_options_overlay),
@@ -351,6 +354,9 @@ private fun LazyListScope.detailItems(
             onClick = onOpenEpisodeRatings
         )
     }
+    item(key = "layout_group_trailers") {
+        SettingsSectionLabel(text = stringResource(R.string.layout_detail_group_trailers))
+    }
     item(key = "layout_detail_autoplay") {
         SettingsSwitchRow(
             title = stringResource(R.string.audio_autoplay_trailers),
@@ -381,29 +387,33 @@ private fun LazyListScope.detailItems(
             onCheckedChange = { onEvent(LayoutSettingsEvent.SetDetailPageTrailerButtonEnabled(it)) }
         )
     }
-    settingsAdvancedGroup(key = GROUP_DETAIL, count = 3, open = groupOpen, onToggle = onToggleGroup) {
+    item(key = "layout_group_metadata") {
+        SettingsSectionLabel(text = stringResource(R.string.layout_detail_group_metadata))
+    }
+    item(key = "layout_prefer_external_meta") {
+        SettingsSwitchRow(
+            title = stringResource(R.string.layout_prefer_external_meta),
+            subtitle = stringResource(R.string.layout_prefer_external_meta_sub),
+            checked = state.preferExternalMetaAddonDetail,
+            onCheckedChange = { onEvent(LayoutSettingsEvent.SetPreferExternalMetaAddonDetail(it)) }
+        )
+    }
+    item(key = "layout_full_release_date") {
+        SettingsSwitchRow(
+            title = stringResource(R.string.layout_show_full_release_date),
+            subtitle = stringResource(R.string.layout_show_full_release_date_sub),
+            checked = state.showFullReleaseDate,
+            onCheckedChange = { onEvent(LayoutSettingsEvent.SetShowFullReleaseDate(it)) }
+        )
+    }
+    // Ours only (not in the official app): stays behind Advanced.
+    settingsAdvancedGroup(key = GROUP_DETAIL, count = 1, open = groupOpen, onToggle = onToggleGroup) {
         item(key = "layout_imdb_trailers") {
             SettingsSwitchRow(
                 title = stringResource(R.string.layout_imdb_trailers),
                 subtitle = stringResource(R.string.layout_imdb_trailers_sub),
                 checked = state.imdbTrailersEnabled,
                 onCheckedChange = { onEvent(LayoutSettingsEvent.SetImdbTrailersEnabled(it)) }
-            )
-        }
-        item(key = "layout_prefer_external_meta") {
-            SettingsSwitchRow(
-                title = stringResource(R.string.layout_prefer_external_meta),
-                subtitle = stringResource(R.string.layout_prefer_external_meta_sub),
-                checked = state.preferExternalMetaAddonDetail,
-                onCheckedChange = { onEvent(LayoutSettingsEvent.SetPreferExternalMetaAddonDetail(it)) }
-            )
-        }
-        item(key = "layout_full_release_date") {
-            SettingsSwitchRow(
-                title = stringResource(R.string.layout_show_full_release_date),
-                subtitle = stringResource(R.string.layout_show_full_release_date_sub),
-                checked = state.showFullReleaseDate,
-                onCheckedChange = { onEvent(LayoutSettingsEvent.SetShowFullReleaseDate(it)) }
             )
         }
     }

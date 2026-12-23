@@ -4518,4 +4518,7 @@
     <string name="cast_detail_filter_all" translatable="false">All</string>
     <string name="layout_season_posters" translatable="false">Season posters</string>
     <string name="layout_season_posters_sub" translatable="false">Show a poster for each season instead of text tabs. Needs TMDB turned on.</string>
+    <string name="layout_detail_group_episodes" translatable="false">Episodes</string>
+    <string name="layout_detail_group_trailers" translatable="false">Trailers</string>
+    <string name="layout_detail_group_metadata" translatable="false">Metadata</string>
 </resources>
