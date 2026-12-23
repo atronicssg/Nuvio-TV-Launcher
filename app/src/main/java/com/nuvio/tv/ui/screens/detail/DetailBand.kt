@@ -81,14 +81,16 @@ internal fun rememberDetailBandGeometry(
     hasEpisodes: Boolean,
     hasChips: Boolean,
     hasSections: Boolean,
-    noBandFirstFrameHeight: Dp
+    noBandFirstFrameHeight: Dp,
+    /** Height of the season row when it is taller than the chips (season posters); null = chips. */
+    chipsHeight: Dp? = null
 ): DetailBandGeometry {
     val detail = NuvioTheme.marquee.detail
     val density = LocalDensity.current
     val screenHeight = with(density) { LocalContext.current.resources.displayMetrics.heightPixels.toDp() }
-    return remember(hasEpisodes, hasChips, hasSections, noBandFirstFrameHeight, screenHeight, density, detail) {
+    return remember(hasEpisodes, hasChips, hasSections, noBandFirstFrameHeight, chipsHeight, screenHeight, density, detail) {
         val firstFrame = if (hasEpisodes || hasSections) detail.bandFirstFrameTop else noBandFirstFrameHeight
-        val chips = if (hasChips) detail.chipHeight + detail.chipsToCards else 0.dp
+        val chips = if (hasChips) (chipsHeight ?: detail.chipHeight) + detail.chipsToCards else 0.dp
         val episodesHeight = detail.bandBottomInset + detail.cardHeight + chips
         val sectionsHeight = detail.bandBottomInset + detail.sectionContentHeight +
             detail.sectionTabsToContent + detail.sectionTabsHeight

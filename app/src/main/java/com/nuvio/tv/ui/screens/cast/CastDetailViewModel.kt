@@ -138,7 +138,9 @@ class CastDetailViewModel @Inject constructor(
     private fun buildPage(detail: PersonDetail, landscape: Boolean): PersonPage = personPage(
         person = detail,
         department = department,
-        landscape = landscape,
+        // Credits are shown as portrait posters whatever the Home Card shape is: a landscape frame
+        // crops a poster badly (and a backdrop is the wrong picture for a filmography).
+        landscape = false,
         today = LocalDate.now(),
         formatDate = ::formatShortDate,
         copy = resourceCopy

@@ -107,8 +107,11 @@ internal fun resolveSeasonPosters(meta: Meta, seasons: List<Int>, tmdb: Map<Int,
     return posters.takeIf { it.isNotEmpty() }
 }
 
-private val SEASON_POSTER_WIDTH = 92.dp
-private val SEASON_POSTER_HEIGHT = 138.dp
+private val SEASON_POSTER_WIDTH = 72.dp
+private val SEASON_POSTER_HEIGHT = 108.dp
+
+/** The season poster row: poster + gap + one label line; the band geometry reserves this. */
+internal val SEASON_POSTER_BLOCK_HEIGHT = SEASON_POSTER_HEIGHT + 30.dp
 
 /** "Season 2", or "Specials" for season 0. */
 @Composable
@@ -239,7 +242,7 @@ private fun SeasonPosterChip(
     // Decoded at about its size (2x): a row of these stays small in memory on a 2 GB TV.
     val request = remember(posterUrl) {
         posterUrl?.let {
-            coil3.request.ImageRequest.Builder(context).data(it).size(184, 276).build()
+            coil3.request.ImageRequest.Builder(context).data(it).size(144, 216).build()
         }
     }
     androidx.compose.foundation.layout.Column(horizontalAlignment = Alignment.CenterHorizontally) {

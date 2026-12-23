@@ -899,16 +899,36 @@ private fun MetaDetailsContent(
         }
     }
     val sectionTabRequesters = remember { DetailSection.entries.associateWith { FocusRequester() } }
-    var activeSection by rememberSaveable(meta.id) { mutableStateOf(DetailSection.CAST) }
+    // Three groups, each its own band with its own tab strip: Cast + Ratings + Studios, Trailers, Collection + More like this.
+    val sectionGroups = remember(sectionTabs) {
+        listOf(
+            listOf(DetailSection.CAST, DetailSection.RATINGS, DetailSection.COMPANIES),
+            listOf(DetailSection.TRAILERS),
+            listOf(DetailSection.COLLECTION, DetailSection.MORE_LIKE_THIS)
+        ).map { group -> group.mapNotNull { section -> sectionTabs.firstOrNull { it.section == section } } }
+            .filter { it.isNotEmpty() }
+    }
+    var selectedSectionNames by rememberSaveable(meta.id) { mutableStateOf(listOf<String>()) }
+    val focusedSectionGroup = remember { mutableIntStateOf(0) }
 
     // ---- Bands + scrolled state (Marquee spec §Screens "Detail as decided at the U2 slice") ----
     val showSeasonTabs = isSeries && seasons.isNotEmpty() && !(seasons.size == 1 && meta.apiType.equals("other", ignoreCase = true))
     val showEpisodesRow = isSeries && seasons.isNotEmpty()
     val showSections = sectionTabs.isNotEmpty()
     val sectionsItemIndex = 1 + (if (showSeasonTabs) 1 else 0) + (if (showEpisodesRow) 1 else 0)
+    val seasonPosters = remember(seasonPostersEnabled, meta, seasons, tmdbSeasonPosters) {
+        if (!seasonPostersEnabled) {
+            null
+        } else {
+            resolveSeasonPosters(meta, seasons, tmdbSeasonPosters)?.let { found ->
+                seasons.associateWith { season -> found[season] ?: meta.poster }
+            }
+        }
+    }
     val bandGeometry = rememberDetailBandGeometry(
         hasEpisodes = showEpisodesRow,
         hasChips = showSeasonTabs,
+        chipsHeight = if (seasonPosters != null) SEASON_POSTER_BLOCK_HEIGHT else null,
         hasSections = showSections,
         noBandFirstFrameHeight = DETAIL_FIRST_FRAME_HEIGHT
     )
@@ -928,10 +948,10 @@ private fun MetaDetailsContent(
     // Focus entering a band anchors it (band items opt out of bring-into-view): the episodes
     // band's first item (list item 1) goes to episodesTopPx, the section band to sectionsTopPx.
     LaunchedEffect(listState, bandGeometry, sectionsItemIndex) {
-        snapshotFlow { bandFocus.value?.inSections }.collectLatest { inSections ->
+        snapshotFlow { bandFocus.value?.inSections to focusedSectionGroup.intValue }.collectLatest { (inSections, group) ->
             when (inSections) {
                 false -> listState.animateScrollToItem(1, -bandGeometry.episodesTopPx)
-                true -> listState.animateScrollToItem(sectionsItemIndex, -bandGeometry.sectionsTopPx)
+                true -> listState.animateScrollToItem(sectionsItemIndex + group, -bandGeometry.sectionsTopPx)
                 null -> Unit
             }
         }
@@ -1155,12 +1175,20 @@ private fun MetaDetailsContent(
     val sectionsUpTarget: () -> FocusRequester = remember(episodeFocusTarget, showSeasonTabs) {
         { episodeFocusTarget() ?: if (showSeasonTabs) selectedSeasonFocusRequester else heroPlayFocusRequester }
     }
-    // The section shown: the active one while it has a tab, else the first tab.
-    fun shownSection(): DetailSection? =
-        activeSection.takeIf { section -> sectionTabs.any { it.section == section } } ?: sectionTabs.firstOrNull()?.section
-    // Down from the episodes band: the shown section's tab (read when focus moves).
-    val selectedTabTarget: () -> FocusRequester? = remember(sectionTabs, sectionTabRequesters) {
-        { shownSection()?.let { sectionTabRequesters.getValue(it) } }
+    // The section shown in a group: its selected one while it has a tab, else the group's first tab.
+    fun shownSection(group: Int): DetailSection? {
+        val tabs = sectionGroups.getOrNull(group) ?: return null
+        return tabs.firstOrNull { it.section.name in selectedSectionNames }?.section ?: tabs.firstOrNull()?.section
+    }
+    fun selectSection(section: DetailSection) {
+        val group = sectionGroups.firstOrNull { tabs -> tabs.any { it.section == section } } ?: return
+        if (group.firstOrNull { it.section.name in selectedSectionNames }?.section == section) return
+        selectedSectionNames = selectedSectionNames.filter { name -> group.none { it.section.name == name } } + section.name
+    }
+    fun groupOf(section: DetailSection): Int = sectionGroups.indexOfFirst { tabs -> tabs.any { it.section == section } }
+    // Down from the episodes band: the first group's shown tab (read when focus moves).
+    val selectedTabTarget: () -> FocusRequester? = remember(sectionGroups, sectionTabRequesters) {
+        { shownSection(0)?.let { sectionTabRequesters.getValue(it) } }
     }
 
     // Select the restore target's section when restoring focus after navigation.
@@ -1173,7 +1201,7 @@ private fun MetaDetailsContent(
             RestoreTarget.COMPANY_OR_NETWORK -> DetailSection.COMPANIES
             else -> null
         } ?: return@LaunchedEffect
-        if (sectionTabs.any { it.section == target }) activeSection = target
+        if (sectionTabs.any { it.section == target }) selectSection(target)
     }
 
     // Stable hero play callback
@@ -1364,15 +1392,6 @@ private fun MetaDetailsContent(
                             .graphicsLayer { alpha = if (sectionsFocused.value) 0f else 1f }
                             .padding(bottom = detailTokens.chipsToCards)
                     ) {
-                        val seasonPosters = remember(seasonPostersEnabled, meta, seasons, tmdbSeasonPosters) {
-                            if (!seasonPostersEnabled) {
-                                null
-                            } else {
-                                resolveSeasonPosters(meta, seasons, tmdbSeasonPosters)?.let { found ->
-                                    seasons.associateWith { season -> found[season] ?: meta.poster }
-                                }
-                            }
-                        }
                         SeasonChips(
                             seasons = seasons,
                             posters = seasonPosters,
@@ -1461,24 +1480,29 @@ private fun MetaDetailsContent(
                 }
             }
 
-            // Section band: one tab strip (Cast · More like this · Ratings · Trailers · Collection ·
-            // Studios/Network, each only with content) over the selected section. Anchored on focus
+            // Section bands: up to three, each with its own tab strip (Cast/Studios, Trailers, Collection/More like this) over its selected section. Anchored on focus
             // like the episodes band; the block follows the focused item.
             if (showSections) {
-                item(key = "sections", contentType = "sections") {
-                    val selectedSection = checkNotNull(shownSection())
+                sectionGroups.forEachIndexed { groupIndex, groupTabs ->
+                item(key = "sections_$groupIndex", contentType = "sections") {
+                    val selectedSection = checkNotNull(shownSection(groupIndex))
                     DetailSectionsBand(
-                        tabs = sectionTabs,
+                        tabs = groupTabs,
                         selected = selectedSection,
                         tabRequesters = sectionTabRequesters,
-                        upTarget = sectionsUpTarget,
-                        onSelect = { activeSection = it },
+                        upTarget = if (groupIndex == 0) {
+                            sectionsUpTarget
+                        } else {
+                            { shownSection(groupIndex - 1)?.let { sectionTabRequesters.getValue(it) } ?: sectionsUpTarget() }
+                        },
+                        onSelect = { selectSection(it) },
                         onTabFocused = { bandFocus.value = DetailBandFocus.Title },
                         trailingLabel = moreLikeThisSourceLabel?.takeIf { selectedSection == DetailSection.MORE_LIKE_THIS },
                         modifier = Modifier
                             .noPageScrollOnFocus()
                             .onFocusChanged {
-                                if (!it.hasFocus && bandFocus.value?.inSections == true) bandFocus.value = null
+                                if (it.hasFocus) focusedSectionGroup.intValue = groupIndex
+                                else if (bandFocus.value?.inSections == true && focusedSectionGroup.intValue == groupIndex) bandFocus.value = null
                             }
                     ) { section ->
                         val tabRequester = sectionTabRequesters.getValue(section)
@@ -1605,6 +1629,7 @@ private fun MetaDetailsContent(
                         }
                     }
                 }
+                }
             }
         }
 
@@ -1719,9 +1744,9 @@ private fun MetaDetailsContent(
                 onOpenCollection = if (sectionTabs.any { it.section == DetailSection.COLLECTION }) {
                     {
                         showAbout = false
-                        activeSection = DetailSection.COLLECTION
+                        selectSection(DetailSection.COLLECTION)
                         coroutineScope.launch {
-                            listState.animateScrollToItem(sectionsItemIndex, -bandGeometry.sectionsTopPx)
+                            listState.animateScrollToItem(sectionsItemIndex + groupOf(DetailSection.COLLECTION).coerceAtLeast(0), -bandGeometry.sectionsTopPx)
                             sectionTabRequesters.getValue(DetailSection.COLLECTION).requestFocusAfterFrames()
                         }
                     }
