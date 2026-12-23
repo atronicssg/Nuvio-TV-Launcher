@@ -71,9 +71,8 @@ class CastDetailViewModel @Inject constructor(
         override fun asRole(roles: String) = res.getString(R.string.cast_role_as, roles)
         override fun episodes(count: Int) = res.getQuantityString(R.plurals.cast_episode_count_short, count, count)
         override fun type(series: Boolean) = res.getString(if (series) R.string.type_series else R.string.type_movie)
-        override fun filterAll() = res.getString(R.string.cast_detail_filter_all)
-        override fun filterMovies() = res.getString(R.string.type_movies)
-        override fun filterSeries() = res.getString(R.string.type_series_plural)
+        override fun filterPopular() = res.getString(R.string.cast_detail_popular)
+        override fun filterLatest() = res.getString(R.string.cast_detail_latest)
     }
 
     // The page rebuilds when Card shape changes (the cards carry their art); off the main thread,
@@ -118,10 +117,10 @@ class CastDetailViewModel @Inject constructor(
             tmdbApiKeys.awaitKey { load.value = PersonLoad.NoKey }
             load.value = PersonLoad.Loading
             load.value = try {
-                val detail = tmdbMetadataService.fetchPersonDetail(
-                    personId = personId,
-                    language = tmdbSettingsDataStore.settings.first().language
-                )
+                val language = tmdbSettingsDataStore.settings.first().language
+                // An addon cast member without a TMDB id arrives as 0: find the person by name.
+                val id = if (personId > 0) personId else tmdbMetadataService.findPersonId(personName, language)
+                val detail = id?.let { tmdbMetadataService.fetchPersonDetail(personId = it, language = language) }
                 if (detail != null) {
                     // Spec 117 P6: the content filter's one-shot gate over every department.
                     PersonLoad.Loaded(contentFilter.open()?.let { detail.filteredBy(it) } ?: detail)

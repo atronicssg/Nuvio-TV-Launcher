@@ -224,6 +224,15 @@ interface TmdbApi {
         @Query("page") page: Int = 1
     ): Response<TmdbListDetailsResponse>
 
+    @GET("search/person")
+    suspend fun searchPeople(
+        @Query("api_key") apiKey: String,
+        @Query("query") query: String,
+        @Query("language") language: String? = null,
+        @Query("page") page: Int = 1,
+        @Query("include_adult") includeAdult: Boolean = false
+    ): Response<TmdbPersonSearchResponse>
+
     @GET("search/company")
     suspend fun searchCompanies(
         @Query("api_key") apiKey: String,
@@ -551,6 +560,18 @@ data class TmdbListItem(
 )
 
 @Serializable
+data class TmdbPersonSearchResponse(
+    @SerialName("results") val results: List<TmdbPersonSearchResult>? = null
+)
+
+@Serializable
+data class TmdbPersonSearchResult(
+    @SerialName("id") val id: Int,
+    @SerialName("name") val name: String? = null,
+    @SerialName("popularity") val popularity: Double? = null
+)
+
+@Serializable
 data class TmdbCompanySearchResponse(
     @SerialName("page") val page: Int? = null,
     @SerialName("results") val results: List<TmdbCompanySearchResult>? = null,
@@ -658,7 +679,8 @@ data class TmdbPersonCreditCast(
     @SerialName("vote_count") val voteCount: Int? = null,
     @SerialName("overview") val overview: String? = null,
     @SerialName("genre_ids") val genreIds: List<Int>? = null,
-    @SerialName("adult") val adult: Boolean? = null
+    @SerialName("adult") val adult: Boolean? = null,
+    @SerialName("popularity") val popularity: Double? = null
 )
 
 @Serializable
@@ -678,7 +700,8 @@ data class TmdbPersonCreditCrew(
     @SerialName("vote_count") val voteCount: Int? = null,
     @SerialName("overview") val overview: String? = null,
     @SerialName("genre_ids") val genreIds: List<Int>? = null,
-    @SerialName("adult") val adult: Boolean? = null
+    @SerialName("adult") val adult: Boolean? = null,
+    @SerialName("popularity") val popularity: Double? = null
 )
 
 @Serializable

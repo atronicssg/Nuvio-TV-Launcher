@@ -37,5 +37,7 @@ data class PersonCredit(
     val roles: List<String>,
     val episodeCount: Int?,
     /** TMDB release or first-air date (yyyy-MM-dd), or null. */
-    val date: String?
+    val date: String?,
+    /** TMDB popularity of the title; 0 when unknown. */
+    val popularity: Float = 0f
 )

@@ -4515,7 +4515,8 @@
     <string name="layout_episode_options_overlay_artwork_desc" translatable="false">Full-screen layout with the episode artwork.</string>
     <string name="layout_episode_options_overlay_blur" translatable="false">Blur</string>
     <string name="layout_episode_options_overlay_blur_desc" translatable="false">Full-screen layout with blurred episode artwork.</string>
-    <string name="cast_detail_filter_all" translatable="false">All</string>
+    <string name="cast_detail_popular" translatable="false">Popular</string>
+    <string name="cast_detail_latest" translatable="false">Latest</string>
     <string name="layout_season_posters" translatable="false">Season posters</string>
     <string name="layout_season_posters_sub" translatable="false">Show a poster for each season instead of text tabs. Needs TMDB turned on.</string>
     <string name="layout_detail_group_episodes" translatable="false">Episodes</string>

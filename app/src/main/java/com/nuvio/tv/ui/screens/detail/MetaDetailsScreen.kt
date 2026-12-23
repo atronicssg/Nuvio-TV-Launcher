@@ -1501,8 +1501,8 @@ private fun MetaDetailsContent(
                                         markRestore(RestoreTarget.CAST_MEMBER, castPersonId = id)
                                         onNavigateToCastDetail(id, member.name, personPageDepartment(member.character), meta.name, strCast)
                                     } else if (member.name.isNotBlank()) {
-                                        // Addon cast without a TMDB id has no cast page; search by name.
-                                        onNavigateToSearch(member.name.trim())
+                                        // No TMDB id: the cast page looks the person up by name (id 0).
+                                        onNavigateToCastDetail(0, member.name.trim(), personPageDepartment(member.character), meta.name, strCast)
                                     }
                                 }
                             )

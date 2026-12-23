@@ -1108,6 +1108,22 @@ class TmdbMetadataService(
     }
 
     /** A person and every credited department (29/Q2: no cast-OR-crew pick; the page chooses the first tab). */
+    /** TMDB's best match for a person's name (an exact name wins), or null; for cast without a TMDB id. */
+    suspend fun findPersonId(name: String, language: String = "en"): Int? =
+        withContext(ioDispatcher) {
+            val query = name.trim().takeIf { it.isNotEmpty() } ?: return@withContext null
+            try {
+                val results = tmdbApi.searchPeople(apiKeys.key(), query, normalizeTmdbLanguage(language))
+                    .body()?.results.orEmpty()
+                (results.firstOrNull { it.name?.trim().equals(query, ignoreCase = true) } ?: results.firstOrNull())?.id
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                Log.e(TAG, "Person search failed: ${e.message}", e)
+                null
+            }
+        }
+
     suspend fun fetchPersonDetail(
         personId: Int,
         language: String = "en"
@@ -1229,7 +1245,8 @@ class TmdbMetadataService(
             ),
             roles = sameTitle.mapNotNull { it.role?.trim()?.takeIf(String::isNotEmpty) }.distinct(),
             episodeCount = sameTitle.mapNotNull { it.episodeCount }.maxOrNull(),
-            date = date
+            date = date,
+            popularity = sameTitle.mapNotNull { it.popularity }.maxOrNull()?.toFloat() ?: 0f
         )
     }
 }
@@ -1264,7 +1281,8 @@ private class RawPersonCredit(
     val role: String?,
     val episodeCount: Int?,
     val genreIds: List<Int>?,
-    val adult: Boolean?
+    val adult: Boolean?,
+    val popularity: Double? = null
 ) {
     val isTitleCredit: Boolean
         get() = mediaType == TmdbEntityMediaType.MOVIE.value || mediaType == TmdbEntityMediaType.TV.value
@@ -1274,7 +1292,8 @@ private fun TmdbPersonCreditCast.toRawPersonCredit() = RawPersonCredit(
     id = id, title = title, name = name, mediaType = mediaType, posterPath = posterPath?.takeIf { it.isNotBlank() },
     backdropPath = backdropPath, releaseDate = releaseDate, firstAirDate = firstAirDate,
     voteAverage = voteAverage, overview = overview, department = ACTING_DEPARTMENT,
-    role = character, episodeCount = episodeCount, genreIds = genreIds, adult = adult
+    role = character, episodeCount = episodeCount, genreIds = genreIds, adult = adult,
+    popularity = popularity
 )
 
 private fun TmdbPersonCreditCrew.toRawPersonCredit() = RawPersonCredit(
@@ -1282,7 +1301,8 @@ private fun TmdbPersonCreditCrew.toRawPersonCredit() = RawPersonCredit(
     backdropPath = backdropPath, releaseDate = releaseDate, firstAirDate = firstAirDate,
     voteAverage = voteAverage, overview = overview,
     department = department?.trim()?.takeIf { it.isNotEmpty() } ?: CREW_DEPARTMENT_FALLBACK,
-    role = job, episodeCount = episodeCount, genreIds = genreIds, adult = adult
+    role = job, episodeCount = episodeCount, genreIds = genreIds, adult = adult,
+    popularity = popularity
 )
 
 /** TMDB's catch-all crew department, used when a crew credit names none. */

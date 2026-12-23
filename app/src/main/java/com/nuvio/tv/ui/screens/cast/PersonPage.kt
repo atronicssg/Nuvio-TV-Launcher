@@ -81,9 +81,8 @@ internal interface PersonCopy {
     fun asRole(roles: String): String
     fun episodes(count: Int): String
     fun type(series: Boolean): String
-    fun filterAll(): String = "All"
-    fun filterMovies(): String = "Movies"
-    fun filterSeries(): String = "Series"
+    fun filterPopular(): String = "Popular"
+    fun filterLatest(): String = "Latest"
 }
 
 private const val SEPARATOR = " \u00B7 "
@@ -127,9 +126,8 @@ internal fun personPage(
 }
 
 /**
- * The official app's filmography: the main department's credits (newest first, as TMDB gave them)
- * under All / Movies / Series, the filters only when there are both movies and series. One kind
- * only: a single tab named for the department.
+ * The official app's person page: the main department's credits as two tabs, Popular (TMDB
+ * popularity) and Latest (newest first, upcoming included). Both hold the same titles.
  */
 internal fun filmographyTabs(
     main: PersonDepartment?,
@@ -138,13 +136,9 @@ internal fun filmographyTabs(
 ): List<PersonTab> {
     if (main == null) return emptyList()
     val cards = main.credits.map { personCreditCard(it, main.name, landscape, copy) }
-    val series = cards.filter { isSeriesType(it.credit.preview.apiType) }
-    val movies = cards.filterNot { isSeriesType(it.credit.preview.apiType) }
-    if (series.isEmpty() || movies.isEmpty()) return listOf(PersonTab(main.name, cards))
     return listOf(
-        PersonTab(copy.filterAll(), cards),
-        PersonTab(copy.filterMovies(), movies),
-        PersonTab(copy.filterSeries(), series)
+        PersonTab(copy.filterPopular(), cards.sortedByDescending { it.credit.popularity }),
+        PersonTab(copy.filterLatest(), cards)
     )
 }
 
