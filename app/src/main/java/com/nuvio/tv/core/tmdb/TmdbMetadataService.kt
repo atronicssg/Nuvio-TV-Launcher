@@ -1156,7 +1156,7 @@ class TmdbMetadataService(
                         .map { it.trim() }
                         .filter { it.isNotEmpty() && it != name }
                         .distinct(),
-                    departments = personDepartments(allCredits),
+                    departments = personDepartments(allCredits, person.knownForDepartment),
                     creditsWithoutPoster = allCredits
                         .filter { it.isTitleCredit && it.posterPath == null }
                         .distinctBy { it.mediaType to it.id }
@@ -1177,9 +1177,9 @@ class TmdbMetadataService(
      * posterless credits dropped, one entry per title (type + id) per department with its roles
      * joined, newest first (upcoming kept, 29/Q5), undated last, then best-rated.
      */
-    private fun personDepartments(credits: List<RawPersonCredit>): List<PersonDepartment> =
+    private fun personDepartments(credits: List<RawPersonCredit>, knownFor: String?): List<PersonDepartment> =
         credits
-            .filter { it.isTitleCredit && it.posterPath != null }
+            .filter { it.isTitleCredit && it.posterPath != null && !it.isTalkShowGuestAppearance() }
             .groupBy { it.department }
             .map { (department, departmentCredits) ->
                 PersonDepartment(
@@ -1195,7 +1195,12 @@ class TmdbMetadataService(
                 )
             }
             .filter { it.credits.isNotEmpty() }
-            .sortedWith(compareByDescending<PersonDepartment> { it.credits.size }.thenBy { it.name })
+            .sortedWith(
+                // The person's known-for department leads (as in the official app), then the biggest.
+                compareByDescending<PersonDepartment> { it.name.equals(knownFor?.trim(), ignoreCase = true) }
+                    .thenByDescending { it.credits.size }
+                    .thenBy { it.name }
+            )
 
     /** One title's credits within a department (several characters or jobs) as one [PersonCredit]. */
     private fun mergePersonCredits(sameTitle: List<RawPersonCredit>): PersonCredit? {
@@ -1227,6 +1232,16 @@ class TmdbMetadataService(
             date = date
         )
     }
+}
+
+private const val TMDB_TALK_GENRE_ID = 10767
+private val TALK_SHOW_HOST_CHARACTER_REGEX = Regex("\\b(co-?)?host(s|ess)?\\b", RegexOption.IGNORE_CASE)
+
+/** A cast credit on a talk show where the person only appeared as a guest (hosts are kept). */
+private fun RawPersonCredit.isTalkShowGuestAppearance(): Boolean {
+    if (department != ACTING_DEPARTMENT || mediaType != TmdbEntityMediaType.TV.value) return false
+    if (genreIds.orEmpty().none { it == TMDB_TALK_GENRE_ID }) return false
+    return role?.let { TALK_SHOW_HOST_CHARACTER_REGEX.containsMatchIn(it) } != true
 }
 
 /** TMDB department name given to cast credits. */
