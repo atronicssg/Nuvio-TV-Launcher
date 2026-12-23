@@ -98,13 +98,10 @@ internal fun episodeRowInitialIndex(
     else -> 0
 }.coerceAtLeast(0)
 
-/** The poster of each season that has one: an addon's (on the episodes or the meta), else TMDB's; null when none has. */
+/** The TMDB poster of each season that has one; null when none has. */
 internal fun resolveSeasonPosters(meta: Meta, seasons: List<Int>, tmdb: Map<Int, String> = emptyMap()): Map<Int, String>? {
     val posters = seasons.mapNotNull { season ->
-        val poster = meta.videos.firstNotNullOfOrNull { video ->
-            video.seasonPoster?.takeIf { video.season == season && it.isNotBlank() }
-        } ?: meta.seasonPosters[season]?.takeIf { it.isNotBlank() }
-            ?: tmdb[season]?.takeIf { it.isNotBlank() }
+        val poster = tmdb[season]?.takeIf { it.isNotBlank() }
         poster?.let { season to it }
     }.toMap()
     return posters.takeIf { it.isNotEmpty() }
