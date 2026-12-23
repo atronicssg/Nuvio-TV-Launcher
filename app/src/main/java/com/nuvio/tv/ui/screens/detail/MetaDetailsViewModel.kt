@@ -846,6 +846,28 @@ class MetaDetailsViewModel @Inject constructor(
     private var seasonPostersJob: Job? = null
 
     /** Behind the layout switch and the TMDB master flag; a series only; one request (see the service). */
+    private var tmdbCastJob: Job? = null
+
+    /** Addon cast without photos or TMDB ids (Cinemeta gives names only): fetch TMDB's cast for the title. */
+    private fun loadTmdbCastAsync(meta: Meta) {
+        tmdbCastJob?.cancel()
+        val needed = meta.castMembers.isEmpty() || meta.castMembers.any { it.photo.isNullOrBlank() || it.tmdbId == null }
+        if (!needed) return
+        tmdbCastJob = viewModelScope.launch {
+            val language = tmdbSettingsDataStore.settings.first().language
+            val tmdbId = resolveTmdbIdFor(meta)?.takeIf { it.isNotBlank() } ?: return@launch
+            val enrichment = tmdbMetadataService.fetchEnrichment(
+                tmdbId = tmdbId,
+                contentType = resolveTmdbContentType(meta),
+                language = language
+            ) ?: return@launch
+            if (enrichment.castMembers.isEmpty()) return@launch
+            _uiState.update { state ->
+                if (state.meta == null || state.meta.id == meta.id) state.copy(tmdbCast = enrichment.castMembers) else state
+            }
+        }
+    }
+
     private fun loadSeasonPostersAsync(meta: Meta) {
         seasonPostersJob?.cancel()
         if (resolveTmdbContentType(meta) != ContentType.SERIES) return
@@ -1248,6 +1270,7 @@ class MetaDetailsViewModel @Inject constructor(
         // limit there is no More like this (Spec 64 D11: TMDB titles carry no US rating).
         if (ratingLimit == null) loadMoreLikeThisAsync(meta)
         loadSeasonPostersAsync(meta)
+        loadTmdbCastAsync(meta)
         // Render-raw-first (0.8.4-nt1): paint the meta NOW so the details screen
         // appears immediately; applyMeta below re-publishes it and runs the side
         // effects once.

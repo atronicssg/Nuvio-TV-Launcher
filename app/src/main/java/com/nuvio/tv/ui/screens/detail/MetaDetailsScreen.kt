@@ -369,6 +369,7 @@ fun MetaDetailsScreen(
                     episodeOptionsOverlayStyle = uiState.episodeOptionsOverlayStyle,
                     seasonPostersEnabled = uiState.seasonPostersEnabled,
                     tmdbSeasonPosters = uiState.tmdbSeasonPosters,
+                    tmdbCast = uiState.tmdbCast,
                     showFullReleaseDate = uiState.showFullReleaseDate,
                     overallRatingsVisibility = uiState.overallRatingsVisibility,
                     detailImdbRatingsVisibility = uiState.detailImdbRatingsVisibility,
@@ -741,6 +742,7 @@ private fun MetaDetailsContent(
     episodeOptionsOverlayStyle: EpisodeOptionsOverlayStyle,
     seasonPostersEnabled: Boolean,
     tmdbSeasonPosters: Map<Int, String>,
+    tmdbCast: List<MetaCastMember>,
     showFullReleaseDate: Boolean,
     mdbList: DetailMdbListUi = DetailMdbListUi(),
     mdbListRatings: DetailMdbListRatingsUi = DetailMdbListRatingsUi(),
@@ -838,12 +840,13 @@ private fun MetaDetailsContent(
     val nestedPrefetchStrategy = remember { LazyListPrefetchStrategy(nestedPrefetchItemCount = 2) }
     val listState = rememberLazyListState(prefetchStrategy = nestedPrefetchStrategy)
     // ---- Section band content (tab per section with content) ----
-    val castMembersToShow = remember(meta.castMembers, meta.cast) {
-        if (meta.castMembers.isNotEmpty()) {
+    val castMembersToShow = remember(meta.castMembers, meta.cast, tmdbCast) {
+        val base = if (meta.castMembers.isNotEmpty()) {
             meta.castMembers
         } else {
             meta.cast.map { name -> MetaCastMember(name = name) }
         }
+        mergeTmdbCast(base, tmdbCast)
     }
     // Lead credits (creators, else directors, else writers) lead the cast row, as built.
     val directorWriterMembers = remember(castMembersToShow) {
@@ -1886,4 +1889,28 @@ private class NoPageScrollNode : Modifier.Node(), BringIntoViewModifierNode, Lay
             if (isAttached && placed && childCoordinates.isAttached && boundsProvider() != null) Rect.Zero else null
         }
     }
+}
+
+/**
+ * The addon's cast with TMDB's photos and ids filled in by name. When the addon has no photos at
+ * all (names only), TMDB's billing-order cast follows the addon's lead credits (director, writer,
+ * creator), so the row shows portraits like the official app.
+ */
+internal fun mergeTmdbCast(base: List<MetaCastMember>, tmdb: List<MetaCastMember>): List<MetaCastMember> {
+    if (tmdb.isEmpty()) return base
+    fun key(name: String) = name.trim().lowercase()
+    val byName = tmdb.associateBy { key(it.name) }
+    val enriched = base.map { member ->
+        val match = byName[key(member.name)] ?: return@map member
+        member.copy(
+            photo = member.photo?.takeIf { it.isNotBlank() } ?: match.photo,
+            tmdbId = member.tmdbId ?: match.tmdbId,
+            character = member.character?.takeIf { it.isNotBlank() } ?: match.character
+        )
+    }
+    if (base.any { !it.photo.isNullOrBlank() }) return enriched
+    val leadRoles = setOf("director", "writer", "creator")
+    val leads = enriched.filter { it.character?.trim()?.lowercase() in leadRoles }
+    val leadNames = leads.map { key(it.name) }.toSet()
+    return leads + tmdb.filter { key(it.name) !in leadNames }.take(30)
 }

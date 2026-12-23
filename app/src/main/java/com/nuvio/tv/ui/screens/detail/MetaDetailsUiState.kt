@@ -63,6 +63,8 @@ data class MetaDetailsUiState(
     val seasonPostersEnabled: Boolean = false,
     /** Season posters from TMDB (addon-supplied ones win); empty until fetched or when off. */
     val tmdbSeasonPosters: Map<Int, String> = emptyMap(),
+    /** TMDB cast (photos, ids) for a title whose addon gave names only; merged at render time. */
+    val tmdbCast: List<com.nuvio.tv.domain.model.MetaCastMember> = emptyList(),
     val overallRatingsVisibility: HomeImdbRatingsVisibility = HomeImdbRatingsVisibility.SHOW_ALL,
     val detailImdbRatingsVisibility: DetailImdbRatingsVisibility = DetailImdbRatingsVisibility.SHOW_ALL,
     val showFullReleaseDate: Boolean = true,
