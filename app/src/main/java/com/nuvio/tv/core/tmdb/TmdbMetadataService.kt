@@ -508,6 +508,40 @@ class TmdbMetadataService(
      * app reads every season's full episode list for this; the show's `seasons` list already has the
      * posters). Empty on any failure and not cached then, so it fills once the request can succeed.
      */
+    private val castCache = ConcurrentHashMap<String, List<MetaCastMember>>()
+
+    /** Just the top-billed cast (one small request, max 30), for the detail cast row's photos. */
+    suspend fun fetchCastMembers(tmdbId: String, isTv: Boolean, language: String = "en"): List<MetaCastMember> =
+        withContext(ioDispatcher) {
+            val normalizedLanguage = normalizeTmdbLanguage(language)
+            val cacheKey = "$tmdbId:$isTv:$normalizedLanguage"
+            castCache[cacheKey]?.let { return@withContext it }
+            val numericId = tmdbId.toIntOrNull() ?: return@withContext emptyList()
+            try {
+                val response = if (isTv) {
+                    tmdbApi.getTvCredits(numericId, apiKeys.key(), normalizedLanguage)
+                } else {
+                    tmdbApi.getMovieCredits(numericId, apiKeys.key(), normalizedLanguage)
+                }
+                val members = response.body()?.cast.orEmpty().take(30).mapNotNull { member ->
+                    val name = member.name?.trim()?.takeIf { it.isNotBlank() } ?: return@mapNotNull null
+                    MetaCastMember(
+                        name = name,
+                        character = member.character?.takeIf { it.isNotBlank() },
+                        photo = tmdbImageUrl(member.profilePath, "w185"),
+                        tmdbId = member.id
+                    )
+                }
+                if (members.isNotEmpty()) castCache[cacheKey] = members
+                members
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                Log.w(TAG, "Failed to fetch cast for $tmdbId: ${e.message}")
+                emptyList()
+            }
+        }
+
     suspend fun fetchSeasonPosters(tmdbId: String, language: String = "en"): Map<Int, String> =
         withContext(ioDispatcher) {
             val normalizedLanguage = normalizeTmdbLanguage(language)

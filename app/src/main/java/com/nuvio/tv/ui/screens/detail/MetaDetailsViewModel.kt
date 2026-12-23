@@ -856,14 +856,14 @@ class MetaDetailsViewModel @Inject constructor(
         tmdbCastJob = viewModelScope.launch {
             val language = tmdbSettingsDataStore.settings.first().language
             val tmdbId = resolveTmdbIdFor(meta)?.takeIf { it.isNotBlank() } ?: return@launch
-            val enrichment = tmdbMetadataService.fetchEnrichment(
+            val members = tmdbMetadataService.fetchCastMembers(
                 tmdbId = tmdbId,
-                contentType = resolveTmdbContentType(meta),
+                isTv = resolveTmdbContentType(meta) == ContentType.SERIES,
                 language = language
-            ) ?: return@launch
-            if (enrichment.castMembers.isEmpty()) return@launch
+            )
+            if (members.isEmpty()) return@launch
             _uiState.update { state ->
-                if (state.meta == null || state.meta.id == meta.id) state.copy(tmdbCast = enrichment.castMembers) else state
+                if (state.meta == null || state.meta.id == meta.id) state.copy(tmdbCast = members) else state
             }
         }
     }
