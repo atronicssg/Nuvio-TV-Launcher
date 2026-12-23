@@ -46,21 +46,39 @@ object AtIntro {
     private const val PREFS = "at_intro"
     private const val KEY_LAST = "last_played_ms"
 
-    /** At most once an hour, so a TV that kills the app often does not replay it on every Home press. */
+    /** Fallback only: at most once an hour when the boot counter cannot be read. */
     private const val MIN_GAP_MS = 60L * 60L * 1000L
 
     /** True while the intro is on screen. MainActivity reads it to let any key skip it. */
     val visible = mutableStateOf(false)
 
+    private const val KEY_BOOT = "last_boot_count"
+
+    private fun bootCount(context: Context): Int =
+        try {
+            android.provider.Settings.Global.getInt(context.contentResolver, android.provider.Settings.Global.BOOT_COUNT, -1)
+        } catch (_: Exception) {
+            -1
+        }
+
+    /**
+     * Plays once per TV boot: the first time the app starts after the TV was switched on or
+     * restarted. If the boot counter is unreadable it falls back to the one-hour gap.
+     */
     fun shouldPlay(context: Context): Boolean {
         val prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+        val boot = bootCount(context)
+        if (boot >= 0) return prefs.getInt(KEY_BOOT, -1) != boot
         val last = prefs.getLong(KEY_LAST, 0L)
         return System.currentTimeMillis() - last > MIN_GAP_MS
     }
 
     fun markPlayed(context: Context) {
         context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
-            .edit().putLong(KEY_LAST, System.currentTimeMillis()).apply()
+            .edit()
+            .putLong(KEY_LAST, System.currentTimeMillis())
+            .putInt(KEY_BOOT, bootCount(context))
+            .apply()
     }
 
     fun skip() {
