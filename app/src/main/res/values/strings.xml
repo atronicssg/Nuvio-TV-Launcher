@@ -2003,6 +2003,12 @@
     <string name="memory_free_up" translatable="false">Free up memory</string>
     <string name="memory_working" translatable="false">Working…</string>
     <string name="memory_refresh" translatable="false">Refresh</string>
+    <string name="speedup_button" translatable="false">Speed up this app</string>
+    <string name="speedup_done" translatable="false">Speed: fully compiled.</string>
+    <string name="speedup_not_done" translatable="false">Speed: not compiled yet. Compiling makes menus and posters smoother and starts faster.</string>
+    <string name="speedup_unknown" translatable="false">Speed: unknown until network debugging is allowed (see above).</string>
+    <string name="speedup_started" translatable="false">Started. It runs in the background for a few minutes; press Refresh later to check. It repeats itself after each update.</string>
+    <string name="speedup_failed" translatable="false">Could not start: allow network debugging on the TV and choose Always allow.</string>
     <string name="memory_adb_off" translatable="false">To see which apps use memory, turn on network debugging once: connect a PC and run “adb tcpip 5555” (it resets when the TV restarts), then press Refresh.</string>
     <string name="memory_adb_allow" translatable="false">Allow network debugging on the TV and choose Always allow, then press Refresh.</string>
     <string name="privacy_eyebrow" translatable="false">PRIVACY</string>

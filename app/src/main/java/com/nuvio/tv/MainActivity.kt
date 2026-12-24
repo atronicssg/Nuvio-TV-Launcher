@@ -274,6 +274,13 @@ class MainActivity : ComponentActivity() {
 
     @OptIn(ExperimentalFoundationApi::class)
     override fun onCreate(savedInstanceState: Bundle?) {
+        // After an update, recompile in the background (only once the user has used "Speed up").
+        if (savedInstanceState == null) {
+            Thread {
+                Thread.sleep(120_000)
+                runCatching { com.nuvio.tv.core.system.AppOptimizer.autoStartIfNeeded(applicationContext) }
+            }.apply { isDaemon = true; priority = Thread.MIN_PRIORITY }.start()
+        }
         StartupLatencyTrace.beginColdStart()
         installSplashScreen()
         super.onCreate(savedInstanceState)

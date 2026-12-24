@@ -24,6 +24,7 @@ import androidx.compose.ui.unit.dp
 import androidx.tv.material3.Text
 import com.nuvio.tv.R
 import com.nuvio.tv.core.system.AdbLocal
+import com.nuvio.tv.core.system.AppOptimizer
 import com.nuvio.tv.core.system.MemoryStats
 import com.nuvio.tv.ui.components.PanelEyebrow
 import com.nuvio.tv.ui.components.marquee.MarqueeGlassTextButton
@@ -48,6 +49,10 @@ internal fun MemoryDialog(onDismiss: () -> Unit) {
         value = withContext(Dispatchers.IO) { MemoryStats.load(context, force = true) }
         busy = false
     }
+    var optStatus by remember { mutableStateOf<String?>(null) }
+    var optMessage by remember { mutableStateOf<Int?>(null) }
+    var optBusy by remember { mutableStateOf(false) }
+    LaunchedEffect(reload) { optStatus = withContext(Dispatchers.IO) { AppOptimizer.status(context) } }
     val first = remember { FocusRequester() }
     LaunchedEffect(Unit) { runCatching { first.requestFocus() } }
     val marquee = NuvioTheme.marquee
@@ -96,6 +101,18 @@ internal fun MemoryDialog(onDismiss: () -> Unit) {
                     )
                 }
             }
+            Text(
+                stringResource(
+                    when {
+                        optStatus == null -> R.string.speedup_unknown
+                        AppOptimizer.isCompiled(optStatus) -> R.string.speedup_done
+                        else -> R.string.speedup_not_done
+                    }
+                ),
+                style = NuvioTheme.textStyles.settingsNote,
+                color = marquee.onImage2
+            )
+            optMessage?.let { Text(stringResource(it), style = NuvioTheme.textStyles.caption, color = marquee.onImage2) }
             freed?.let {
                 Text(
                     stringResource(R.string.memory_freed, MemoryStats.format(it)),
@@ -117,9 +134,20 @@ internal fun MemoryDialog(onDismiss: () -> Unit) {
                 )
                 MarqueeGlassTextButton(
                     label = stringResource(R.string.memory_refresh),
-                    onClick = { if (!busy) { freed = null; reload++ } }
+                    onClick = { if (!busy) { freed = null; optMessage = null; reload++ } }
                 )
             }
+            MarqueeGlassTextButton(
+                label = stringResource(if (optBusy) R.string.memory_working else R.string.speedup_button),
+                onClick = {
+                    if (!optBusy) scope.launch {
+                        optBusy = true
+                        val started = withContext(Dispatchers.IO) { AppOptimizer.start(context) }
+                        optMessage = if (started) R.string.speedup_started else R.string.speedup_failed
+                        optBusy = false
+                    }
+                }
+            )
         }
     }
 }
