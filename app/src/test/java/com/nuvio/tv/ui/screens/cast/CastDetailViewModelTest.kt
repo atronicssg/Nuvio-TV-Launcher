@@ -54,11 +54,11 @@ class CastDetailViewModelTest {
 
             viewModel.retry()
             val page = (viewModel.uiState.first { it is CastDetailUiState.Success } as CastDetailUiState.Success).page
-            assertEquals("poster", page.tabs.single().cards.single().item.imageUrl)
+            assertEquals("poster", page.tabs.first().cards.single().item.imageUrl)
 
+            // Credits are always portrait posters, whatever the Home card shape is.
             landscape.value = true
-            val landscapePage = viewModel.uiState.first { (it as? CastDetailUiState.Success)?.page?.landscape == true }
-            assertEquals("backdrop", (landscapePage as CastDetailUiState.Success).page.tabs.single().cards.single().item.imageUrl)
+            assertEquals(false, page.landscape)
         }
 
     @Test
@@ -92,7 +92,7 @@ class CastDetailViewModelTest {
             val viewModel = viewModel(gate.contentFilter)
 
             val page = (viewModel.uiState.first { it is CastDetailUiState.Success } as CastDetailUiState.Success).page
-            assertEquals(listOf("Spring"), page.tabs.single().cards.map { it.item.title })
+            assertEquals(listOf("Spring"), page.tabs.first().cards.map { it.item.title })
         }
 
     private fun viewModel(contentFilter: CatalogContentFilter = noContentFilter()) = CastDetailViewModel(

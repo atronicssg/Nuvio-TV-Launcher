@@ -923,7 +923,7 @@ private fun MetaDetailsContent(
         if (!seasonPostersEnabled) {
             null
         } else {
-            resolveSeasonPosters(meta, seasons, tmdbSeasonPosters)?.let { found ->
+            resolveSeasonPosters(seasons, tmdbSeasonPosters)?.let { found ->
                 seasons.associateWith { season -> found[season] ?: meta.poster }
             }
         }

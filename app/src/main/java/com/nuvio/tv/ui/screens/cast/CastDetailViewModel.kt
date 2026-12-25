@@ -80,12 +80,12 @@ class CastDetailViewModel @Inject constructor(
     val uiState: StateFlow<CastDetailUiState> = combine(
         load,
         layoutPreferenceDataStore.modernLandscapePostersEnabled.distinctUntilChanged()
-    ) { result, landscape ->
+    ) { result, _ ->
         when (result) {
             PersonLoad.Loading -> CastDetailUiState.Loading(personName)
             PersonLoad.NoKey -> CastDetailUiState.NeedsTmdbKey
             is PersonLoad.Failed -> CastDetailUiState.Error(result.message)
-            is PersonLoad.Loaded -> CastDetailUiState.Success(buildPage(result.detail, landscape))
+            is PersonLoad.Loaded -> CastDetailUiState.Success(buildPage(result.detail))
         }
     }
         .flowOn(Dispatchers.Default)
@@ -135,7 +135,7 @@ class CastDetailViewModel @Inject constructor(
         }
     }
 
-    private fun buildPage(detail: PersonDetail, landscape: Boolean): PersonPage = personPage(
+    private fun buildPage(detail: PersonDetail): PersonPage = personPage(
         person = detail,
         department = department,
         // Credits are shown as portrait posters whatever the Home Card shape is: a landscape frame

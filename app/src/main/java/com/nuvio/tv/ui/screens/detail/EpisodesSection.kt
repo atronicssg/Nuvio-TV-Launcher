@@ -99,7 +99,7 @@ internal fun episodeRowInitialIndex(
 }.coerceAtLeast(0)
 
 /** The TMDB poster of each season that has one; null when none has. */
-internal fun resolveSeasonPosters(meta: Meta, seasons: List<Int>, tmdb: Map<Int, String> = emptyMap()): Map<Int, String>? {
+internal fun resolveSeasonPosters(seasons: List<Int>, tmdb: Map<Int, String> = emptyMap()): Map<Int, String>? {
     val posters = seasons.mapNotNull { season ->
         val poster = tmdb[season]?.takeIf { it.isNotBlank() }
         poster?.let { season to it }

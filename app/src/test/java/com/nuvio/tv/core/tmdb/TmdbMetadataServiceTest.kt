@@ -723,15 +723,15 @@ class TmdbMetadataServiceTest {
         val service = TmdbMetadataService(api, TEST_TMDB_KEYS)
 
         val person = service.fetchPersonDetail(personId = 7, language = "en")!!
-        // Most credits first, ties by name.
-        assertEquals(listOf("Writing", "Acting", "Crew", "Directing"), person.departments.map { it.name })
-        val writing = person.departments.first().credits
+        // The known-for department (Acting) leads, then most credits first, ties by name.
+        assertEquals(listOf("Acting", "Writing", "Crew", "Directing"), person.departments.map { it.name })
+        val writing = person.departments[1].credits
         assertEquals(listOf("movie:tmdb:5", "series:tmdb:5"), writing.map { "${it.preview.apiType}:${it.preview.id}" })
         assertEquals(listOf("Writer", "Story"), writing[0].roles)
         assertNull(writing[0].episodeCount)
         assertEquals(listOf("Writer", "Creator"), writing[1].roles)
         assertEquals(9, writing[1].episodeCount)
-        assertEquals(listOf("Herself"), person.departments[1].credits.single().roles)
+        assertEquals(listOf("Herself"), person.departments[0].credits.single().roles)
         assertEquals(listOf("Director"), person.departments[3].credits.single().roles)
         assertEquals(0, person.creditsWithoutPoster)
     }
