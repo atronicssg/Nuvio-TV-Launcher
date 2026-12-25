@@ -19,6 +19,7 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.LazyRow
@@ -336,6 +337,10 @@ private fun PersonContent(
             Column(
                 modifier = Modifier
                     .padding(top = person.bandTop)
+                    // The band starts low and slides up when a card is focused: measured at its
+                    // first position it would have only the screen's remainder, which squashes
+                    // the cards. Give it all the height it wants.
+                    .wrapContentHeight(align = Alignment.Top, unbounded = true)
                     .offset { IntOffset(0, -(travelPx * scroll).roundToInt()) }
                     .graphicsLayer { alpha = sheetFade.value }
             ) {
