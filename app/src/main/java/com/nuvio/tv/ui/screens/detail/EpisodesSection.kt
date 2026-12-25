@@ -54,7 +54,6 @@ import com.nuvio.tv.R
 import com.nuvio.tv.data.local.EpisodeOptionsStyle
 import com.nuvio.tv.data.local.EpisodeOptionsStylePreference
 import com.nuvio.tv.domain.model.EpisodeOptionsOverlayStyle
-import com.nuvio.tv.domain.model.Meta
 import com.nuvio.tv.domain.model.isEpisodeWatched
 import com.nuvio.tv.domain.model.Video
 import com.nuvio.tv.domain.model.WatchProgress
