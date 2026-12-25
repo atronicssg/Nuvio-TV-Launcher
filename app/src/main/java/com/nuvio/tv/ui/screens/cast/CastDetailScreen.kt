@@ -502,7 +502,12 @@ private fun PersonCreditRow(
                     requester = cardRequesters.requesterFor(card.item.key),
                     isTargetItem = false,
                     blockFocus = false,
-                    landscapeRow = landscape,
+                    landscapeRow = false,
+                    // Always the poster frame (Home's portrait card), whatever the card's own shape says.
+                    cardSize = com.nuvio.tv.ui.screens.home.ModernCatalogCardMetrics(
+                        NuvioTheme.marquee.home.portraitCardWidth,
+                        NuvioTheme.marquee.home.portraitCardHeight
+                    ),
                     continueWatchingPoster = false,
                     blurUnwatchedEpisodes = false,
                     useEpisodeThumbnails = false,

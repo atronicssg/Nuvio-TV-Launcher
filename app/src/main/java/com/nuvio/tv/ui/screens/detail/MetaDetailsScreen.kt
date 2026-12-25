@@ -1503,6 +1503,10 @@ private fun MetaDetailsContent(
                         trailingLabel = moreLikeThisSourceLabel?.takeIf { selectedSection == DetailSection.MORE_LIKE_THIS },
                         modifier = Modifier
                             .noPageScrollOnFocus()
+                            .graphicsLayer {
+                                // Bands above the focused one would sit under the hero's text: hide them.
+                                alpha = if (bandFocus.value?.inSections == true && groupIndex < focusedSectionGroup.intValue) 0f else 1f
+                            }
                             .onFocusChanged {
                                 if (it.hasFocus) focusedSectionGroup.intValue = groupIndex
                                 else if (bandFocus.value?.inSections == true && focusedSectionGroup.intValue == groupIndex) bandFocus.value = null
