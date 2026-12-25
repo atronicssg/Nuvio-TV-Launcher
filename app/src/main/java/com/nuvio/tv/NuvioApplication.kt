@@ -37,6 +37,7 @@ class NuvioApplication : Application(), SingletonImageLoader.Factory {
     // keeps starting at process start, as it did while the Gate 0 probe read it here.
     @Inject lateinit var playerSettingsDataStore: PlayerSettingsDataStore
     @Inject lateinit var legacyFeatureDataCleanup: LegacyFeatureDataCleanup
+    @Inject lateinit var tmdbKeySync: com.nuvio.tv.core.tmdb.TmdbKeySync
 
     /**
      * The tuned singleton loader, built in ImageLoaderModule (W3.1) on the W2.1
@@ -64,6 +65,8 @@ class NuvioApplication : Application(), SingletonImageLoader.Factory {
         // Spec 101 R6: a staged restore lands as plain files here, before Hilt injects and any store opens.
         RestoreApplier.applyIfStaged(this)
         super.onCreate()
+        // Carries the TMDB key with the account (see TmdbKeySync).
+        tmdbKeySync.start()
         // Spec 97 A2/N4: warm reads take the first decrypt and the first setting read off the
         // request path.
         val store = accessHeaderStore
