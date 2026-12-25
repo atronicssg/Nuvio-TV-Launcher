@@ -868,6 +868,26 @@ class MetaDetailsViewModel @Inject constructor(
         }
     }
 
+    private var tmdbOverviewJob: Job? = null
+
+    /** The addon sent no synopsis (some do not for shows): take TMDB's. */
+    private fun loadTmdbOverviewAsync(meta: Meta) {
+        tmdbOverviewJob?.cancel()
+        if (!meta.description.isNullOrBlank()) return
+        tmdbOverviewJob = viewModelScope.launch {
+            val language = tmdbSettingsDataStore.settings.first().language
+            val tmdbId = resolveTmdbIdFor(meta)?.takeIf { it.isNotBlank() } ?: return@launch
+            val overview = tmdbMetadataService.fetchOverview(
+                tmdbId = tmdbId,
+                isTv = resolveTmdbContentType(meta) == ContentType.SERIES,
+                language = language
+            ) ?: return@launch
+            _uiState.update { state ->
+                if (state.meta == null || state.meta.id == meta.id) state.copy(tmdbOverview = overview) else state
+            }
+        }
+    }
+
     private fun loadSeasonPostersAsync(meta: Meta) {
         seasonPostersJob?.cancel()
         if (resolveTmdbContentType(meta) != ContentType.SERIES) return
@@ -1271,6 +1291,7 @@ class MetaDetailsViewModel @Inject constructor(
         if (ratingLimit == null) loadMoreLikeThisAsync(meta)
         loadSeasonPostersAsync(meta)
         loadTmdbCastAsync(meta)
+        loadTmdbOverviewAsync(meta)
         // Render-raw-first (0.8.4-nt1): paint the meta NOW so the details screen
         // appears immediately; applyMeta below re-publishes it and runs the side
         // effects once.

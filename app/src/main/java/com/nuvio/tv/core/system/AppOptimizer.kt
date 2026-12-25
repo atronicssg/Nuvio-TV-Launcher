@@ -17,6 +17,9 @@ object AppOptimizer {
     private const val PREFS = "at_optimizer"
     private const val KEY_AUTO = "auto"
     private const val KEY_VERSION = "compiled_version"
+    private const val KEY_STARTED = "started_ms"
+    private const val KEY_LAST_DURATION = "last_duration_ms"
+    private const val DEFAULT_DURATION_MS = 150_000L
 
     /** Compile state as the package manager reports it, e.g. "speed", "verify", "speed-profile". */
     fun status(context: Context): String? {
@@ -30,8 +33,39 @@ object AppOptimizer {
         if (!Regex("[A-Za-z][A-Za-z0-9_.]+").matches(pkg)) return false
         val out = AdbLocal.exec(context, "(nohup pm compile -m speed -f $pkg >/dev/null 2>&1 &); echo started")
         if (out == null || "started" !in out) return false
-        prefs(context).edit().putBoolean(KEY_AUTO, true).putLong(KEY_VERSION, versionCode(context)).apply()
+        prefs(context).edit()
+            .putBoolean(KEY_AUTO, true)
+            .putLong(KEY_VERSION, versionCode(context))
+            .putLong(KEY_STARTED, System.currentTimeMillis())
+            .apply()
         return true
+    }
+
+    /** True while the compile is running; null when the ADB link cannot tell. */
+    fun isRunning(context: Context): Boolean? {
+        val out = AdbLocal.exec(context, "ps -A -o ARGS 2>/dev/null | grep -c '[c]ompile -m speed'") ?: return null
+        return out.trim().toIntOrNull()?.let { it > 0 }
+    }
+
+    /**
+     * `pm compile` reports no progress, so the bar is an estimate: elapsed time against how long the
+     * last run took on this TV (a default the first time). It stops at 95 % until the compile ends.
+     */
+    fun estimatedProgress(context: Context): Float {
+        val p = prefs(context)
+        val started = p.getLong(KEY_STARTED, 0L)
+        if (started <= 0L) return 0f
+        val expected = p.getLong(KEY_LAST_DURATION, DEFAULT_DURATION_MS).coerceAtLeast(30_000L)
+        return ((System.currentTimeMillis() - started).toFloat() / expected).coerceIn(0f, 0.95f)
+    }
+
+    /** Called when the compile has ended: remembers how long it took, to scale the next estimate. */
+    fun recordFinished(context: Context) {
+        val p = prefs(context)
+        val started = p.getLong(KEY_STARTED, 0L)
+        if (started <= 0L) return
+        val took = System.currentTimeMillis() - started
+        p.edit().putLong(KEY_LAST_DURATION, took.coerceIn(30_000L, 1_800_000L)).putLong(KEY_STARTED, 0L).apply()
     }
 
     /** Once the user has run it, repeat after each update (the new version has no compiled code). */

@@ -332,7 +332,12 @@ fun MetaDetailsScreen(
                 backdropUrl = heroBackdropUrl,
                 ratingsLine = uiState.mdbListRatings.reserved
             ) {
-                val meta = uiState.meta!!
+                val addonMeta = uiState.meta!!
+                val meta = remember(addonMeta, uiState.tmdbOverview) {
+                    if (addonMeta.description.isNullOrBlank() && uiState.tmdbOverview != null) {
+                        addonMeta.copy(description = uiState.tmdbOverview)
+                    } else addonMeta
+                }
                 val context = LocalContext.current
                 val genresString = remember(meta.genres) {
                     meta.genres.takeIf { it.isNotEmpty() }

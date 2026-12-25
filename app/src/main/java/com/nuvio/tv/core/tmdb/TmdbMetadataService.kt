@@ -79,6 +79,7 @@ class TmdbMetadataService(
     private val personCache = ConcurrentHashMap<String, PersonDetail>()
     private val moreLikeThisCache = ConcurrentHashMap<String, List<MetaPreview>>()
     private val seasonPostersCache = ConcurrentHashMap<String, Map<Int, String>>()
+    private val overviewCache = ConcurrentHashMap<String, String>()
     private val entityHeaderCache = ConcurrentHashMap<String, TmdbEntityHeader>()
     private val entityRailCache = ConcurrentHashMap<String, TmdbEntityRailPageResult>()
     private val entityBrowseCache = ConcurrentHashMap<String, TmdbEntityBrowseData>()
@@ -539,6 +540,30 @@ class TmdbMetadataService(
             } catch (e: Exception) {
                 Log.w(TAG, "Failed to fetch cast for $tmdbId: ${e.message}")
                 emptyList()
+            }
+        }
+
+    /** The synopsis alone (one details request, cached), for a title whose addon sent none. */
+    suspend fun fetchOverview(tmdbId: String, isTv: Boolean, language: String = "en"): String? =
+        withContext(ioDispatcher) {
+            val normalizedLanguage = normalizeTmdbLanguage(language)
+            val cacheKey = "$tmdbId:$isTv:$normalizedLanguage:overview"
+            overviewCache[cacheKey]?.let { return@withContext it }
+            val numericId = tmdbId.toIntOrNull() ?: return@withContext null
+            try {
+                val response = if (isTv) {
+                    tmdbApi.getTvDetails(numericId, apiKeys.key(), normalizedLanguage)
+                } else {
+                    tmdbApi.getMovieDetails(numericId, apiKeys.key(), normalizedLanguage)
+                }
+                val overview = response.body()?.overview?.trim()?.takeIf { it.isNotBlank() }
+                if (overview != null) overviewCache[cacheKey] = overview
+                overview
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                Log.w(TAG, "Failed to fetch overview for $tmdbId: ${e.message}")
+                null
             }
         }
 

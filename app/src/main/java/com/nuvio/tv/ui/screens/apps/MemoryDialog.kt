@@ -1,9 +1,12 @@
 package com.nuvio.tv.ui.screens.apps
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -15,6 +18,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.platform.LocalContext
@@ -29,7 +35,9 @@ import com.nuvio.tv.core.system.MemoryStats
 import com.nuvio.tv.ui.components.PanelEyebrow
 import com.nuvio.tv.ui.components.marquee.MarqueeGlassTextButton
 import com.nuvio.tv.ui.components.marquee.MarqueeSidePanelDialog
+import com.nuvio.tv.ui.theme.NuvioPrimitives
 import com.nuvio.tv.ui.theme.NuvioTheme
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -52,7 +60,39 @@ internal fun MemoryDialog(onDismiss: () -> Unit) {
     var optStatus by remember { mutableStateOf<String?>(null) }
     var optMessage by remember { mutableStateOf<Int?>(null) }
     var optBusy by remember { mutableStateOf(false) }
+    // null = no compile running; else the estimated 0..1 progress. A compile started earlier (or by the
+    // auto-repeat after an update) is picked up when the dialog opens.
+    var optProgress by remember { mutableStateOf<Float?>(null) }
+    var optWatch by remember { mutableIntStateOf(0) }
     LaunchedEffect(reload) { optStatus = withContext(Dispatchers.IO) { AppOptimizer.status(context) } }
+    LaunchedEffect(optWatch) {
+        var unknown = 0
+        var seen = false
+        var waited = 0
+        while (true) {
+            val running = withContext(Dispatchers.IO) { AppOptimizer.isRunning(context) }
+            if (running == null) {
+                if (++unknown >= 3) break
+            } else if (running) {
+                unknown = 0
+                seen = true
+                optProgress = withContext(Dispatchers.IO) { AppOptimizer.estimatedProgress(context) }
+            } else if (seen || ++waited > 3) {
+                // Ended (or never showed up): finish the bar and read the new state.
+                if (seen) {
+                    withContext(Dispatchers.IO) { AppOptimizer.recordFinished(context) }
+                    optProgress = 1f
+                    delay(800)
+                    optStatus = withContext(Dispatchers.IO) { AppOptimizer.status(context) }
+                    optMessage = null
+                }
+                optProgress = null
+                break
+            }
+            delay(2000)
+        }
+        if (optProgress != 1f) optProgress = null
+    }
     val first = remember { FocusRequester() }
     LaunchedEffect(Unit) { runCatching { first.requestFocus() } }
     val marquee = NuvioTheme.marquee
@@ -112,6 +152,24 @@ internal fun MemoryDialog(onDismiss: () -> Unit) {
                 style = NuvioTheme.textStyles.settingsNote,
                 color = marquee.onImage2
             )
+            optProgress?.let { progress ->
+                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Box(
+                        Modifier.fillMaxWidth().height(6.dp).clip(RoundedCornerShape(3.dp))
+                            .background(Color.White.copy(alpha = 0.14f))
+                    ) {
+                        Box(
+                            Modifier.fillMaxWidth(progress.coerceIn(0.02f, 1f)).height(6.dp)
+                                .clip(RoundedCornerShape(3.dp)).background(NuvioPrimitives.atBlue)
+                        )
+                    }
+                    Text(
+                        stringResource(R.string.speedup_progress, (progress * 100).toInt()),
+                        style = NuvioTheme.textStyles.caption,
+                        color = marquee.onImage2
+                    )
+                }
+            }
             optMessage?.let { Text(stringResource(it), style = NuvioTheme.textStyles.caption, color = marquee.onImage2) }
             freed?.let {
                 Text(
@@ -140,11 +198,15 @@ internal fun MemoryDialog(onDismiss: () -> Unit) {
             MarqueeGlassTextButton(
                 label = stringResource(if (optBusy) R.string.memory_working else R.string.speedup_button),
                 onClick = {
-                    if (!optBusy) scope.launch {
+                    if (!optBusy && optProgress == null) scope.launch {
                         optBusy = true
                         val started = withContext(Dispatchers.IO) { AppOptimizer.start(context) }
                         optMessage = if (started) R.string.speedup_started else R.string.speedup_failed
                         optBusy = false
+                        if (started) {
+                            optProgress = 0f
+                            optWatch++
+                        }
                     }
                 }
             )
