@@ -2046,8 +2046,14 @@
     <string name="settings_launcher_section" translatable="false">Launcher</string>
     <string name="apps_move_up" translatable="false">Move up</string>
     <string name="apps_move_down" translatable="false">Move down</string>
-    <string name="apps_hide" translatable="false">Hide from the strip</string>
+    <string name="apps_hide" translatable="false">Hide from the start screen</string>
     <string name="apps_done" translatable="false">Done</string>
+    <string name="apps_move_top" translatable="false">Move to the top</string>
+    <string name="apps_unhide" translatable="false">Show on the start screen</string>
+    <string name="apps_info" translatable="false">App info</string>
+    <string name="apps_close" translatable="false">Close app</string>
+    <string name="apps_uninstall" translatable="false">Uninstall</string>
+    <string name="apps_hidden_label" translatable="false">%1$s (hidden)</string>
     <string name="apps_show_hidden" translatable="false">Show %1$d hidden</string>
     <string name="home_hero_live" translatable="false">On now</string>
     <string name="home_hero_next" translatable="false">Next match</string>

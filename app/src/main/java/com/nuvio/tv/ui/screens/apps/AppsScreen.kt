@@ -19,6 +19,7 @@ import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -33,6 +34,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.tv.material3.Card
+import androidx.tv.material3.ExperimentalTvMaterial3Api
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import com.nuvio.tv.LocalContentFocusRequester
@@ -53,9 +55,15 @@ fun AppsScreen() {
         generation++
         onPauseOrDispose { }
     }
-    val apps by produceState(emptyList<InstalledApp>(), generation) {
+    val all by produceState(emptyList<InstalledApp>(), generation) {
         value = withContext(Dispatchers.IO) { loadInstalledApps(context) }
     }
+    // The same order and hidden choices as the start screen's strip; hidden apps stay here, marked.
+    var prefsVersion by remember { mutableIntStateOf(0) }
+    val controller = remember { AppsController(context) { prefsVersion++ } }
+    val apps = remember(all, prefsVersion) { controller.arrange(all) }
+    val hidden = remember(prefsVersion) { controller.hidden() }
+    var menuFor by remember { mutableStateOf<InstalledApp?>(null) }
     val firstTile = LocalContentFocusRequester.current
     val side = NuvioTheme.layout.tvSafeHorizontal
 
@@ -70,8 +78,12 @@ fun AppsScreen() {
     ) {
         items(apps, key = { it.packageName }) { app ->
             AppTile(
-                label = app.label,
-                onClick = { open(context, app.launch) },
+                label = if (app.packageName in hidden) stringResource(R.string.apps_hidden_label, app.label) else app.label,
+                onClick = {
+                    controller.opened(app)
+                    open(context, app.launch)
+                },
+                onLongClick = { menuFor = app },
                 modifier = if (app == apps.firstOrNull()) Modifier.focusRequester(firstTile) else Modifier
             ) {
                 Image(
@@ -89,17 +101,28 @@ fun AppsScreen() {
             }
         }
     }
+
+    val target = menuFor
+    if (target != null) {
+        AppMenu(
+            app = target,
+            actions = appMenuActions(context, controller, target, apps, hidden = target.packageName in hidden),
+            onDismiss = { menuFor = null }
+        )
+    }
 }
 
+@OptIn(ExperimentalTvMaterial3Api::class)
 @Composable
 private fun AppTile(
     label: String,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
+    onLongClick: (() -> Unit)? = null,
     content: @Composable () -> Unit
 ) {
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
-        Card(onClick = onClick, modifier = modifier.fillMaxWidth().aspectRatio(16f / 9f)) {
+        Card(onClick = onClick, onLongClick = onLongClick, modifier = modifier.fillMaxWidth().aspectRatio(16f / 9f)) {
             Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { content() }
         }
         Text(

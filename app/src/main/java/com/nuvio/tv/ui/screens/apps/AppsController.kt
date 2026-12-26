@@ -52,6 +52,11 @@ internal class AppsController(context: Context, private val onChanged: () -> Uni
         onChanged()
     }
 
+    fun unhide(app: InstalledApp) {
+        sp.edit().putStringSet(HIDDEN, hidden() - app.packageName).apply()
+        onChanged()
+    }
+
     fun showAll() {
         sp.edit().putStringSet(HIDDEN, emptySet()).apply()
         onChanged()

@@ -2,6 +2,7 @@ package com.nuvio.tv
 
 import android.app.Application
 import android.content.Context
+import android.content.ComponentCallbacks2
 import coil3.ImageLoader
 import coil3.SingletonImageLoader
 import coil3.imageLoader
@@ -148,6 +149,31 @@ class NuvioApplication : Application(), SingletonImageLoader.Factory {
         } catch (e: Exception) {
             android.util.Log.w(CACHE_TAG, "CACHE_SIZES failed: ${e.message}")
         }
+    }
+
+    /**
+     * This app is the TV's launcher, so it stays resident while other apps run. When the system asks
+     * for memory back, give up the decoded images and the app tiles first (they are read again from
+     * the disk cache on return): half at UI-hidden, more as the pressure rises, all at the top.
+     */
+    @Suppress("DEPRECATION")
+    override fun onTrimMemory(level: Int) {
+        super.onTrimMemory(level)
+        val keep = when {
+            level >= ComponentCallbacks2.TRIM_MEMORY_MODERATE -> 0.0
+            level >= ComponentCallbacks2.TRIM_MEMORY_BACKGROUND -> 0.25
+            level >= ComponentCallbacks2.TRIM_MEMORY_UI_HIDDEN -> 0.5
+            level >= ComponentCallbacks2.TRIM_MEMORY_RUNNING_CRITICAL -> 0.25
+            level >= ComponentCallbacks2.TRIM_MEMORY_RUNNING_LOW -> 0.5
+            else -> 1.0
+        }
+        if (keep < 1.0) {
+            runCatching {
+                val cache = appImageLoader.memoryCache
+                if (cache != null) cache.trimToSize((cache.maxSize * keep).toLong())
+            }
+        }
+        if (level >= ComponentCallbacks2.TRIM_MEMORY_BACKGROUND) com.nuvio.tv.ui.screens.apps.releaseAppArtCache()
     }
 
     override fun newImageLoader(context: android.content.Context): ImageLoader {
