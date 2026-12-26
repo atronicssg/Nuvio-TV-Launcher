@@ -2008,6 +2008,8 @@
     <string name="speedup_not_done" translatable="false">Speed: not compiled yet. Compiling makes menus and posters smoother and starts faster.</string>
     <string name="speedup_unknown" translatable="false">Speed: unknown until network debugging is allowed (see above).</string>
     <string name="speedup_started" translatable="false">Started. You can keep using the TV; it repeats itself after each update.</string>
+    <string name="speedup_finished" translatable="false">Finished.</string>
+    <string name="speedup_timeout" translatable="false">Still not finished after 12 minutes. Press Refresh to see the current state.</string>
     <string name="speedup_progress" translatable="false">Compiling, about %1$d%% (an estimate: Android reports no real progress)</string>
     <string name="speedup_failed" translatable="false">Could not start: allow network debugging on the TV and choose Always allow.</string>
     <string name="memory_adb_off" translatable="false">To see which apps use memory, turn on network debugging once: connect a PC and run “adb tcpip 5555” (it resets when the TV restarts), then press Refresh.</string>

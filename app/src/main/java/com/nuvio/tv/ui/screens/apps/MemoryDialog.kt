@@ -69,29 +69,44 @@ internal fun MemoryDialog(onDismiss: () -> Unit) {
         var unknown = 0
         var seen = false
         var waited = 0
+        var polls = 0
+        val begun = System.currentTimeMillis()
+        val statusBefore = optStatus
+        var finished = false
         while (true) {
             val running = withContext(Dispatchers.IO) { AppOptimizer.isRunning(context) }
-            if (running == null) {
+            // Backstop for a process check that cannot tell: a title that was not compiled is done
+            // as soon as the package manager reports it compiled.
+            val status = if (++polls % 3 == 0 && seen && !AppOptimizer.isCompiled(statusBefore)) {
+                withContext(Dispatchers.IO) { AppOptimizer.status(context) }
+            } else null
+            if (status != null && AppOptimizer.isCompiled(status)) {
+                finished = true
+            } else if (running == null) {
                 if (++unknown >= 3) break
             } else if (running) {
                 unknown = 0
                 seen = true
                 optProgress = withContext(Dispatchers.IO) { AppOptimizer.estimatedProgress(context) }
-            } else if (seen || ++waited > 3) {
-                // Ended (or never showed up): finish the bar and read the new state.
-                if (seen) {
-                    withContext(Dispatchers.IO) { AppOptimizer.recordFinished(context) }
-                    optProgress = 1f
-                    delay(800)
-                    optStatus = withContext(Dispatchers.IO) { AppOptimizer.status(context) }
-                    optMessage = null
+                // Never let the bar spin for ever: give up after 12 minutes and say so.
+                if (System.currentTimeMillis() - begun > 12 * 60_000L) {
+                    optMessage = R.string.speedup_timeout
+                    break
                 }
-                optProgress = null
+            } else if (seen || ++waited > 3) {
+                finished = seen
                 break
             }
             delay(2000)
         }
-        if (optProgress != 1f) optProgress = null
+        if (finished) {
+            withContext(Dispatchers.IO) { AppOptimizer.recordFinished(context) }
+            optProgress = 1f
+            delay(800)
+            optStatus = withContext(Dispatchers.IO) { AppOptimizer.status(context) }
+            optMessage = R.string.speedup_finished
+        }
+        optProgress = null
     }
     val first = remember { FocusRequester() }
     LaunchedEffect(Unit) { runCatching { first.requestFocus() } }
