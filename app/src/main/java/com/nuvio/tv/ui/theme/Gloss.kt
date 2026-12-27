@@ -5,9 +5,9 @@ import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Outline
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.drawscope.DrawScope
-import androidx.compose.ui.graphics.drawscope.drawOutline
 import androidx.compose.ui.unit.dp
 
 /** How much light the gloss adds. Raise or lower these to retune every glossy surface at once. */
@@ -48,12 +48,30 @@ fun Modifier.gloss(
     val edge = Color.White.copy(alpha = NuvioGloss.EDGE_ALPHA)
     val line = 1.dp.toPx()
     fun DrawScope.paintGloss() {
-        if (style == GlossStyle.Full) drawOutline(outline, sheen)
+        if (style == GlossStyle.Full) fillOutline(outline, sheen)
         drawLine(edge, Offset(0f, line / 2f), Offset(size.width, line / 2f), strokeWidth = line)
     }
     onDrawWithContent {
         if (!overContent) paintGloss()
         drawContent()
         if (overContent) paintGloss()
+    }
+}
+
+/** Paints [brush] over [outline]; the shapes this app uses are rectangles, cut corners and pills. */
+private fun DrawScope.fillOutline(outline: Outline, brush: Brush) {
+    when (outline) {
+        is Outline.Rectangle -> drawRect(
+            brush = brush,
+            topLeft = Offset(outline.rect.left, outline.rect.top),
+            size = outline.rect.size
+        )
+        is Outline.Rounded -> drawRoundRect(
+            brush = brush,
+            topLeft = Offset(outline.roundRect.left, outline.roundRect.top),
+            size = outline.roundRect.size,
+            cornerRadius = outline.roundRect.topLeftCornerRadius
+        )
+        is Outline.Generic -> drawPath(outline.path, brush)
     }
 }
