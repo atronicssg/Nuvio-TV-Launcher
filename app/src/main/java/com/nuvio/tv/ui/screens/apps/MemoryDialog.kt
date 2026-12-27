@@ -171,7 +171,7 @@ internal fun MemoryDialog(onDismiss: () -> Unit) {
                 Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     Box(
                         Modifier.fillMaxWidth().height(6.dp).clip(RoundedCornerShape(3.dp))
-                            .background(Color.White.copy(alpha = 0.14f))
+                            .background(NuvioPrimitives.white.copy(alpha = 0.14f))
                     ) {
                         Box(
                             Modifier.fillMaxWidth(progress.coerceIn(0.02f, 1f)).height(6.dp)

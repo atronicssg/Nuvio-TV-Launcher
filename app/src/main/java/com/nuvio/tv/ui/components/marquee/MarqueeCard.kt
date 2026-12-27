@@ -90,7 +90,7 @@ internal fun MarqueeCard(
     val marquee = NuvioTheme.marquee
     // One focus look everywhere: the blue ring plus a slightly lighter fill (solid cards only).
     val focusedFill = remember(containerColor) {
-        if (containerColor.alpha < 0.5f) containerColor else androidx.compose.ui.graphics.lerp(containerColor, Color.White, 0.10f)
+        if (containerColor.alpha < 0.5f) containerColor else androidx.compose.ui.graphics.lerp(containerColor, NuvioPrimitives.white, 0.10f)
     }
     var isFocused by remember { mutableStateOf(false) }
     val longPress = rememberMarqueeLongPress()

@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.ui.screens.player
 
+import com.nuvio.tv.ui.theme.NuvioPrimitives
 import com.nuvio.tv.ui.theme.NuvioTheme
 
 import androidx.compose.animation.core.Animatable
@@ -123,7 +124,7 @@ fun DisplayModeOverlay(
                 textAlign = TextAlign.End,
                 modifier = Modifier
                     .clip(RoundedCornerShape(6.dp))
-                    .background(Color.Black.copy(alpha = 0.45f))
+                    .background(NuvioPrimitives.black.copy(alpha = 0.45f))
                     .padding(horizontal = 10.dp, vertical = 6.dp)
             )
         }
@@ -144,19 +145,19 @@ fun DisplayModeOverlay(
                         Text(
                             text = item.first,
                             fontSize = 11.sp,
-                            color = Color.White.copy(alpha = 0.85f),
+                            color = NuvioPrimitives.white.copy(alpha = 0.85f),
                             fontWeight = FontWeight.SemiBold,
                             textAlign = TextAlign.End
                         )
                         Text(
                             text = " - ",
                             fontSize = 11.sp,
-                            color = Color.White.copy(alpha = 0.4f),
+                            color = NuvioPrimitives.white.copy(alpha = 0.4f),
                         )
                         Text(
                             text = item.second,
                             fontSize = 11.sp,
-                            color = Color.White.copy(alpha = 0.6f),
+                            color = NuvioPrimitives.white.copy(alpha = 0.6f),
                             textAlign = TextAlign.End
                         )
                     }

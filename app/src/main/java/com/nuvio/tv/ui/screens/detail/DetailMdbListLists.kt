@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.screens.detail
 
+import com.nuvio.tv.ui.theme.NuvioPrimitives
 import android.text.format.DateFormat
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -216,7 +217,7 @@ internal fun MdbListListsChip(count: Int, modifier: Modifier = Modifier) {
         Text(
             text = pluralStringResource(R.plurals.detail_mdblist_chip, count, count).uppercase(),
             style = NuvioTheme.textStyles.techBadge,
-            color = androidx.compose.ui.graphics.Color.White,
+            color = NuvioPrimitives.white,
             maxLines = 1
         )
     }

@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.screens.detail
 
+import com.nuvio.tv.ui.theme.NuvioRatingColors
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
@@ -168,11 +169,11 @@ private val LABEL_GAP = 6.dp
 /** `.s105rt` label colours (IMDb's is the app's own IMDb yellow). */
 private fun MdbListRatingSource.lineColor(): Color = when (this) {
     MdbListRatingSource.IMDB -> NuvioPrimitives.imdb
-    MdbListRatingSource.TOMATOES -> Color(0xFFFA6E4F)
-    MdbListRatingSource.POPCORN -> Color(0xFFF7B544)
-    MdbListRatingSource.METACRITIC -> Color(0xFF7BC96F)
-    MdbListRatingSource.LETTERBOXD -> Color(0xFF40BCF4)
-    MdbListRatingSource.TMDB -> Color(0xFF01B4E4)
-    MdbListRatingSource.TRAKT -> Color(0xFFED4F6A)
-    MdbListRatingSource.MAL -> Color(0xFF7E9BEA)
+    MdbListRatingSource.TOMATOES -> NuvioRatingColors.tomatoes
+    MdbListRatingSource.POPCORN -> NuvioRatingColors.popcorn
+    MdbListRatingSource.METACRITIC -> NuvioRatingColors.metacritic
+    MdbListRatingSource.LETTERBOXD -> NuvioRatingColors.letterboxd
+    MdbListRatingSource.TMDB -> NuvioRatingColors.tmdb
+    MdbListRatingSource.TRAKT -> NuvioRatingColors.trakt
+    MdbListRatingSource.MAL -> NuvioRatingColors.mal
 }

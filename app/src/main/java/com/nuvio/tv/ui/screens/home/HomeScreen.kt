@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.screens.home
 
+import com.nuvio.tv.ui.theme.NuvioPrimitives
 import com.nuvio.tv.domain.model.ContinueWatchingItem
 import com.nuvio.tv.ui.theme.NuvioTheme
 
@@ -279,7 +280,7 @@ fun HomeScreen(
                     .align(Alignment.TopCenter)
                     .padding(top = NuvioTheme.spacing.xl)
                     .background(
-                        color = Color(0xFF5A1C1C),
+                        color = NuvioPrimitives.errorContainer,
                         shape = RoundedCornerShape(10.dp)
                     )
                     .padding(horizontal = 18.dp, vertical = 10.dp)

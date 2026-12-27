@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.components
 
+import com.nuvio.tv.ui.theme.NuvioPrimitives
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloatAsState
@@ -149,13 +150,13 @@ fun ProfileBackgroundPicker(
             ) {
                 // `.u44bt i.add`: the phone-plus glyph on a faint fill.
                 Box(
-                    modifier = Modifier.fillMaxSize().background(Color.White.copy(alpha = ADD_FILL_ALPHA)),
+                    modifier = Modifier.fillMaxSize().background(NuvioPrimitives.white.copy(alpha = ADD_FILL_ALPHA)),
                     contentAlignment = Alignment.Center
                 ) {
                     Icon(
                         painter = painterResource(R.drawable.ic_add_from_phone),
                         contentDescription = null,
-                        tint = Color.White,
+                        tint = NuvioPrimitives.white,
                         modifier = Modifier.size(ADD_ICON_SIZE)
                     )
                 }
@@ -254,7 +255,7 @@ private fun ProfileBackgroundItem(
         label = "profileBackgroundBorder"
     )
     val labelColor by animateColorAsState(
-        targetValue = if (isSelected || isFocused) Color.White else NuvioTheme.colors.TextSecondary,
+        targetValue = if (isSelected || isFocused) NuvioPrimitives.white else NuvioTheme.colors.TextSecondary,
         animationSpec = tween(120),
         label = "profileBackgroundLabel"
     )

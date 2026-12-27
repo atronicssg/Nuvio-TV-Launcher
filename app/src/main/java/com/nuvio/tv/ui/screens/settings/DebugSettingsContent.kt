@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.screens.settings
 
+import com.nuvio.tv.ui.theme.NuvioPrimitives
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -151,8 +152,8 @@ private fun DebugDialogButton(
             .fillMaxWidth()
             .onFocusChanged { isFocused = it.isFocused },
         colors = CardDefaults.colors(
-            containerColor = Color.Black.copy(alpha = 0.85f),
-            focusedContainerColor = Color.White
+            containerColor = NuvioPrimitives.black.copy(alpha = 0.85f),
+            focusedContainerColor = NuvioPrimitives.white
         ),
         shape = CardDefaults.shape(RoundedCornerShape(NuvioTheme.radii.sm)),
         scale = CardDefaults.scale(focusedScale = 1.0f)

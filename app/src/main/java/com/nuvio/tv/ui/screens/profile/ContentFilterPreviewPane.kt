@@ -50,8 +50,8 @@ private val OPTION_PADDING_H = 12.dp
 private val OPTION_AVATAR = 28.dp
 private val OPTION_CHECK = 18.dp
 private val OPTION_SUMMARY_GAP = 8.dp
-private val OPTION_FILL = Color.White.copy(alpha = 0.06f)
-private val OPTION_PICKED_EDGE = Color.White.copy(alpha = 0.3f)
+private val OPTION_FILL = NuvioPrimitives.white.copy(alpha = 0.06f)
+private val OPTION_PICKED_EDGE = NuvioPrimitives.white.copy(alpha = 0.3f)
 
 /**
  * What the primary's "Preview filters of" picker needs (Spec 122 D3): every profile, their stored

@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.components
 
+import com.nuvio.tv.ui.theme.NuvioPrimitives
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -24,7 +25,7 @@ fun EmptyState(icon: ImageVector, text: String, modifier: Modifier = Modifier) {
     Row(
         modifier = modifier
             .background(NuvioTheme.colors.BackgroundCard.copy(alpha = 0.55f), shape)
-            .border(1.dp, Color.White.copy(alpha = 0.08f), shape)
+            .border(1.dp, NuvioPrimitives.white.copy(alpha = 0.08f), shape)
             .padding(horizontal = 18.dp, vertical = 14.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(12.dp)

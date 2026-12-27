@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.components
 
+import com.nuvio.tv.ui.theme.NuvioPrimitives
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
@@ -37,7 +38,7 @@ fun ScreensaverOverlay(
             modifier = modifier
                 .fillMaxSize()
                 .zIndex(SCREENSAVER_OVERLAY_Z_INDEX)
-                .background(Color.Black.copy(alpha = dimAlpha))
+                .background(NuvioPrimitives.black.copy(alpha = dimAlpha))
         )
     }
 }

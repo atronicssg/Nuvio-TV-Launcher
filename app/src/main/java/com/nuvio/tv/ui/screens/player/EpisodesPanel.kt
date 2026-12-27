@@ -324,7 +324,7 @@ internal fun EpisodeStill(
     isWatched: Boolean = false,
     blur: Boolean = false,
     progress: Float? = null,
-    accent: () -> Color = { Color.White }
+    accent: () -> Color = { NuvioPrimitives.white }
 ) {
     val tokens = NuvioTheme.marquee.playerPanel
     val context = LocalContext.current

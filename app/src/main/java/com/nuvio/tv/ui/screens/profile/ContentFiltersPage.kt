@@ -76,7 +76,7 @@ import kotlinx.coroutines.launch
 
 // Sandbox spec-117-content-filters stage 2 (`.cfwin`, `.cftop`, `.cfl`, `.cfr`, `.cfd`, `.cfc`) and
 // spec-122-filter-preview stage 4 (`.cfc span.al`), 960x540 dp.
-private val PAGE_FILL = Color(0xFF0B0B0B)
+private val PAGE_FILL = NuvioPrimitives.inkPage
 private val PAGE_START = 40.dp
 internal val PAGE_END = 48.dp
 private val TOP_ROW_TOP = 24.dp
@@ -107,19 +107,19 @@ private val STATE_TAG_RADIUS = 4.dp
 internal val CHIP_HEIGHT = 26.dp
 internal val CHIP_GAP = 6.dp
 internal val CHIP_PADDING_H = 10.dp
-internal val PANE_FILL = Color.White.copy(alpha = 0.05f)
-internal val CHIP_FILL = Color.White.copy(alpha = 0.08f)
-private val GENRE_CHIP_FILL = Color.White.copy(alpha = 0.14f)
-private val ALLOW_CHIP_FILL = Color(0x247FD28B)
-private val ALLOW_CHIP_TEXT = Color(0xFFBFE8C5)
-private val STATE_ON_BORDER = Color(0x997FD28B)
-private val STATE_OFF_BORDER = Color.White.copy(alpha = 0.3f)
-private val ROW_SUBTITLE = Color.White.copy(alpha = 0.6f)
-internal val ROW_SUBTITLE_FOCUSED = Color.Black.copy(alpha = 0.65f)
-private val SWITCH_OFF_TRACK = Color.White.copy(alpha = 0.22f)
-private val SWITCH_OFF_TRACK_FOCUSED = Color.Black.copy(alpha = 0.25f)
-private val SWITCH_OFF_KNOB = Color.White.copy(alpha = 0.75f)
-private val FADE = Color.Black.copy(alpha = 0.95f)
+internal val PANE_FILL = NuvioPrimitives.white.copy(alpha = 0.05f)
+internal val CHIP_FILL = NuvioPrimitives.white.copy(alpha = 0.08f)
+private val GENRE_CHIP_FILL = NuvioPrimitives.white.copy(alpha = 0.14f)
+private val ALLOW_CHIP_FILL = NuvioPrimitives.successOnImage.copy(alpha = 0.14f)
+private val ALLOW_CHIP_TEXT = NuvioPrimitives.successSoftText
+private val STATE_ON_BORDER = NuvioPrimitives.successOnImage.copy(alpha = 0.6f)
+private val STATE_OFF_BORDER = NuvioPrimitives.white.copy(alpha = 0.3f)
+private val ROW_SUBTITLE = NuvioPrimitives.white.copy(alpha = 0.6f)
+internal val ROW_SUBTITLE_FOCUSED = NuvioPrimitives.black.copy(alpha = 0.65f)
+private val SWITCH_OFF_TRACK = NuvioPrimitives.white.copy(alpha = 0.22f)
+private val SWITCH_OFF_TRACK_FOCUSED = NuvioPrimitives.black.copy(alpha = 0.25f)
+private val SWITCH_OFF_KNOB = NuvioPrimitives.white.copy(alpha = 0.75f)
+private val FADE = NuvioPrimitives.black.copy(alpha = 0.95f)
 
 /** The pack pane's test tag (androidTest `ContentFiltersPageFocusTest`). */
 internal const val PACK_PANE_TAG = "content_filters_pack_pane"

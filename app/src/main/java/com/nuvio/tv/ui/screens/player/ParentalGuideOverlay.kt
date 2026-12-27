@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.ui.screens.player
 
+import com.nuvio.tv.ui.theme.NuvioPrimitives
 import com.nuvio.tv.ui.theme.NuvioTheme
 
 import androidx.compose.animation.core.Animatable
@@ -143,18 +144,18 @@ fun ParentalGuideOverlay(
                     Text(
                         text = warning.label,
                         fontSize = 11.sp,
-                        color = Color.White.copy(alpha = 0.85f),
+                        color = NuvioPrimitives.white.copy(alpha = 0.85f),
                         fontWeight = FontWeight.SemiBold
                     )
                     Text(
                         text = " · ",
                         fontSize = 11.sp,
-                        color = Color.White.copy(alpha = 0.4f),
+                        color = NuvioPrimitives.white.copy(alpha = 0.4f),
                     )
                     Text(
                         text = warning.severity,
                         fontSize = 11.sp,
-                        color = Color.White.copy(alpha = 0.5f),
+                        color = NuvioPrimitives.white.copy(alpha = 0.5f),
                     )
                 }
             }

@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.components
 
+import com.nuvio.tv.ui.theme.NuvioPrimitives
 import android.content.Context
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing
@@ -86,8 +87,8 @@ object AtIntro {
     }
 }
 
-private val IntroBackground = Color(0xFF0A1020)
-private val IntroAccent = Color(0xFF4C8DFF)
+private val IntroBackground = NuvioPrimitives.navy
+private val IntroAccent = NuvioPrimitives.atBlue
 private const val TOTAL_MS = 1700
 
 /** Maps overall progress [0,1] to a 0..1 value inside the window [from, to] (also 0..1). */
@@ -160,7 +161,7 @@ fun AtIntroOverlay(onFinished: () -> Unit) {
                 fontWeight = FontWeight.Bold,
                 fontSize = 34.sp,
                 letterSpacing = 8.sp,
-                color = Color.White,
+                color = NuvioPrimitives.white,
                 textAlign = TextAlign.Center,
                 modifier = Modifier.graphicsLayer {
                     val t = ease.transform(window(progress.value, 0.26f, 0.52f))

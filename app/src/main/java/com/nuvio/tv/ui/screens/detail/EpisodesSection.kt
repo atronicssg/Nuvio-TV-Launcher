@@ -259,7 +259,7 @@ private fun SeasonPosterChip(
             border = ClickableSurfaceDefaults.border(
                 border = if (isSelected) {
                     androidx.tv.material3.Border(
-                        androidx.compose.foundation.BorderStroke(1.dp, Color.White.copy(alpha = 0.55f)),
+                        androidx.compose.foundation.BorderStroke(1.dp, NuvioPrimitives.white.copy(alpha = 0.55f)),
                         shape = shape
                     )
                 } else {
@@ -286,7 +286,7 @@ private fun SeasonPosterChip(
         Text(
             text = label,
             style = NuvioTheme.textStyles.cardLabel,
-            color = if (isSelected) Color.White else marquee.onImage3,
+            color = if (isSelected) NuvioPrimitives.white else marquee.onImage3,
             maxLines = 1,
             textAlign = androidx.compose.ui.text.style.TextAlign.Center,
             modifier = Modifier

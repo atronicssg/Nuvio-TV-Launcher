@@ -78,7 +78,7 @@ private const val SubtitleOpacityStepPercent = 10
 private const val SubtitleOffsetStep = 5
 
 private val OverlayTextColors = listOf(
-    Color.White,
+    NuvioPrimitives.white,
     Color(0xFFD9D9D9),
     Color(0xFFFFD700),
     Color(0xFF00E5FF),
@@ -87,8 +87,8 @@ private val OverlayTextColors = listOf(
 )
 
 private val OverlayOutlineColors = listOf(
-    Color.Black,
-    Color.White,
+    NuvioPrimitives.black,
+    NuvioPrimitives.white,
     Color(0xFF00E5FF),
     Color(0xFFFF5C5C)
 )
@@ -336,13 +336,13 @@ internal fun SubtitleSelectionOverlay(
  */
 @Composable
 private fun AutoSyncedChip(focused: Boolean) {
-    val content = if (focused) Color.Black.copy(alpha = 0.85f) else Color.White.copy(alpha = 0.9f)
+    val content = if (focused) NuvioPrimitives.black.copy(alpha = 0.85f) else NuvioPrimitives.white.copy(alpha = 0.9f)
     Row(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(4.dp),
         modifier = Modifier
             .clip(RoundedCornerShape(percent = 50))
-            .background(if (focused) Color.Black.copy(alpha = 0.08f) else NuvioTheme.marquee.glassFill)
+            .background(if (focused) NuvioPrimitives.black.copy(alpha = 0.08f) else NuvioTheme.marquee.glassFill)
             .padding(start = 6.dp, end = 8.dp, top = 1.dp, bottom = 1.dp)
     ) {
         Icon(

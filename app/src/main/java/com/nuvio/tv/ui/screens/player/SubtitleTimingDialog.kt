@@ -62,8 +62,8 @@ private enum class SyncStage {
 private const val CUE_CONTEXT_ROWS_ABOVE = 2
 private val ASS_OVERRIDE_TAG_REGEX = Regex("""\{\\[^{}]*\}""")
 // As-built status / error colours (stage 9: "status, loading and error copy as built").
-private val SyncStatusColor = Color(0xFF9BE2AF)
-private val SyncErrorColor = Color(0xFFFFB37A)
+private val SyncStatusColor = NuvioPrimitives.syncOk
+private val SyncErrorColor = NuvioPrimitives.syncError
 
 /**
  * The cue time the Manual sync list centres and pre-focuses on: the line on screen at video time

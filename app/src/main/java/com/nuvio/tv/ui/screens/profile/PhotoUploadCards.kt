@@ -164,7 +164,7 @@ private fun UploadStep(number: Int, text: String) {
         Box(
             modifier = Modifier
                 .size(20.dp)
-                .background(NuvioPrimitives.white.copy(alpha = 0.12f), CircleShape),
+                .background(NuvioPrimitives.rule, CircleShape),
             contentAlignment = Alignment.Center
         ) {
             Text(
@@ -292,7 +292,7 @@ private fun CardBody(text: String, modifier: Modifier = Modifier, textAlign: Tex
 
 // Sandbox u44 stages 3 and 5 (`.u44dim`, `.u44card`, `.u44qr`).
 private const val DIM_ALPHA = 0.62f
-private val CARD_FILL = Color(0xF0101012)
+private val CARD_FILL = NuvioPrimitives.cardFillDeep
 private val CARD_RADIUS = 22.dp
 private val SECTION_GAP = 14.dp
 private val QR_CARD_WIDTH = 640.dp

@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.screens.detail
 
+import com.nuvio.tv.ui.theme.NuvioPrimitives
 import android.content.Context
 import android.view.KeyEvent as AndroidKeyEvent
 import com.nuvio.tv.ui.components.marquee.formatRatingScore
@@ -103,7 +104,7 @@ internal fun EpisodeOptionsOverlay(
     val context = LocalContext.current
     val density = LocalDensity.current
     val configuration = LocalConfiguration.current
-    val overlayColor = Color(0xFF050505)
+    val overlayColor = NuvioPrimitives.inkOverlay
     val isRtl = LocalLayoutDirection.current == LayoutDirection.Rtl
     val primaryFocusRequester = remember { FocusRequester() }
     val detailsFocusRequester = remember { FocusRequester() }
@@ -236,7 +237,7 @@ internal fun EpisodeOptionsOverlay(
         Box(
             modifier = Modifier
                 .fillMaxSize()
-                .background(Color(0xFF050505))
+                .background(NuvioPrimitives.inkOverlay)
                 .onPreviewKeyEvent { event ->
                     val native = event.nativeKeyEvent
                     if (isSelectKey(native.keyCode)) {
@@ -350,7 +351,7 @@ internal fun EpisodeOptionsOverlay(
                                 Text(
                                     text = rating,
                                     style = MaterialTheme.typography.titleMedium,
-                                    color = Color.White.copy(alpha = 0.72f)
+                                    color = NuvioPrimitives.white.copy(alpha = 0.72f)
                                 )
                             }
                         }
@@ -359,14 +360,14 @@ internal fun EpisodeOptionsOverlay(
                     Text(
                         text = title,
                         style = titleStyle,
-                        color = Color.White
+                        color = NuvioPrimitives.white
                     )
 
                     if (description.isNotBlank()) {
                         Text(
                             text = description,
                             style = descriptionStyle,
-                            color = Color.White.copy(alpha = 0.72f)
+                            color = NuvioPrimitives.white.copy(alpha = 0.72f)
                         )
                     }
                 }

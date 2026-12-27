@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.components
 
+import com.nuvio.tv.ui.theme.NuvioPrimitives
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalContext
 import com.nuvio.tv.ui.theme.NuvioTheme
@@ -58,7 +59,7 @@ fun NuvioDialog(
     // A-Tronics: sharp corners with the site's cut bottom-right corner.
     val containerShape = androidx.compose.foundation.shape.CutCornerShape(bottomEnd = containerCornerRadius.coerceAtMost(28.dp))
     val backgroundModifier = if (containerBrush == null) {
-        Modifier.background(Color.Black.copy(alpha = 0.85f), containerShape)
+        Modifier.background(NuvioPrimitives.black.copy(alpha = 0.85f), containerShape)
     } else {
         Modifier.background(containerBrush, containerShape)
     }

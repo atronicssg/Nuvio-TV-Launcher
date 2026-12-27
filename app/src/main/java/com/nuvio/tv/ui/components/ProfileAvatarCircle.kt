@@ -103,8 +103,8 @@ fun ProfileAvatarCircle(
         Modifier.drawWithCache {
             val brush = Brush.radialGradient(
                 colors = listOf(
-                    lerp(Color.Black, avatarColor, CREATURE_DISC_LIGHT),
-                    lerp(Color.Black, avatarColor, CREATURE_DISC_DARK)
+                    lerp(NuvioPrimitives.black, avatarColor, CREATURE_DISC_LIGHT),
+                    lerp(NuvioPrimitives.black, avatarColor, CREATURE_DISC_DARK)
                 ),
                 // `this.size`: the draw size, not the composable's `size: Dp` parameter.
                 center = Offset(this.size.width * 0.5f, this.size.height * 0.35f),
@@ -142,7 +142,7 @@ fun ProfileAvatarCircle(
         } else {
             Text(
                 text = initial,
-                color = Color.White,
+                color = NuvioPrimitives.white,
                 fontSize = fontSize,
                 fontWeight = FontWeight.Bold
             )

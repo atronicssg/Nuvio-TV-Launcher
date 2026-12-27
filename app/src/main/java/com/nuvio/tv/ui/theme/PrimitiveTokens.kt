@@ -12,6 +12,22 @@ object NuvioPrimitives {
     /** Hairline edge of a surface at rest, and the thin rule between sections (white at 10% / 12%). */
     val edge = Color(0x1AFFFFFF)
     val rule = Color(0x1FFFFFFF)
+    /** Dark surfaces the screens share: the A-Tronics navy, then near-black inks from lightest to deepest. */
+    val navy = Color(0xFF0A1020)
+    val inkPage = Color(0xFF0B0B0B)
+    val inkOverlay = Color(0xFF050505)
+    val inkDeepest = Color(0xFF070707)
+    val cardFillDeep = Color(0xF0101012)
+    /** Error panel fill and its soft text, and the soft text on a success tint. */
+    val errorContainer = Color(0xFF5A1C1C)
+    val errorSoftText = Color(0xFFFFB6B6)
+    val successSoftText = Color(0xFFBFE8C5)
+    /** Unlit dot of the D-pad setup and a neutral progress line. */
+    val dotIdle = Color(0xFF3A3A3A)
+    val lineNeutral = Color(0xFF3B3B3B)
+    /** Subtitle sync dialog: in sync, and out of range. */
+    val syncOk = Color(0xFF9BE2AF)
+    val syncError = Color(0xFFFFB37A)
     val neutral950 = Color(0xFF0D0D0D)
     val neutral925 = Color(0xFF111111)
     val neutral900 = Color(0xFF1A1A1A)

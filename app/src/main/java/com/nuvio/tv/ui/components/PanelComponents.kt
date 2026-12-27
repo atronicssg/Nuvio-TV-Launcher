@@ -78,7 +78,7 @@ import com.nuvio.tv.ui.theme.NuvioTheme
 import kotlinx.coroutines.delay
 
 /** [CompactPanel]'s default fill. */
-internal val COMPACT_PANEL_FILL = Color.Black.copy(alpha = 0.85f)
+internal val COMPACT_PANEL_FILL = NuvioPrimitives.black.copy(alpha = 0.85f)
 
 /**
  * Compact panel shell (approved F3 panel A; Audio, Subtitles and Speed through PlayerCompactPanel, the
@@ -140,7 +140,7 @@ internal fun PanelEyebrowText(text: AnnotatedString, modifier: Modifier = Modifi
         text = text,
         style = MaterialTheme.typography.labelMedium,
         letterSpacing = 2.2.sp,
-        color = Color.White.copy(alpha = 0.55f),
+        color = NuvioPrimitives.white.copy(alpha = 0.55f),
         maxLines = maxLines,
         overflow = TextOverflow.Ellipsis,
         modifier = modifier
@@ -165,8 +165,8 @@ internal fun PanelActionRow(
             .then(if (focusRequester != null) Modifier.focusRequester(focusRequester) else Modifier)
             .onFocusChanged { if (it.isFocused) onFocused?.invoke() },
         colors = CardDefaults.colors(
-            containerColor = Color.White.copy(alpha = 0.08f),
-            focusedContainerColor = Color.White.copy(alpha = 0.08f)
+            containerColor = NuvioPrimitives.white.copy(alpha = 0.08f),
+            focusedContainerColor = NuvioPrimitives.white.copy(alpha = 0.08f)
         ),
         shape = CardDefaults.shape(RoundedCornerShape(999.dp)),
         border = CardDefaults.border(
@@ -186,14 +186,14 @@ internal fun PanelActionRow(
                 Icon(
                     imageVector = icon,
                     contentDescription = null,
-                    tint = Color.White.copy(alpha = contentAlpha),
+                    tint = NuvioPrimitives.white.copy(alpha = contentAlpha),
                     modifier = Modifier.width(16.dp).height(16.dp)
                 )
             }
             Text(
                 text = label,
                 style = MaterialTheme.typography.bodyMedium,
-                color = Color.White.copy(alpha = contentAlpha),
+                color = NuvioPrimitives.white.copy(alpha = contentAlpha),
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
             )
@@ -244,7 +244,7 @@ internal fun PlayerPanelRow(
     focusRequester: FocusRequester? = null,
     onFocused: (() -> Unit)? = null,
     subtitleMark: String? = null,
-    markColor: () -> Color = { Color.White },
+    markColor: () -> Color = { NuvioPrimitives.white },
     markLeading: Boolean = false,
     titleTag: String? = null,
     trailingIcon: ImageVector? = null,
@@ -268,7 +268,7 @@ internal fun PlayerPanelRow(
     val bgColor by animateColorAsState(
         targetValue = when {
             isFocused -> NuvioPrimitives.atBlue
-            selected && selectedFill -> Color.White.copy(alpha = 0.16f)
+            selected && selectedFill -> NuvioPrimitives.white.copy(alpha = 0.16f)
             else -> Color.Transparent
         },
         animationSpec = tween(150),
@@ -279,18 +279,18 @@ internal fun PlayerPanelRow(
             destructive && isFocused -> NuvioPrimitives.errorOnLight
             destructive -> NuvioPrimitives.errorOnImage
             isFocused -> darkContent
-            dimTitle -> Color.White.copy(alpha = 0.72f)
-            else -> Color.White
+            dimTitle -> NuvioPrimitives.white.copy(alpha = 0.72f)
+            else -> NuvioPrimitives.white
         },
         animationSpec = tween(150),
         label = "panelRowTitle"
     )
     val subtitleColor by animateColorAsState(
-        targetValue = if (isFocused) darkContent.copy(alpha = 0.7f) else Color.White.copy(alpha = 0.6f),
+        targetValue = if (isFocused) darkContent.copy(alpha = 0.7f) else NuvioPrimitives.white.copy(alpha = 0.6f),
         animationSpec = tween(150),
         label = "panelRowSubtitle"
     )
-    val tickColor = if (isFocused) darkContent else trailingIconTint ?: Color.White
+    val tickColor = if (isFocused) darkContent else trailingIconTint ?: NuvioPrimitives.white
 
     Row(
         modifier = modifier
@@ -369,7 +369,7 @@ internal fun PlayerPanelRow(
                         )
                     }
                     subtitleTags.forEach { tag ->
-                        PanelRowTag(text = tag, color = if (isFocused) darkContent else Color.White, focused = isFocused)
+                        PanelRowTag(text = tag, color = if (isFocused) darkContent else NuvioPrimitives.white, focused = isFocused)
                     }
                 }
             } else if (hasSubtitleText || subtitleTrailing != null) {
@@ -440,7 +440,7 @@ private fun PanelRowTag(text: String, color: Color, focused: Boolean, modifier: 
         modifier = modifier
             .border(
                 width = 1.dp,
-                color = if (focused) NuvioPrimitives.onAtBlue.copy(alpha = 0.55f) else Color.White.copy(alpha = 0.38f),
+                color = if (focused) NuvioPrimitives.onAtBlue.copy(alpha = 0.55f) else NuvioPrimitives.white.copy(alpha = 0.38f),
                 shape = RoundedCornerShape(4.dp)
             )
             .padding(horizontal = 4.dp)
@@ -507,7 +507,7 @@ internal fun PanelStepperRow(
             Text(
                 text = value,
                 style = NuvioTheme.textStyles.osdTime,
-                color = Color.White,
+                color = NuvioPrimitives.white,
                 textAlign = TextAlign.Center,
                 maxLines = 1,
                 modifier = Modifier

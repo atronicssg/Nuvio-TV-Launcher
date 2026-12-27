@@ -74,7 +74,7 @@ private const val MISMATCH_RESET_MS = 1100L
 private const val SAVED_AUTO_CLOSE_MS = 1400L
 
 /** Idle colour of the primary-PIN gate's entry dots (DpadPinGate). */
-private val IdleDpadDot = Color(0xFF3A3A3A)
+private val IdleDpadDot = NuvioPrimitives.dotIdle
 
 /**
  * D-pad combination setup (T2 flow, docs/specs/006-profile-guard-features.md; capture screen
@@ -224,7 +224,7 @@ private fun DpadCaptureContent(
                     colors = listOf(
                         NuvioTheme.colors.BackgroundCard.copy(alpha = 0.35f),
                         NuvioTheme.colors.Background,
-                        Color(0xFF070707)
+                        NuvioPrimitives.inkDeepest
                     ),
                     radius = 900f
                 )

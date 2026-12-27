@@ -585,7 +585,7 @@ private fun Modifier.logBox(): Modifier {
 }
 
 private val LOG_STYLE = TextStyle(fontFamily = FontFamily.Monospace, fontSize = 10.5.sp, lineHeight = 15.sp, fontWeight = FontWeight.Medium)
-private val MARK_FILL = Color(0xFFFFB74D)
+private val MARK_FILL = NuvioPrimitives.warning
 
 /** A scrub marker (D6): `<secret>`, `<url host=…>`, `<addon=Name>` and the rest; nested ones match their inner part. */
 private val MARKER = Regex("""<(url[^<>]*|addon=[^<>]*|secret|token|ip lan|ip|email|hash|magnet|id)>""")

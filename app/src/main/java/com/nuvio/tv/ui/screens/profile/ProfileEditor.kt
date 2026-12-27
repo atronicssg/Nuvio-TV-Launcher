@@ -620,7 +620,7 @@ private fun Modifier.editorColumnTopFade(): Modifier = this
         drawContent()
         drawRect(
             brush = Brush.verticalGradient(
-                listOf(Color.Transparent, Color.Black),
+                listOf(Color.Transparent, NuvioPrimitives.black),
                 startY = EDITOR_FADE_START.toPx(),
                 endY = EDITOR_FADE_END.toPx()
             ),

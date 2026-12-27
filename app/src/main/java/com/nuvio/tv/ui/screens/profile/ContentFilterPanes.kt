@@ -66,8 +66,8 @@ import kotlinx.coroutines.launch
 // Sandbox spec-117-content-filters stages 3, 4, 4b, 4c (`.cfc span`, `.cfc span.add`, `.cfgen`, `.btn.sm`).
 private val GENRE_HEIGHT = 30.dp
 private val GENRE_PADDING_H = 12.dp
-private val GENRE_PICKED_FILL = Color.White.copy(alpha = 0.18f)
-private val ADD_EDGE = Color.White.copy(alpha = 0.3f)
+private val GENRE_PICKED_FILL = NuvioPrimitives.white.copy(alpha = 0.18f)
+private val ADD_EDGE = NuvioPrimitives.white.copy(alpha = 0.3f)
 private val ADD_FIELD_MIN = 120.dp
 private val BUTTON_HEIGHT = 30.dp
 private val BUTTON_PADDING_H = 12.dp

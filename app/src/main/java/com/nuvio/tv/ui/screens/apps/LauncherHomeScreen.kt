@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.screens.apps
 
+import com.nuvio.tv.ui.theme.NuvioPrimitives
 import android.text.format.DateFormat
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.material.icons.filled.SportsSoccer
@@ -272,7 +273,7 @@ private fun Section(title: String, content: @Composable () -> Unit) {
                 color = NuvioTheme.colors.Secondary
             )
             // A hairline carries the eyebrow across the screen: structure without weight.
-            Box(Modifier.weight(1f).height(1.dp).background(Color.White.copy(alpha = 0.08f)))
+            Box(Modifier.weight(1f).height(1.dp).background(NuvioPrimitives.white.copy(alpha = 0.08f)))
         }
         content()
     }
@@ -358,7 +359,7 @@ private fun WatchingCard(item: ContinueWatchingItem, onClick: () -> Unit) {
                     .height(36.dp)
                     .background(
                         androidx.compose.ui.graphics.Brush.verticalGradient(
-                            listOf(androidx.compose.ui.graphics.Color.Transparent, androidx.compose.ui.graphics.Color.Black.copy(alpha = 0.55f))
+                            listOf(androidx.compose.ui.graphics.Color.Transparent, NuvioPrimitives.black.copy(alpha = 0.55f))
                         )
                     )
             )

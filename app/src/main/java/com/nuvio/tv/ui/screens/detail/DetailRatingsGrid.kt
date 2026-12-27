@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.screens.detail
 
+import com.nuvio.tv.ui.theme.NuvioRatingColors
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.focusGroup
@@ -247,15 +248,15 @@ private fun RatingCell(rating: Double?, modifier: Modifier, onFocused: () -> Uni
 
 /** As-built episode rating scale: 9+ / 8+ / 7.5+ / 7+ / 6+ / below. */
 private fun ratingColor(value: Double): Color = when {
-    value >= 9.0 -> Color(0xFF186A3B)
-    value >= 8.0 -> Color(0xFF28B463)
-    value >= 7.5 -> Color(0xFFF4D03F)
-    value >= 7.0 -> Color(0xFFF39C12)
-    value >= 6.0 -> Color(0xFFE74C3C)
-    else -> Color(0xFF633974)
+    value >= 9.0 -> NuvioRatingColors.score9
+    value >= 8.0 -> NuvioRatingColors.score8
+    value >= 7.5 -> NuvioRatingColors.score75
+    value >= 7.0 -> NuvioRatingColors.score7
+    value >= 6.0 -> NuvioRatingColors.score6
+    else -> NuvioRatingColors.scoreLow
 }
 
 private fun ratingTextColor(value: Double): Color = when {
-    value >= 7.0 && value < 8.0 -> Color(0xFF1D1D1F)
-    else -> Color.White
+    value >= 7.0 && value < 8.0 -> NuvioRatingColors.onYellowScore
+    else -> NuvioPrimitives.white
 }

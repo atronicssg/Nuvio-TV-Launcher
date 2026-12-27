@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.components
 
+import com.nuvio.tv.ui.theme.NuvioPrimitives
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing
@@ -166,12 +167,12 @@ internal fun DpadRing(
                         val pressWidth = thin + (thick - thin) * lit
                         val edgeWidth = pressWidth + (thick - pressWidth) * green
                         drawCircle(
-                            color = lerp(lerp(tokens.dpadRingEdge, Color.White, lit), tokens.successOutline, green),
+                            color = lerp(lerp(tokens.dpadRingEdge, NuvioPrimitives.white, lit), tokens.successOutline, green),
                             radius = radius - edgeWidth / 2,
                             center = center,
                             style = Stroke(width = edgeWidth)
                         )
-                        chevrons(lerp(lerp(idleChevron, Color.White, lit), tokens.successText, green))
+                        chevrons(lerp(lerp(idleChevron, NuvioPrimitives.white, lit), tokens.successText, green))
                     }
                 }
         )
@@ -222,9 +223,9 @@ internal fun DpadSlots(
                 outcome == DpadCaptureOutcome.Fail ->
                     SlotLook(tokens.boxActiveOutlineWidth, tokens.boxErrorOutline, tokens.boxErrorFill, tokens.pinErrorText)
                 success -> SlotLook(tokens.boxActiveOutlineWidth, tokens.successOutline, tokens.successFill, tokens.successText)
-                next -> SlotLook(tokens.boxActiveOutlineWidth, Color.White, tokens.boxActiveFill, Color.White)
-                filled -> SlotLook(tokens.boxOutlineWidth, tokens.boxFilledOutline, tokens.boxFilledFill, Color.White)
-                else -> SlotLook(tokens.boxOutlineWidth, tokens.dpadSlotOutline, Color.Transparent, Color.White)
+                next -> SlotLook(tokens.boxActiveOutlineWidth, NuvioPrimitives.white, tokens.boxActiveFill, NuvioPrimitives.white)
+                filled -> SlotLook(tokens.boxOutlineWidth, tokens.boxFilledOutline, tokens.boxFilledFill, NuvioPrimitives.white)
+                else -> SlotLook(tokens.boxOutlineWidth, tokens.dpadSlotOutline, Color.Transparent, NuvioPrimitives.white)
             }
             // Success fades in with the ring (Spec 43f F3). Every other state shows its target
             // directly (the snap only keeps the animations' start point current), so it stays

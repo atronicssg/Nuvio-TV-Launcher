@@ -80,10 +80,10 @@ internal object BackupDims {
     val qrSize = 170.dp
     val qrRadius = 10.dp
     const val QR_FILL = 0.84f
-    val restFill = Color.White.copy(alpha = 0.06f)
-    val focusFill = Color.White.copy(alpha = 0.14f)
-    val chipFill = Color.White.copy(alpha = 0.08f)
-    val footFill = Color.White.copy(alpha = 0.04f)
+    val restFill = NuvioPrimitives.white.copy(alpha = 0.06f)
+    val focusFill = NuvioPrimitives.white.copy(alpha = 0.14f)
+    val chipFill = NuvioPrimitives.white.copy(alpha = 0.08f)
+    val footFill = NuvioPrimitives.white.copy(alpha = 0.04f)
 }
 
 /**

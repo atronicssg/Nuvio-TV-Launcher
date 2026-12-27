@@ -5,6 +5,7 @@
 
 package com.nuvio.tv.ui.screens.player
 
+import com.nuvio.tv.ui.theme.NuvioPrimitives
 import com.nuvio.tv.ui.theme.atCut
 import com.nuvio.tv.ui.components.marquee.LocalMarqueeToast
 import com.nuvio.tv.ui.components.marquee.MarqueeLoadingScreen
@@ -667,7 +668,7 @@ fun PlayerScreen(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(Color.Black)
+            .background(NuvioPrimitives.black)
             .focusRequester(containerFocusRequester)
             .focusable()
             .onPreviewKeyEvent { keyEvent ->
@@ -1643,7 +1644,7 @@ fun PlayerScreen(
             Box(
                 modifier = Modifier
                     .fillMaxSize()
-                    .background(Color.Black.copy(alpha = 0.45f))
+                    .background(NuvioPrimitives.black.copy(alpha = 0.45f))
             )
         }
 
@@ -1732,7 +1733,7 @@ fun PlayerScreen(
     Box(
         modifier = Modifier
             .fillMaxSize()
-                    .background(Color.Black.copy(alpha = 0.45f))
+                    .background(NuvioPrimitives.black.copy(alpha = 0.45f))
             )
         }
 
@@ -2244,7 +2245,7 @@ private fun AspectRatioIndicator(text: String) {
     Row(
         modifier = Modifier
             .background(
-                color = Color.Black.copy(alpha = 0.85f),
+                color = NuvioPrimitives.black.copy(alpha = 0.85f),
                 shape = RoundedCornerShape(NuvioTheme.spacing.xl)
             )
             .padding(horizontal = 20.dp, vertical = NuvioTheme.spacing.md),
@@ -2256,7 +2257,7 @@ private fun AspectRatioIndicator(text: String) {
             modifier = Modifier
                 .size(36.dp)
                 .background(
-                    color = Color(0xFF3B3B3B),
+                    color = NuvioPrimitives.lineNeutral,
                     shape = CircleShape
                 ),
             contentAlignment = Alignment.Center
@@ -2264,7 +2265,7 @@ private fun AspectRatioIndicator(text: String) {
             Icon(
                 painter = customAspectPainter,
                 contentDescription = null,
-                tint = Color.White,
+                tint = NuvioPrimitives.white,
                 modifier = Modifier.size(20.dp)
             )
         }
@@ -2278,7 +2279,7 @@ private fun AspectRatioIndicator(text: String) {
                 fontSize = 18.sp,
                 fontWeight = FontWeight.SemiBold
             ),
-            color = Color.White
+            color = NuvioPrimitives.white
         )
     }
 }
@@ -2288,7 +2289,7 @@ private fun StreamSourceIndicator(text: String) {
     Row(
         modifier = Modifier
             .background(
-                color = Color.Black.copy(alpha = 0.82f),
+                color = NuvioPrimitives.black.copy(alpha = 0.82f),
                 shape = atCut(20.dp)
             )
             .padding(horizontal = 14.dp, vertical = NuvioTheme.spacing.sm),
@@ -2297,7 +2298,7 @@ private fun StreamSourceIndicator(text: String) {
         Text(
             text = text,
             style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Medium),
-            color = Color.White,
+            color = NuvioPrimitives.white,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis
         )
@@ -2312,7 +2313,7 @@ private fun PlayerEngineSwitchIndicator(
     Column(
         modifier = Modifier
             .clip(atCut(20.dp))
-            .background(Color.Black.copy(alpha = 0.86f))
+            .background(NuvioPrimitives.black.copy(alpha = 0.86f))
             .padding(horizontal = 22.dp, vertical = NuvioTheme.spacing.lg),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
@@ -2323,13 +2324,13 @@ private fun PlayerEngineSwitchIndicator(
             Icon(
                 imageVector = Icons.Default.SwapHoriz,
                 contentDescription = null,
-                tint = Color.White,
+                tint = NuvioPrimitives.white,
                 modifier = Modifier.size(22.dp)
             )
             Text(
                 text = title,
                 style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.SemiBold),
-                color = Color.White
+                color = NuvioPrimitives.white
             )
         }
 
@@ -2338,7 +2339,7 @@ private fun PlayerEngineSwitchIndicator(
         Text(
             text = message,
             style = MaterialTheme.typography.bodyMedium,
-            color = Color.White.copy(alpha = 0.92f),
+            color = NuvioPrimitives.white.copy(alpha = 0.92f),
             textAlign = TextAlign.Center
         )
     }
@@ -2386,7 +2387,7 @@ private fun PlayerBufferingIndicator(
                     Text(
                         text = torrentBufferingMessage,
                         style = MaterialTheme.typography.labelMedium,
-                        color = Color.White.copy(alpha = 0.8f)
+                        color = NuvioPrimitives.white.copy(alpha = 0.8f)
                     )
                     if (torrentBufferingProgress > 0f) {
                         Spacer(modifier = Modifier.height(NuvioTheme.spacing.sm))
@@ -2395,7 +2396,7 @@ private fun PlayerBufferingIndicator(
                                 .width(200.dp)
                                 .height(3.dp)
                                 .background(
-                                    color = Color.White.copy(alpha = 0.2f),
+                                    color = NuvioPrimitives.white.copy(alpha = 0.2f),
                                     shape = RoundedCornerShape(NuvioTheme.radii.xxs)
                                 )
                         ) {
@@ -2404,7 +2405,7 @@ private fun PlayerBufferingIndicator(
                                     .fillMaxWidth(torrentBufferingProgress.coerceIn(0f, 1f))
                                     .height(3.dp)
                                     .background(
-                                        color = Color.White.copy(alpha = 0.85f),
+                                        color = NuvioPrimitives.white.copy(alpha = 0.85f),
                                         shape = RoundedCornerShape(NuvioTheme.radii.xxs)
                                     )
                             )

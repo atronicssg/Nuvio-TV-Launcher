@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.components
 
+import com.nuvio.tv.ui.theme.NuvioPrimitives
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
@@ -32,7 +33,7 @@ fun MonochromePosterPlaceholder(
         modifier = modifier
             .fillMaxSize()
             .background(NuvioTheme.colors.BackgroundCard)
-            .border(NuvioTheme.spacing.hairline, Color.White.copy(alpha = 0.08f)),
+            .border(NuvioTheme.spacing.hairline, NuvioPrimitives.white.copy(alpha = 0.08f)),
         contentAlignment = Alignment.Center
     ) {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
@@ -47,7 +48,7 @@ fun MonochromePosterPlaceholder(
             Text(
                 text = stringResource(R.string.cw_no_artwork),
                 style = MaterialTheme.typography.labelSmall,
-                color = Color.White.copy(alpha = 0.45f),
+                color = NuvioPrimitives.white.copy(alpha = 0.45f),
                 maxLines = 1
             )
         }

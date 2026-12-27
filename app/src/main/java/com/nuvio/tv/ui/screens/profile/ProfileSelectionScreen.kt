@@ -231,7 +231,7 @@ fun ProfileSelectionScreen(
     val profileBackgroundsById = remember(profileBackgroundCatalog) {
         profileBackgroundCatalog.associateBy { it.id }
     }
-    var focusedAvatarColor by remember { mutableStateOf(Color(0xFF1E88E5)) }
+    var focusedAvatarColor by remember { mutableStateOf(NuvioPrimitives.blue500) }
     var focusedProfileId by remember { mutableStateOf<Int?>(null) }
     var optionsRequest by remember { mutableStateOf<ProfileOptionsRequest?>(null) }
     var profileToDelete by remember { mutableStateOf<UserProfile?>(null) }

@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.screens.addon
 
+import com.nuvio.tv.ui.theme.NuvioPrimitives
 import com.nuvio.tv.ui.theme.atCut
 import android.graphics.Bitmap
 import androidx.activity.compose.BackHandler
@@ -142,7 +143,7 @@ internal fun QrCodeOverlay(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(Color.Black.copy(alpha = 0.85f)),
+            .background(NuvioPrimitives.black.copy(alpha = 0.85f)),
         contentAlignment = Alignment.Center
     ) {
         Column(
@@ -235,7 +236,7 @@ internal fun ConfirmAddonChangesDialog(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(Color.Black.copy(alpha = 0.8f)),
+            .background(NuvioPrimitives.black.copy(alpha = 0.8f)),
         contentAlignment = Alignment.Center
     ) {
         Surface(

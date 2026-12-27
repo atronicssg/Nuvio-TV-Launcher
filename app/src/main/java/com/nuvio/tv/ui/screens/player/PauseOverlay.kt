@@ -488,9 +488,9 @@ private fun Modifier.fadeOutEnd(fadeStart: Float, isRtl: Boolean): Modifier = th
     .graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }
     .drawWithCache {
         val mask = if (isRtl) {
-            Brush.horizontalGradient(0f to Color.Transparent, (1f - fadeStart) to Color.Black)
+            Brush.horizontalGradient(0f to Color.Transparent, (1f - fadeStart) to NuvioPrimitives.black)
         } else {
-            Brush.horizontalGradient(fadeStart to Color.Black, 1f to Color.Transparent)
+            Brush.horizontalGradient(fadeStart to NuvioPrimitives.black, 1f to Color.Transparent)
         }
         onDrawWithContent {
             drawContent()

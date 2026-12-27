@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.screens.detail
 
+import com.nuvio.tv.ui.theme.NuvioPrimitives
 import androidx.compose.foundation.focusable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
@@ -116,14 +117,14 @@ internal fun AboutSheetScaffold(
                     val top = inset + (track - thumb) * (scrollState.value / maxScroll)
                     val x = size.width - 2.dp.toPx()
                     drawLine(
-                        color = Color.White.copy(alpha = 0.07f),
+                        color = NuvioPrimitives.white.copy(alpha = 0.07f),
                         start = Offset(x, inset),
                         end = Offset(x, viewport - inset),
                         strokeWidth = 1.dp.toPx(),
                         cap = StrokeCap.Round
                     )
                     drawLine(
-                        color = Color.White.copy(alpha = 0.30f),
+                        color = NuvioPrimitives.white.copy(alpha = 0.30f),
                         start = Offset(x, top),
                         end = Offset(x, top + thumb),
                         strokeWidth = 2.5.dp.toPx(),

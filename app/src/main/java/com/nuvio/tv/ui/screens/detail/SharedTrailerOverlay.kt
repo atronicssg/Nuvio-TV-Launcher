@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.screens.detail
 
+import com.nuvio.tv.ui.theme.NuvioPrimitives
 import com.nuvio.tv.ui.theme.NuvioTheme
 
 import androidx.compose.animation.AnimatedVisibility
@@ -95,7 +96,7 @@ fun SharedTrailerOverlay(
         Box(
             modifier = Modifier
                 .fillMaxSize()
-                .background(Color.Black)
+                .background(NuvioPrimitives.black)
                 .onPreviewKeyEvent { keyEvent ->
                     if (keyEvent.nativeKeyEvent.action != KeyEvent.ACTION_DOWN) {
                         return@onPreviewKeyEvent false
@@ -190,12 +191,12 @@ fun SharedTrailerOverlay(
                 Text(
                     text = title,
                     style = MaterialTheme.typography.titleLarge,
-                    color = Color.White
+                    color = NuvioPrimitives.white
                 )
                 Text(
                     text = stringResource(R.string.hero_press_back_trailer),
                     style = MaterialTheme.typography.bodySmall,
-                    color = Color.White.copy(alpha = 0.82f)
+                    color = NuvioPrimitives.white.copy(alpha = 0.82f)
                 )
             }
 
@@ -219,7 +220,7 @@ fun SharedTrailerOverlay(
                     Text(
                         text = errorMessage,
                         style = MaterialTheme.typography.bodyMedium,
-                        color = Color.White
+                        color = NuvioPrimitives.white
                     )
                     Button(onClick = onRetry) {
                         Text(text = stringResource(R.string.action_retry))
@@ -284,7 +285,7 @@ fun TrailerSeekOverlay(
                     .fillMaxWidth()
                     .height(6.dp)
                     .clip(RoundedCornerShape(3.dp))
-                    .background(Color.White.copy(alpha = 0.3f))
+                    .background(NuvioPrimitives.white.copy(alpha = 0.3f))
             ) {
                 Box(
                     modifier = Modifier
@@ -305,7 +306,7 @@ fun TrailerSeekOverlay(
                 Text(
                     text = "${formatPlaybackClock(currentPosition, padMinutesUnderHour = true)} / ${formatPlaybackClock(duration, padMinutesUnderHour = true)}",
                     style = MaterialTheme.typography.bodyMedium,
-                    color = Color.White.copy(alpha = 0.9f)
+                    color = NuvioPrimitives.white.copy(alpha = 0.9f)
                 )
             }
         }

@@ -212,7 +212,7 @@ internal fun SimklRemoveConfirmPanel(
     val body = removalBody(title, picker)
     MarqueeCentredPanel(
         onDismissRequest = onCancel,
-        veil = Color.Black.copy(alpha = CONFIRM_VEIL_ALPHA),
+        veil = NuvioPrimitives.black.copy(alpha = CONFIRM_VEIL_ALPHA),
         width = CONFIRM_WIDTH,
         initialFocus = cancelFocus
     ) {

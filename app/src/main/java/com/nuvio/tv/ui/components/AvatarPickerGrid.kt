@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.components
 
+import com.nuvio.tv.ui.theme.NuvioPrimitives
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -324,7 +325,7 @@ private fun AddFromPhoneGridItem(
     val tokens = NuvioTheme.marquee.profiles
     var isFocused by remember { mutableStateOf(false) }
     val restingRing = remember {
-        Border(border = BorderStroke(ADD_RING_WIDTH, Color.White.copy(alpha = ADD_RING_ALPHA)), shape = CircleShape)
+        Border(border = BorderStroke(ADD_RING_WIDTH, NuvioPrimitives.white.copy(alpha = ADD_RING_ALPHA)), shape = CircleShape)
     }
     MarqueeCard(
         onClick = onClick,
@@ -333,7 +334,7 @@ private fun AddFromPhoneGridItem(
         shape = CircleShape,
         ringGap = tokens.pickerRingGap,
         edge = restingRing,
-        containerColor = Color.White.copy(alpha = if (isFocused) ADD_FILL_FOCUSED_ALPHA else ADD_FILL_ALPHA),
+        containerColor = NuvioPrimitives.white.copy(alpha = if (isFocused) ADD_FILL_FOCUSED_ALPHA else ADD_FILL_ALPHA),
         focusedScale = tokens.pickerFocusScale,
         modifier = Modifier
             .wrapContentSize()
@@ -351,7 +352,7 @@ private fun AddFromPhoneGridItem(
         Icon(
             painter = painterResource(R.drawable.ic_add_from_phone),
             contentDescription = stringResource(R.string.profile_add_from_phone),
-            tint = Color.White,
+            tint = NuvioPrimitives.white,
             modifier = Modifier.align(Alignment.Center).size(ADD_ICON_SIZE)
         )
     }

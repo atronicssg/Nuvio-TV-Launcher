@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.screens.player
 
+import com.nuvio.tv.ui.theme.NuvioPrimitives
 import android.os.SystemClock
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
@@ -215,7 +216,7 @@ fun PlaybackStatsOverlay(
                     text = stringResource(R.string.player_stats_hint),
                     style = MaterialTheme.typography.labelMedium,
                     letterSpacing = 0.4.sp,
-                    color = Color.White.copy(alpha = 0.5f)
+                    color = NuvioPrimitives.white.copy(alpha = 0.5f)
                 )
             }
             PanelRule()
@@ -231,7 +232,7 @@ fun PlaybackStatsOverlay(
                             Text(
                                 text = stringResource(R.string.player_stats_unavailable_mpv),
                                 style = statsTextStyle(),
-                                color = Color.White.copy(alpha = 0.72f),
+                                color = NuvioPrimitives.white.copy(alpha = 0.72f),
                                 modifier = Modifier.padding(top = 8.dp)
                             )
                         }
@@ -254,7 +255,7 @@ private fun StatsSectionHeader(text: String) {
         style = MaterialTheme.typography.labelSmall,
         fontWeight = FontWeight.SemiBold,
         letterSpacing = 1.6.sp,
-        color = Color.White.copy(alpha = 0.5f),
+        color = NuvioPrimitives.white.copy(alpha = 0.5f),
         modifier = Modifier.padding(top = 8.dp, bottom = 3.dp)
     )
 }
@@ -266,14 +267,14 @@ private fun StatsRowLine(row: StatsRow) {
         StatsDot.GOOD -> osd.statsGood
         StatsDot.WARN -> osd.statsWarn
         StatsDot.BAD -> osd.statsBad
-        StatsDot.NONE -> Color.White
+        StatsDot.NONE -> NuvioPrimitives.white
     }
     val textStyle = statsTextStyle()
     Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
         Text(
             text = row.label,
             style = textStyle,
-            color = Color.White.copy(alpha = 0.72f),
+            color = NuvioPrimitives.white.copy(alpha = 0.72f),
             maxLines = 1,
             softWrap = false
         )
