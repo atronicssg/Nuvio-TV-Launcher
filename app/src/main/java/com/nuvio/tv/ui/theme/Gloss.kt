@@ -3,6 +3,7 @@ package com.nuvio.tv.ui.theme
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Outline
@@ -69,7 +70,7 @@ private fun DrawScope.fillOutline(outline: Outline, brush: Brush) {
         is Outline.Rounded -> drawRoundRect(
             brush = brush,
             topLeft = Offset(outline.roundRect.left, outline.roundRect.top),
-            size = outline.roundRect.size,
+            size = Size(outline.roundRect.width, outline.roundRect.height),
             cornerRadius = outline.roundRect.topLeftCornerRadius
         )
         is Outline.Generic -> drawPath(outline.path, brush)
