@@ -46,7 +46,9 @@ import androidx.tv.material3.Card
 import androidx.tv.material3.CardDefaults
 import androidx.tv.material3.Icon
 import androidx.tv.material3.Text
+import com.nuvio.tv.ui.theme.GlossStyle
 import com.nuvio.tv.ui.theme.NuvioPrimitives
+import com.nuvio.tv.ui.theme.gloss
 import com.nuvio.tv.ui.theme.NuvioTheme
 
 // Marquee card (spec §Components "Landscape card"): the focusable shell every Marquee screen's
@@ -98,7 +100,7 @@ internal fun MarqueeCard(
     // their own edge keep it.
     val restEdge = remember(cardShape, edge) {
         if (edge == Border.None) {
-            Border(border = BorderStroke(1.dp, Color.White.copy(alpha = 0.10f)), shape = cardShape)
+            Border(border = BorderStroke(1.dp, NuvioPrimitives.edge), shape = cardShape)
         } else {
             edge
         }
@@ -123,7 +125,10 @@ internal fun MarqueeCard(
         scale = CardDefaults.scale(focusedScale = 1f),
         glow = CardDefaults.glow()
     ) {
-        Box(modifier = Modifier.fillMaxSize().clip(cardShape), content = content)
+        Box(
+            modifier = Modifier.fillMaxSize().clip(cardShape).gloss(cardShape, GlossStyle.Edge, overContent = true),
+            content = content
+        )
     }
 }
 

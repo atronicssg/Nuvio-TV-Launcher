@@ -3,6 +3,7 @@ package com.nuvio.tv.ui.components
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalContext
 import com.nuvio.tv.ui.theme.NuvioTheme
+import com.nuvio.tv.ui.theme.gloss
 
 import com.nuvio.tv.ui.util.holdReleaseGuard
 import androidx.compose.foundation.background
@@ -72,6 +73,7 @@ fun NuvioDialog(
                 .heightIn(max = maxDialogHeight)
                 .clip(containerShape)
                 .then(backgroundModifier)
+                .gloss(containerShape)
                 .then(
                     if (containerBorderColor != null) {
                         Modifier.border(containerBorderWidth, containerBorderColor, containerShape)

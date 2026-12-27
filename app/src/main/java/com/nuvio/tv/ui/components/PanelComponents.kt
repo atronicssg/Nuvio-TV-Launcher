@@ -71,7 +71,9 @@ import androidx.tv.material3.CardDefaults
 import androidx.tv.material3.Icon
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
+import com.nuvio.tv.ui.theme.GlossStyle
 import com.nuvio.tv.ui.theme.NuvioPrimitives
+import com.nuvio.tv.ui.theme.gloss
 import com.nuvio.tv.ui.theme.NuvioTheme
 import kotlinx.coroutines.delay
 
@@ -96,6 +98,7 @@ internal fun CompactPanel(
         modifier = modifier
             .clip(atCut(20.dp))
             .background(color)
+            .gloss(atCut(20.dp))
             .padding(contentPadding),
         content = content
     )
@@ -116,7 +119,7 @@ internal fun PanelRule(below: Dp = 10.dp) {
         modifier = Modifier
             .fillMaxWidth()
             .height(1.dp)
-            .background(Color.White.copy(alpha = 0.12f))
+            .background(NuvioPrimitives.rule)
     )
     Spacer(modifier = Modifier.height(below))
 }
@@ -295,6 +298,7 @@ internal fun PlayerPanelRow(
             .alpha(if (enabled) 1f else DISABLED_ROW_ALPHA)
             .clip(atCut(10.dp))
             .background(bgColor)
+            .gloss(atCut(10.dp), if (isFocused) GlossStyle.Full else GlossStyle.Edge)
             .then(if (focusRequester != null) Modifier.focusRequester(focusRequester) else Modifier)
             .onFocusChanged {
                 isFocused = it.isFocused
@@ -722,6 +726,7 @@ internal fun PanelPill(
                     else -> tokens.segmentFill
                 }
             )
+            .gloss(CircleShape)
             .onFocusChanged { isFocused = it.isFocused }
             .clickable(
                 enabled = enabled,
