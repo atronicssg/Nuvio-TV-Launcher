@@ -4561,4 +4561,20 @@
     <string name="layout_detail_group_episodes" translatable="false">Episodes</string>
     <string name="layout_detail_group_trailers" translatable="false">Trailers</string>
     <string name="layout_detail_group_metadata" translatable="false">Metadata</string>
+    <string name="guide_step_of" translatable="false">Step %1$d of %2$d</string>
+    <string name="guide_next" translatable="false">Next</string>
+    <string name="guide_done" translatable="false">Done</string>
+    <string name="guide_skip" translatable="false">Skip setup</string>
+    <string name="guide_open_settings" translatable="false">Open Settings</string>
+    <string name="guide_welcome_title" translatable="false">Welcome to Nuvio AT</string>
+    <string name="guide_welcome_body" translatable="false">Four quick things make this TV feel right. Each one is optional and can be changed later in Settings. Press Back at any time to skip.</string>
+    <string name="guide_tmdb_title" translatable="false">Add your TMDB key</string>
+    <string name="guide_tmdb_body" translatable="false">A free TMDB key gives posters, cast, logos and synopses in your language. Without it some pages look empty.</string>
+    <string name="guide_tmdb_action" translatable="false">Add a TMDB key</string>
+    <string name="guide_subs_title" translatable="false">Pick your subtitle language</string>
+    <string name="guide_subs_body" translatable="false">In Settings, Playback, Subtitles, choose a preferred language and Nuvio AT will select those subtitles by itself when a film or show starts.</string>
+    <string name="guide_home_title" translatable="false">Make the Home button open Nuvio AT</string>
+    <string name="guide_home_body" translatable="false">In Settings, Launcher, turn on the home override so the remote\'s Home button brings you here instead of the TV\'s own launcher. Hold Home to reach the original.</string>
+    <string name="guide_speed_title" translatable="false">Speed up this app</string>
+    <string name="guide_speed_body" translatable="false">In Settings, Advanced, choose Speed up this app. It compiles Nuvio AT in the background (a few minutes) so menus and posters feel smoother. You can keep watching meanwhile.</string>
 </resources>

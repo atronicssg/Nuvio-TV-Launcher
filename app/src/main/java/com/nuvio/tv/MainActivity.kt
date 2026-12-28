@@ -26,6 +26,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameNanos
@@ -1090,6 +1091,28 @@ class MainActivity : ComponentActivity() {
                         if (com.nuvio.tv.ui.components.AtIntro.visible.value) {
                             com.nuvio.tv.ui.components.AtIntroOverlay(
                                 onFinished = com.nuvio.tv.ui.components.AtIntro::skip
+                            )
+                        }
+                        val guideSeen by remember(appOnboardingDataStore) {
+                            appOnboardingDataStore.hasSeenSetupGuide.map<Boolean, Boolean?> { it }
+                        }.collectAsState(initial = null)
+                        if (guideSeen == false && !com.nuvio.tv.ui.components.AtIntro.visible.value) {
+                            val guideScope = rememberCoroutineScope()
+                            val finishGuide: () -> Unit = {
+                                guideScope.launch { appOnboardingDataStore.setHasSeenSetupGuide(true) }
+                            }
+                            com.nuvio.tv.ui.screens.onboarding.SetupGuide(
+                                onAction = { action ->
+                                    finishGuide()
+                                    when (action) {
+                                        com.nuvio.tv.ui.screens.onboarding.SetupGuideAction.TMDB_KEY ->
+                                            navController.openSettingsAt(SettingsEntry.TMDB_KEY) {
+                                                navigate(Screen.Settings.route)
+                                            }
+                                        else -> navController.navigate(Screen.Settings.route)
+                                    }
+                                },
+                                onDone = finishGuide
                             )
                         }
                     }

@@ -33,4 +33,17 @@ class AppOnboardingDataStore @Inject constructor(
             prefs[hasSeenAuthQrOnFirstLaunchKey] = value
         }
     }
+
+    private val hasSeenSetupGuideKey = booleanPreferencesKey("has_seen_setup_guide")
+
+    /** The one-time setup guide; null-safe default false so an upgrade shows it once. */
+    val hasSeenSetupGuide: Flow<Boolean> = dataStore.data.map { prefs ->
+        prefs[hasSeenSetupGuideKey] ?: false
+    }
+
+    suspend fun setHasSeenSetupGuide(value: Boolean) {
+        dataStore.edit { prefs ->
+            prefs[hasSeenSetupGuideKey] = value
+        }
+    }
 }
