@@ -32,6 +32,7 @@ import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Link
 import androidx.compose.material.icons.filled.Palette
 import androidx.compose.material.icons.filled.People
+import androidx.compose.material.icons.filled.Speed
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.TrackChanges
 import androidx.compose.material.icons.rounded.PlayArrow
@@ -123,6 +124,7 @@ private fun settingsSectionSpec(category: SettingsCategory): SettingsSectionSpec
     SettingsCategory.BACKUP -> SettingsSectionSpec(category, stringResource(R.string.settings_backup), Icons.Default.CloudUpload)
     SettingsCategory.ABOUT -> SettingsSectionSpec(category, stringResource(R.string.about_title), Icons.Default.Info)
     SettingsCategory.ADVANCED -> SettingsSectionSpec(category, stringResource(R.string.settings_advanced), Icons.Default.Build)
+    SettingsCategory.DIAGNOSTICS -> SettingsSectionSpec(category, stringResource(R.string.diag_page_title), Icons.Default.Speed)
     SettingsCategory.DEBUG -> SettingsSectionSpec(category, stringResource(R.string.settings_debug), Icons.Default.BugReport)
 }
 
@@ -645,6 +647,7 @@ private fun SettingsDetailPane(
             onUpdatePanelOpened = onPanelOpened
         )
         SettingsCategory.ADVANCED -> AdvancedSettingsContent(initialFocusRequester = initialFocusRequester)
+        SettingsCategory.DIAGNOSTICS -> DiagnosticsSettingsContent(initialFocusRequester = initialFocusRequester)
         SettingsCategory.DEBUG -> DebugSettingsContent(initialFocusRequester = initialFocusRequester)
     }
 }

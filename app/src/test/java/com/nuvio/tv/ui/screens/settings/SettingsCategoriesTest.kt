@@ -7,6 +7,7 @@ import com.nuvio.tv.ui.screens.settings.SettingsCategory.APPEARANCE
 import com.nuvio.tv.ui.screens.settings.SettingsCategory.BACKUP
 import com.nuvio.tv.ui.screens.settings.SettingsCategory.CONTENT_DISCOVERY
 import com.nuvio.tv.ui.screens.settings.SettingsCategory.DEBUG
+import com.nuvio.tv.ui.screens.settings.SettingsCategory.DIAGNOSTICS
 import com.nuvio.tv.ui.screens.settings.SettingsCategory.INTEGRATION
 import com.nuvio.tv.ui.screens.settings.SettingsCategory.LAYOUT
 import com.nuvio.tv.ui.screens.settings.SettingsCategory.PLAYBACK
@@ -20,7 +21,7 @@ class SettingsCategoriesTest {
     @Test
     fun `the primary profile sees every category in rail order, Debug last in a debug build`() {
         assertEquals(
-            listOf(ACCOUNT, PROFILES, APPEARANCE, LAYOUT, CONTENT_DISCOVERY, INTEGRATION, PLAYBACK, BACKUP, ABOUT, ADVANCED, DEBUG),
+            listOf(ACCOUNT, PROFILES, APPEARANCE, LAYOUT, CONTENT_DISCOVERY, INTEGRATION, PLAYBACK, BACKUP, ABOUT, ADVANCED, DIAGNOSTICS, DEBUG),
             visibleSettingsCategories(isPrimaryProfile = true, isDebugBuild = true, hasTrackers = false)
         )
     }
@@ -28,7 +29,7 @@ class SettingsCategoriesTest {
     @Test
     fun `a release build has no Debug`() {
         assertEquals(
-            listOf(ACCOUNT, PROFILES, APPEARANCE, LAYOUT, CONTENT_DISCOVERY, INTEGRATION, PLAYBACK, BACKUP, ABOUT, ADVANCED),
+            listOf(ACCOUNT, PROFILES, APPEARANCE, LAYOUT, CONTENT_DISCOVERY, INTEGRATION, PLAYBACK, BACKUP, ABOUT, ADVANCED, DIAGNOSTICS),
             visibleSettingsCategories(isPrimaryProfile = true, isDebugBuild = false, hasTrackers = false)
         )
     }
@@ -36,7 +37,7 @@ class SettingsCategoriesTest {
     @Test
     fun `a build with a tracker shows Trackers after Integrations, on every profile`() {
         assertEquals(
-            listOf(APPEARANCE, LAYOUT, CONTENT_DISCOVERY, INTEGRATION, TRACKERS, PLAYBACK, ABOUT, ADVANCED),
+            listOf(APPEARANCE, LAYOUT, CONTENT_DISCOVERY, INTEGRATION, TRACKERS, PLAYBACK, ABOUT, ADVANCED, DIAGNOSTICS),
             visibleSettingsCategories(isPrimaryProfile = false, isDebugBuild = false, hasTrackers = true)
         )
     }
@@ -44,7 +45,7 @@ class SettingsCategoriesTest {
     @Test
     fun `another profile loses Account, Profiles and Backup`() {
         assertEquals(
-            listOf(APPEARANCE, LAYOUT, CONTENT_DISCOVERY, INTEGRATION, PLAYBACK, ABOUT, ADVANCED),
+            listOf(APPEARANCE, LAYOUT, CONTENT_DISCOVERY, INTEGRATION, PLAYBACK, ABOUT, ADVANCED, DIAGNOSTICS),
             visibleSettingsCategories(isPrimaryProfile = false, isDebugBuild = false, hasTrackers = false)
         )
     }

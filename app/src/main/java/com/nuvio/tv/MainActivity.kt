@@ -737,6 +737,8 @@ class MainActivity : ComponentActivity() {
                     val navBackStackEntry by navController.currentBackStackEntryAsState()
                     val actualRoute = navBackStackEntry?.destination?.route
                     val currentRoute = optimisticRoute ?: actualRoute
+                    // The frame meter files each frame under the screen that is open.
+                    LaunchedEffect(actualRoute) { com.nuvio.tv.core.system.FrameMeter.screen = actualRoute.orEmpty() }
 
                     // Spec 62 H3: never return over playback; the idle time starts again when it
                     // ends. Collected in an effect, so a playback change does not recompose here.

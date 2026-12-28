@@ -647,6 +647,30 @@
     <string name="advanced_clear_image_cache_subtitle">Remove cached posters, artwork, and catalog data, then reload Home with fresh images</string>
     <string name="advanced_clear_image_cache_working">Clearing…</string>
     <string name="advanced_clear_image_cache_done">Cache cleared — Home is refreshing</string>
+    <string name="diag_page_title" translatable="false">Diagnostics</string>
+    <string name="diag_page_subtitle" translatable="false">What this app and TV are doing. Nothing here leaves the TV.</string>
+    <string name="diag_section_meter" translatable="false">Frame meter</string>
+    <string name="diag_meter_title" translatable="false">Measure smoothness</string>
+    <string name="diag_meter_help" translatable="false">Start it, use the app as normal (Home, a detail page, search, settings), then come back and stop it. Frames over the display budget are janky.</string>
+    <string name="diag_meter_start" translatable="false">Start</string>
+    <string name="diag_meter_stop" translatable="false">Running, press to stop</string>
+    <string name="diag_meter_total" translatable="false">All screens</string>
+    <string name="diag_meter_none" translatable="false">No frames measured yet.</string>
+    <string name="diag_meter_line" translatable="false">%1$d frames, %2$s%% janky. Typical %3$s ms, 90%% under %4$s ms, 99%% under %5$s ms, worst %6$s ms.</string>
+    <string name="diag_meter_janky" translatable="false">%1$s%% janky</string>
+    <string name="diag_section_app" translatable="false">This app</string>
+    <string name="diag_version" translatable="false">Version</string>
+    <string name="diag_compile" translatable="false">Compiled for speed</string>
+    <string name="diag_compile_help" translatable="false">Press to check again. Use "Speed up this app" in the Apps tab memory dialog to compile.</string>
+    <string name="diag_compile_yes" translatable="false">Yes (%1$s)</string>
+    <string name="diag_compile_no" translatable="false">Not yet (%1$s)</string>
+    <string name="diag_unknown" translatable="false">Unknown</string>
+    <string name="diag_section_tv" translatable="false">This TV</string>
+    <string name="diag_model" translatable="false">Model</string>
+    <string name="diag_android" translatable="false">Android</string>
+    <string name="diag_memory" translatable="false">Memory</string>
+    <string name="diag_memory_help" translatable="false">Press to refresh.</string>
+    <string name="diag_display" translatable="false">Display</string>
     <string name="settings_debug">Debug</string>
     <string name="settings_account_section_subtitle">Account and sync status</string>
     <string name="account_stat_addons">addons</string>

@@ -18,6 +18,7 @@ internal enum class SettingsCategory {
     BACKUP,
     ABOUT,
     ADVANCED,
+    DIAGNOSTICS,
     DEBUG
 }
 
