@@ -53,34 +53,45 @@ data class NuvioFocusTokens(
 )
 
 object NuvioMotion {
-    val tokens = NuvioMotionTokens(
+    private val easings = NuvioMotionEasings(
+        standard = FastOutSlowInEasing,
+        emphasized = CubicBezierEasing(0.2f, 0f, 0f, 1f),
+        decelerate = LinearOutSlowInEasing,
+        accelerate = CubicBezierEasing(0.4f, 0f, 1f, 1f)
+    )
+
+    // Lean: no transitions on low-power boxes. `fast` stays: NuvioScrollDefaults reads it as a
+    // spring stiffness (it must stay above zero); [focusTween] is instant.
+    private val lean = NuvioMotionTokens(
         durations = NuvioMotionDurations(
-            instant = 0,
-            // Nuvio AT: no transitions on low-power boxes. `fast` stays: NuvioScrollDefaults reads it as a
-            // spring stiffness (it must stay above zero); [focusTween] is instant like the rest.
-            quick = 0,
-            fast = 180,
-            medium = 0,
-            slow = 0,
-            overlay = 0,
-            hero = 0,
-            shimmer = 1200
+            instant = 0, quick = 0, fast = 180, medium = 0, slow = 0, overlay = 0, hero = 0, shimmer = 1200
         ),
-        easings = NuvioMotionEasings(
-            standard = FastOutSlowInEasing,
-            emphasized = CubicBezierEasing(0.2f, 0f, 0f, 1f),
-            decelerate = LinearOutSlowInEasing,
-            accelerate = CubicBezierEasing(0.4f, 0f, 1f, 1f)
-        ),
+        easings = easings,
         focusScale = 1f,
         selectedScale = 1f,
         pressedScale = 1f,
         reducedMotionScale = 1f
     )
 
+    // Rich: the original Nuvio timings and focus zoom.
+    private val rich = NuvioMotionTokens(
+        durations = NuvioMotionDurations(
+            instant = 0, quick = 125, fast = 180, medium = 350, slow = 450, overlay = 400, hero = 450, shimmer = 1200
+        ),
+        easings = easings,
+        focusScale = 1.02f,
+        selectedScale = 1.01f,
+        pressedScale = 0.98f,
+        reducedMotionScale = 1f
+    )
+
+    val tokens: NuvioMotionTokens
+        get() = if (NuvioEffects.rich) rich else lean
+
     fun <T> quickTween(): TweenSpec<T> = tween(tokens.durations.quick, easing = tokens.easings.standard)
 
-    fun <T> focusTween(): TweenSpec<T> = tween(0)
+    fun <T> focusTween(): TweenSpec<T> =
+        if (NuvioEffects.rich) tween(tokens.durations.fast, easing = tokens.easings.standard) else tween(0)
 
     fun <T> mediumTween(): TweenSpec<T> = tween(tokens.durations.medium, easing = tokens.easings.standard)
 

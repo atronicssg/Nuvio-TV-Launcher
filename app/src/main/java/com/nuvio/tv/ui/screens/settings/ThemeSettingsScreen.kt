@@ -159,6 +159,22 @@ fun ThemeSettingsContent(
             )
         }
 
+        item(key = "appearance_effects") {
+            val effectsContext = androidx.compose.ui.platform.LocalContext.current
+            var richEffects by androidx.compose.runtime.remember {
+                androidx.compose.runtime.mutableStateOf(com.nuvio.tv.ui.theme.NuvioEffects.rich)
+            }
+            SettingsSwitchRow(
+                title = stringResource(R.string.appearance_effects_title),
+                subtitle = stringResource(R.string.appearance_effects_subtitle),
+                checked = richEffects,
+                onCheckedChange = {
+                    richEffects = it
+                    com.nuvio.tv.ui.theme.NuvioEffects.set(effectsContext, it)
+                }
+            )
+        }
+
         item(key = "appearance_font_section") {
             SettingsSectionLabel(text = stringResource(R.string.appearance_section_font_language))
         }

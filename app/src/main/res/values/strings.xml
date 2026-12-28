@@ -4577,4 +4577,6 @@
     <string name="guide_home_body" translatable="false">In Settings, Launcher, turn on the home override so the remote\'s Home button brings you here instead of the TV\'s own launcher. Hold Home to reach the original.</string>
     <string name="guide_speed_title" translatable="false">Speed up this app</string>
     <string name="guide_speed_body" translatable="false">In Settings, Advanced, choose Speed up this app. It compiles Nuvio AT in the background (a few minutes) so menus and posters feel smoother. You can keep watching meanwhile.</string>
+    <string name="appearance_effects_title" translatable="false">Rich effects</string>
+    <string name="appearance_effects_subtitle" translatable="false">Screen fades, a small zoom and a glow on the focused card. Smoother to look at, a little heavier: leave off on a 2 GB TV. Applies to screens opened after changing it.</string>
 </resources>

@@ -43,12 +43,14 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
 import androidx.tv.material3.Border
 import androidx.tv.material3.Card
+import androidx.tv.material3.Glow
 import androidx.tv.material3.CardDefaults
 import androidx.tv.material3.Icon
 import androidx.tv.material3.Text
 import com.nuvio.tv.ui.theme.GlossStyle
 import com.nuvio.tv.ui.theme.NuvioPrimitives
 import com.nuvio.tv.ui.theme.gloss
+import com.nuvio.tv.ui.theme.NuvioEffects
 import com.nuvio.tv.ui.theme.NuvioTheme
 
 // Marquee card (spec §Components "Landscape card"): the focusable shell every Marquee screen's
@@ -121,9 +123,18 @@ internal fun MarqueeCard(
             focusedContainerColor = focusedFill
         ),
         border = CardDefaults.border(border = restEdge, focusedBorder = if (showFocusChrome) ring else Border.None),
-        // Nuvio AT: no focus zoom or glow (each focused card was an extra layer and shadow).
-        scale = CardDefaults.scale(focusedScale = 1f),
-        glow = CardDefaults.glow()
+        // Nuvio AT: Lean (default) has no focus zoom or glow (each focused card was an extra layer
+        // and shadow); Rich (Settings, Appearance) brings both back.
+        scale = CardDefaults.scale(
+            focusedScale = if (NuvioEffects.rich && showFocusChrome) focusedScale else 1f
+        ),
+        glow = if (NuvioEffects.rich) {
+            CardDefaults.glow(
+                focusedGlow = Glow(elevationColor = glowColor, elevation = marquee.glowCardElevation)
+            )
+        } else {
+            CardDefaults.glow()
+        }
     ) {
         Box(
             modifier = Modifier.fillMaxSize().clip(cardShape).gloss(cardShape, GlossStyle.Edge, overContent = true),
