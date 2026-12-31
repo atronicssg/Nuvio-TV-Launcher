@@ -4582,4 +4582,6 @@
     <string name="exit_app_title" translatable="false">Exit Nuvio AT</string>
     <string name="exit_app_subtitle" translatable="false">Closes the app and goes back to the TV\'s own home screen. Back on Nuvio AT\'s Home never exits when it is the TV\'s home.</string>
     <string name="exit_app_value" translatable="false">Exit</string>
+    <string name="appearance_icon_tabs_title" translatable="false">Icon tabs</string>
+    <string name="appearance_icon_tabs_subtitle" translatable="false">The top bar shows icons; the name opens beside the icon you are on. Applies the next time the bar is drawn (open another screen).</string>
 </resources>

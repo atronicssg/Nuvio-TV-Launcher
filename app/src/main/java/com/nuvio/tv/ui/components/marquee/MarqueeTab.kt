@@ -20,6 +20,8 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.RectangleShape
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.res.stringResource
 import androidx.tv.material3.ClickableSurfaceDefaults
@@ -47,7 +49,8 @@ internal fun MarqueeTab(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     count: String? = null,
-    locked: Boolean = false
+    locked: Boolean = false,
+    icon: ImageVector? = null
 ) {
     val marquee = NuvioTheme.marquee
     val bar = marquee.topBar
@@ -115,6 +118,15 @@ internal fun MarqueeTab(
                     contentDescription = stringResource(R.string.top_bar_tab_locked),
                     modifier = Modifier.size(bar.tabLockSize)
                 )
+            }
+        } else if (icon != null && count == null) {
+            // Icon tab: the label opens beside the icon only while focused.
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Icon(imageVector = icon, contentDescription = shownLabel, modifier = Modifier.size(24.dp))
+                if (isFocused) Text(text = shownLabel, style = tabStyle, maxLines = 1)
             }
         } else if (count == null) {
             Text(text = shownLabel, style = tabStyle, maxLines = 1)

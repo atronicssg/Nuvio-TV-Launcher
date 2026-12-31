@@ -159,6 +159,21 @@ fun ThemeSettingsContent(
             )
         }
 
+        item(key = "appearance_icon_tabs") {
+            val tabsContext = androidx.compose.ui.platform.LocalContext.current
+            var iconTabs by androidx.compose.runtime.remember {
+                androidx.compose.runtime.mutableStateOf(com.nuvio.tv.ui.theme.NuvioEffects.iconTabs)
+            }
+            SettingsSwitchRow(
+                title = stringResource(R.string.appearance_icon_tabs_title),
+                subtitle = stringResource(R.string.appearance_icon_tabs_subtitle),
+                checked = iconTabs,
+                onCheckedChange = {
+                    iconTabs = it
+                    com.nuvio.tv.ui.theme.NuvioEffects.setIconTabs(tabsContext, it)
+                }
+            )
+        }
         item(key = "appearance_effects") {
             val effectsContext = androidx.compose.ui.platform.LocalContext.current
             var richEffects by androidx.compose.runtime.remember {

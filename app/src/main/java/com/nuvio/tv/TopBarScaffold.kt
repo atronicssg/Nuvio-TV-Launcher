@@ -30,6 +30,18 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
+import com.nuvio.tv.ui.theme.NuvioEffects
+import com.nuvio.tv.ui.screens.apps.exitApp
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.material.icons.filled.VideoLibrary
+import androidx.compose.material.icons.filled.SportsSoccer
+import androidx.compose.material.icons.filled.Search
+import androidx.compose.material.icons.filled.PowerSettingsNew
+import androidx.compose.material.icons.filled.LiveTv
+import androidx.compose.material.icons.filled.Home
+import androidx.compose.material.icons.filled.GridView
+import androidx.compose.material.icons.filled.Explore
+import androidx.compose.material.icons.filled.Apps
 import androidx.compose.material.icons.filled.FilterAlt
 import androidx.compose.material.icons.filled.FileDownload
 import androidx.compose.material.icons.filled.Settings
@@ -426,10 +438,19 @@ private fun TopBar(
                         selected = tab.route == selectedRoute,
                         onClick = { onTabClick(tab.route) },
                         locked = tab.route in blockedRoutes,
+                        icon = if (NuvioEffects.iconTabs) topBarTabIcon(tab.route) else null,
                         modifier = Modifier.focusRequester(tabFocusRequesters.getValue(tab.route))
                     )
                 }
             }
+            // Exit sits beside the last tab (Settings): closes the app, or opens the TV's home.
+            val exitContext = LocalContext.current
+            MarqueeTab(
+                label = stringResource(R.string.exit_app_value),
+                selected = false,
+                onClick = { exitApp(exitContext) },
+                icon = if (NuvioEffects.iconTabs) Icons.Filled.PowerSettingsNew else null
+            )
             Spacer(modifier = Modifier.weight(1f))
             Row(
                 verticalAlignment = Alignment.CenterVertically,
@@ -454,6 +475,20 @@ private fun TopBar(
 }
 
 private val TOP_BAR_LOGO_HEIGHT = 28.dp
+
+/** One icon per top-level tab; unknown routes show their text. */
+private fun topBarTabIcon(route: String): ImageVector? = when (route) {
+    Screen.Home.route -> Icons.Filled.Home
+    Screen.Browse.route -> Icons.Filled.GridView
+    Screen.LiveTv.route -> Icons.Filled.LiveTv
+    Screen.Search.route -> Icons.Filled.Search
+    Screen.Discover.route -> Icons.Filled.Explore
+    Screen.Library.route -> Icons.Filled.VideoLibrary
+    Screen.Apps.route -> Icons.Filled.Apps
+    Screen.Sports.route -> Icons.Filled.SportsSoccer
+    Screen.Settings.route -> Icons.Filled.Settings
+    else -> null
+}
 
 /** Opens the TV's own settings (Wi-Fi, display, sound, apps), beside the profile picture. */
 @Composable
