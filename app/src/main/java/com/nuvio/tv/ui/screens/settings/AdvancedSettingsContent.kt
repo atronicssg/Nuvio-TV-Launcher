@@ -404,6 +404,15 @@ private fun LazyListScope.generalItems(
     item(key = "set_home") {
         SetHomeScreenRow(Modifier.optionalFocusRequester(initialFocusRequester))
     }
+    item(key = "exit_app") {
+        val exitContext = LocalContext.current
+        SettingsValueRow(
+            title = stringResource(R.string.exit_app_title),
+            subtitle = stringResource(R.string.exit_app_subtitle),
+            value = stringResource(R.string.exit_app_value),
+            onClick = { com.nuvio.tv.ui.screens.apps.exitApp(exitContext) }
+        )
+    }
     item(key = "general_section") {
         SettingsSectionLabel(text = stringResource(R.string.advanced_section_navigation))
     }

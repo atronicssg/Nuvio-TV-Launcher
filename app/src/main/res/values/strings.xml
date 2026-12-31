@@ -4579,4 +4579,7 @@
     <string name="guide_speed_body" translatable="false">In Settings, Advanced, choose Speed up this app. It compiles Nuvio AT in the background (a few minutes) so menus and posters feel smoother. You can keep watching meanwhile.</string>
     <string name="appearance_effects_title" translatable="false">Rich effects</string>
     <string name="appearance_effects_subtitle" translatable="false">Screen fades, a small zoom and a glow on the focused card. Smoother to look at, a little heavier: leave off on a 2 GB TV. Applies to screens opened after changing it.</string>
+    <string name="exit_app_title" translatable="false">Exit Nuvio AT</string>
+    <string name="exit_app_subtitle" translatable="false">Closes the app and goes back to the TV\'s own home screen. Back on Nuvio AT\'s Home never exits when it is the TV\'s home.</string>
+    <string name="exit_app_value" translatable="false">Exit</string>
 </resources>
