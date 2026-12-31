@@ -265,6 +265,12 @@ internal fun SubtitleSelectionOverlay(
                 isOwnSsaStyle = isOwnSsaStyle
             )
         } else {
+            // The delay used to sit only inside Subtitle Style; it is one press from the list too.
+            SubtitleDelayRow(
+                value = formatSubtitleDelay(subtitleDelayMs),
+                focusRequester = remember { FocusRequester() },
+                onClick = { onEvent(PlayerEvent.OnShowSubtitleDelayOverlay) }
+            )
             LazyColumn(
                 state = listState,
                 verticalArrangement = Arrangement.spacedBy(6.dp),
