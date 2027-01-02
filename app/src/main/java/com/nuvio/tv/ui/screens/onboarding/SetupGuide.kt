@@ -30,7 +30,7 @@ import com.nuvio.tv.R
 import com.nuvio.tv.ui.theme.NuvioTheme
 
 /** What a step's second button does: nothing, add the TMDB key, or open Settings. */
-internal enum class SetupGuideAction { NONE, TMDB_KEY, SETTINGS }
+enum class SetupGuideAction { NONE, TMDB_KEY, SETTINGS }
 
 private data class SetupStep(
     val title: Int,
