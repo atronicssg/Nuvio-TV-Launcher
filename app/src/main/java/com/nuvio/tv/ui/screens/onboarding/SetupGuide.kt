@@ -73,14 +73,20 @@ fun SetupGuide(
     ) {
         Text(
             text = stringResource(R.string.guide_step_of, index + 1, steps.size),
-            style = MaterialTheme.typography.labelLarge
+            style = MaterialTheme.typography.labelLarge,
+            color = NuvioTheme.colors.TextSecondary
         )
         Spacer(Modifier.height(12.dp))
-        Text(text = stringResource(step.title), style = MaterialTheme.typography.displaySmall)
+        Text(
+            text = stringResource(step.title),
+            style = MaterialTheme.typography.displaySmall,
+            color = NuvioTheme.colors.TextPrimary
+        )
         Spacer(Modifier.height(16.dp))
         Text(
             text = stringResource(step.body),
             style = MaterialTheme.typography.bodyLarge,
+            color = NuvioTheme.colors.TextPrimary,
             modifier = Modifier.widthIn(max = 760.dp)
         )
         Spacer(Modifier.height(40.dp))
