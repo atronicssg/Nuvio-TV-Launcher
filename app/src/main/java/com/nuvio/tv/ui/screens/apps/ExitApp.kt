@@ -4,7 +4,7 @@ import android.app.Activity
 import android.content.Context
 import android.content.ContextWrapper
 import android.content.Intent
-import android.content.pm.PackageManager
+import com.nuvio.tv.core.system.HomeOverrideService
 
 private tailrec fun Context.activityOrNull(): Activity? = when (this) {
     is Activity -> this
@@ -13,31 +13,25 @@ private tailrec fun Context.activityOrNull(): Activity? = when (this) {
 }
 
 /**
- * Leaves Nuvio AT. When it is not the TV's home, the task simply closes. When it is, closing would
- * only bring it straight back, so the TV's own home screen is opened instead (the first other app
- * that answers the Home intent); if there is none, the task moves to the back.
+ * Leaves Nuvio AT for good: the TV's own home screen opens (the first other app that answers Home,
+ * found the same way the home override finds it) and this app's task is closed, so it is not left
+ * behind. The home override is told to stand aside for a few seconds; without that it would see the
+ * stock launcher and bring Nuvio AT straight back, to the profile picker.
  */
 internal fun exitApp(context: Context) {
     val activity = context.activityOrNull()
-    if (!isDefaultHome(context)) {
-        activity?.finishAffinity()
-        activity?.finishAndRemoveTask()
-        return
-    }
-    val pm = context.packageManager
-    val other = pm.queryIntentActivities(
-        Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME),
-        PackageManager.MATCH_DEFAULT_ONLY
-    ).firstOrNull { it.activityInfo.packageName != context.packageName }
-    val launched = other?.let { info ->
+    HomeOverrideService.bypassForExit()
+    val stock = HomeOverrideService.findStockHomes(context).firstOrNull()
+    if (stock != null) {
         runCatching {
             context.startActivity(
                 Intent(Intent.ACTION_MAIN)
                     .addCategory(Intent.CATEGORY_HOME)
-                    .setClassName(info.activityInfo.packageName, info.activityInfo.name)
+                    .setComponent(stock)
                     .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
             )
-        }.isSuccess
-    } ?: false
-    if (!launched) activity?.moveTaskToBack(true)
+        }
+    }
+    activity?.finishAffinity()
+    activity?.finishAndRemoveTask()
 }

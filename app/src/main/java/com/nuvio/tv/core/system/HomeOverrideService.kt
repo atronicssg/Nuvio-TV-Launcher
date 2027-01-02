@@ -49,7 +49,7 @@ class HomeOverrideService : AccessibilityService() {
         val cls = event.className?.toString() ?: return
         // Only the launcher's Home screen itself, not its dialogs or overlays.
         if (stock.none { it.packageName == pkg && it.className == cls }) return
-        if (SystemClock.elapsedRealtime() < bypassUntil) return
+        if (SystemClock.elapsedRealtime() < maxOf(bypassUntil, exitBypassUntil)) return
         redirect()
     }
 
@@ -97,6 +97,14 @@ class HomeOverrideService : AccessibilityService() {
     override fun onInterrupt() = Unit
 
     companion object {
+        /** Set by Exit: the override leaves the stock launcher alone until then, so leaving the app sticks. */
+        @Volatile
+        var exitBypassUntil = 0L
+
+        fun bypassForExit() {
+            exitBypassUntil = SystemClock.elapsedRealtime() + 10_000L
+        }
+
         private const val REDIRECT_GAP_MS = 1_200L
         private const val BOOT_WINDOW_MS = 120_000L
         private const val BYPASS_MS = 4_000L
