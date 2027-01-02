@@ -50,7 +50,7 @@ import androidx.tv.material3.Text
 import com.nuvio.tv.ui.theme.GlossStyle
 import com.nuvio.tv.ui.theme.NuvioPrimitives
 import com.nuvio.tv.ui.theme.gloss
-import com.nuvio.tv.ui.theme.NuvioEffects
+import com.nuvio.tv.ui.theme.NuvioLook
 import com.nuvio.tv.ui.theme.NuvioTheme
 
 // Marquee card (spec §Components "Landscape card"): the focusable shell every Marquee screen's
@@ -126,9 +126,9 @@ internal fun MarqueeCard(
         // Nuvio AT: Lean (default) has no focus zoom or glow (each focused card was an extra layer
         // and shadow); Rich (Settings, Appearance) brings both back.
         scale = CardDefaults.scale(
-            focusedScale = if (NuvioEffects.rich && showFocusChrome) focusedScale else 1f
+            focusedScale = if (NuvioLook.rich && showFocusChrome) focusedScale else 1f
         ),
-        glow = if (NuvioEffects.rich) {
+        glow = if (NuvioLook.rich) {
             CardDefaults.glow(
                 focusedGlow = Glow(elevationColor = glowColor, elevation = marquee.glowCardElevation)
             )

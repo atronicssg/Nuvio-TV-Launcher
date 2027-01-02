@@ -7,7 +7,7 @@ import android.content.Context
  * focus zoom or glow. Rich brings them back: screen fades, a small zoom and glow on the focused
  * card. Read when screens compose, so a change shows on the next screen opened.
  */
-object NuvioEffects {
+object NuvioLook {
     private const val FILE = "nuvio_effects"
     private const val KEY = "rich"
     private const val ICON_TABS_KEY = "icon_tabs"

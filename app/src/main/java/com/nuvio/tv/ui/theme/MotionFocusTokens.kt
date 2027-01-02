@@ -86,12 +86,12 @@ object NuvioMotion {
     )
 
     val tokens: NuvioMotionTokens
-        get() = if (NuvioEffects.rich) rich else lean
+        get() = if (NuvioLook.rich) rich else lean
 
     fun <T> quickTween(): TweenSpec<T> = tween(tokens.durations.quick, easing = tokens.easings.standard)
 
     fun <T> focusTween(): TweenSpec<T> =
-        if (NuvioEffects.rich) tween(tokens.durations.fast, easing = tokens.easings.standard) else tween(0)
+        if (NuvioLook.rich) tween(tokens.durations.fast, easing = tokens.easings.standard) else tween(0)
 
     fun <T> mediumTween(): TweenSpec<T> = tween(tokens.durations.medium, easing = tokens.easings.standard)
 

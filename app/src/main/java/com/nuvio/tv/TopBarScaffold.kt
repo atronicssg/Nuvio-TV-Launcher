@@ -30,7 +30,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
-import com.nuvio.tv.ui.theme.NuvioEffects
+import com.nuvio.tv.ui.theme.NuvioLook
 import com.nuvio.tv.ui.screens.apps.exitApp
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.material.icons.filled.VideoLibrary
@@ -438,7 +438,7 @@ private fun TopBar(
                         selected = tab.route == selectedRoute,
                         onClick = { onTabClick(tab.route) },
                         locked = tab.route in blockedRoutes,
-                        icon = if (NuvioEffects.iconTabs) topBarTabIcon(tab.route) else null,
+                        icon = if (NuvioLook.iconTabs) topBarTabIcon(tab.route) else null,
                         modifier = Modifier.focusRequester(tabFocusRequesters.getValue(tab.route))
                     )
                 }
@@ -449,7 +449,7 @@ private fun TopBar(
                 label = stringResource(R.string.exit_app_value),
                 selected = false,
                 onClick = { exitApp(exitContext) },
-                icon = if (NuvioEffects.iconTabs) Icons.Filled.PowerSettingsNew else null
+                icon = if (NuvioLook.iconTabs) Icons.Filled.PowerSettingsNew else null
             )
             Spacer(modifier = Modifier.weight(1f))
             Row(
